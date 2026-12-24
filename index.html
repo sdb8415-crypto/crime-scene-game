@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CRIME SCENE ARCHIVE — 진실의 파편</title>
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap');
+  :root {
+    --bg-obsidian: #050707; --bg-emerald: #0a1412; --bg-surface: #0e1715; --bg-elevated: #14221f;
+    --border-hairline: rgba(226, 192, 125, 0.16); --border-gold: rgba(226, 192, 125, 0.45);
+    --champagne: #e2c07d; --champagne-bright: #f7e7c4; --champagne-dim: #8c7343;
+    --burgundy: #881337; --burgundy-bright: #e11d48;
+    --text-main: #f3f1ed; --text-sub: #a8a29e; --text-muted: #57534e;
+    --parchment: #f3ede2; --ink: #1c1917;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg-obsidian); color: var(--text-main); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .serif { font-family: 'Noto Serif KR', Georgia, serif; }
+  button { background: linear-gradient(135deg, #e2c07d 0%, #b5924c 100%); color: #050707; border: none; border-radius: 3px; font-weight: 800; font-size: 13px; padding: 11px 16px; cursor: pointer; transition: 0.2s; }
+  button:hover { filter: brightness(1.08); }
+  button:disabled { background: var(--bg-elevated); color: var(--text-muted); cursor: not-allowed; filter: none; }
+  .btn-outline { background: rgba(10, 20, 18, 0.78); border: 1px solid var(--border-gold); color: var(--champagne); }
+  .btn-burgundy { background: var(--burgundy); color: #ffe4e6; border: 1px solid #be123c; }
+  input, select, textarea { background: var(--bg-obsidian); color: var(--text-main); border: 1px solid var(--border-hairline); border-radius: 3px; padding: 10px 12px; font-size: 13px; outline: none; }
+  input:focus, textarea:focus, select:focus { border-color: var(--champagne); }
+
+  .center-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px; background: radial-gradient(circle at 50% 25%, #112420 0%, #050707 82%); overflow-y: auto; }
+  .luxury-frame { width: 100%; max-width: 460px; background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 6px; padding: 28px 22px; text-align: center; box-shadow: 0 35px 80px rgba(0,0,0,0.95); }
+  .sub-kicker { font-size: 11px; letter-spacing: 3px; color: var(--champagne); font-weight: 700; }
+  .title-main { font-size: 28px; font-weight: 900; margin: 8px 0 12px; color: var(--champagne-bright); letter-spacing: 2px; }
+  .invite-code { display: inline-block; padding: 8px 24px; border: 1px solid var(--border-gold); background: var(--bg-obsidian); color: var(--champagne); font-family: monospace; font-size: 24px; font-weight: 800; letter-spacing: 6px; margin: 10px 0 12px; }
+  .roster-box { text-align: left; margin-bottom: 14px; max-height: 170px; overflow-y: auto; }
+  .roster-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: var(--bg-obsidian); border: 1px solid var(--border-hairline); margin-bottom: 5px; font-size: 13px; }
+
+  #screen-pick { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at center, #0f211d 0%, #050707 100%); overflow-y: auto; }
+  .letter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 14px; width: 100%; max-width: 680px; margin-top: 20px; }
+  .sealed-card { background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 4px; padding: 22px 12px; text-align: center; cursor: pointer; transition: 0.25s; }
+  .sealed-card:hover:not(.taken) { transform: translateY(-4px); border-color: var(--champagne-bright); background: var(--bg-elevated); }
+  .sealed-card.taken { opacity: 0.45; cursor: not-allowed; }
+
+  .letter-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+  .parchment-modal { background: var(--parchment); color: var(--ink); width: 100%; max-width: 540px; max-height: 88dvh; overflow-y: auto; border-radius: 2px; padding: 26px 22px; border: 1px solid #cfc3b0; }
+  .seal-stamp { display: inline-block; padding: 4px 12px; background: var(--burgundy); color: #fff1f2; font-size: 10.5px; font-weight: 800; letter-spacing: 2px; margin-bottom: 14px; }
+  .p-block { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(28, 25, 23, 0.14); }
+  .p-label { font-size: 10.5px; font-weight: 800; color: #78716c; margin-bottom: 4px; }
+  .p-text { font-size: 13px; line-height: 1.65; white-space: pre-line; }
+
+  #screen-game { display: none; flex-direction: column; height: 100dvh; width: 100%; max-width: 1120px; margin: 0 auto; background: var(--bg-obsidian); }
+  .top-nav-bar { height: 54px; padding: 0 16px; background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+  .phase-badge { font-size: 11px; font-weight: 800; color: var(--champagne); padding: 4px 10px; background: var(--bg-obsidian); border: 1px solid var(--border-gold); letter-spacing: 1px; }
+
+  .main-stage { flex: 1; display: flex; overflow: hidden; }
+  .dossier-page { flex: 1; overflow-y: auto; padding: 18px; background: var(--bg-emerald); border-left: 1px solid var(--border-hairline); border-right: 1px solid var(--border-hairline); }
+  .view-pane { display: none; height: 100%; }
+  .view-pane.active { display: flex; flex-direction: column; }
+
+  .pc-index-bar { display: flex; flex-direction: column; justify-content: center; gap: 8px; width: 116px; flex-shrink: 0; background: var(--bg-obsidian); padding: 12px 0; }
+  .index-tab { background: var(--bg-surface); color: var(--text-sub); border: 1px solid var(--border-hairline); border-left: none; border-radius: 0 4px 4px 0; padding: 14px 12px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left; margin-right: 10px; }
+  .index-tab.active { background: linear-gradient(135deg, #e2c07d 0%, #b5924c 100%); color: #050707; margin-right: 0; font-weight: 900; }
+
+  .mobile-bar { display: none; height: 60px; background: var(--bg-surface); border-top: 1px solid var(--border-hairline); grid-template-columns: repeat(5, 1fr); align-items: center; flex-shrink: 0; }
+  .m-btn { background: transparent; color: var(--text-muted); height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; padding: 0; position: relative; }
+  .m-btn.active { color: var(--champagne); font-weight: 800; }
+  .alert-dot { position: absolute; top: 9px; right: 26%; width: 6px; height: 6px; background: var(--champagne); border-radius: 50%; display: none; }
+  @media (max-width: 768px) { .pc-index-bar { display: none; } .mobile-bar { display: grid; } .dossier-page { border: none; padding: 12px; } }
+
+  .manor-card { background: var(--bg-obsidian); border: 1px solid var(--border-hairline); border-radius: 4px; padding: 16px; margin-bottom: 14px; }
+  .manor-card.gold-border { border-color: var(--border-gold); }
+  .card-kicker { font-size: 10.5px; font-weight: 800; color: var(--champagne); letter-spacing: 1px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .detail-row { margin-bottom: 12px; font-size: 13px; line-height: 1.65; }
+  .detail-label { font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 3px; }
+  .alibi-timeline { background: var(--bg-surface); border-left: 2px solid var(--champagne); padding: 10px 12px; font-size: 12.5px; line-height: 1.75; color: var(--champagne-bright); white-space: pre-line; }
+
+  .suspect-filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border-hairline); flex-shrink: 0; }
+  .filter-chip { flex-shrink: 0; padding: 6px 12px; font-size: 11.5px; font-weight: 700; background: var(--bg-surface); color: var(--text-sub); border: 1px solid var(--border-hairline); border-radius: 20px; cursor: pointer; }
+  .filter-chip.active { background: var(--champagne); color: #050707; font-weight: 900; }
+
+  .clue-matrix { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px; }
+  .clue-box { aspect-ratio: 1 / 1; background: var(--bg-obsidian); border: 1px solid var(--border-hairline); border-radius: 4px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; position: relative; }
+  .clue-box:hover { border-color: var(--champagne); background: var(--bg-surface); }
+  .clue-box.phone-item { border-color: var(--border-gold); }
+  .clue-box.weapon-item { border-color: rgba(225, 29, 72, 0.55); }
+  .clue-label { font-size: 10.5px; font-weight: 700; margin-top: 6px; color: var(--text-main); line-height: 1.25; }
+  .tier-tag { position: absolute; top: 5px; left: 5px; font-size: 8.5px; font-weight: 800; padding: 2px 5px; border-radius: 2px; }
+  .tier-1 { background: rgba(168, 162, 158, 0.18); color: #a8a29e; }
+  .tier-2 { background: rgba(226, 192, 125, 0.2); color: var(--champagne); }
+  .tier-3 { background: rgba(225, 29, 72, 0.28); color: #fda4af; }
+  .shared-pip { position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--champagne); }
+
+  .stage-16x9 {
+    position: relative; aspect-ratio: 16 / 9; width: 100%; height: auto; min-height: 0;
+    background: #030504; border: 1px solid var(--border-gold); border-radius: 4px; overflow: hidden; margin: 0 auto;
+  }
+  .stage-16x9 img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  .floorplan-wrap { display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; }
+  .map-room-zone { position: absolute; cursor: pointer; z-index: 4; background: rgba(5, 7, 7, 0.48); border: 1px solid rgba(226, 192, 125, 0.68); border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px; text-align: center; transition: 0.15s; }
+  .map-room-zone:hover { background: rgba(226, 192, 125, 0.3); }
+  .map-room-zone.scene-zone { border-color: #e11d48; background: rgba(136, 19, 55, 0.52); }
+  .map-zone-title { font-size: clamp(9px, 1.4vw, 11px); font-weight: 900; color: var(--champagne-bright); text-shadow: 0 1px 4px #000; line-height: 1.15; }
+  .map-zone-sub { font-size: clamp(7.5px, 1vw, 9px); color: #e7e5e4; }
+  .room-quick-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .room-quick-btn { padding: 7px 10px; font-size: 11px; font-weight: 800; border-radius: 3px; }
+
+  .room-interior-wrap { display: none; flex-direction: column; gap: 10px; }
+  .interior-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--border-hairline); }
+  .invisible-zone { position: absolute; cursor: pointer; z-index: 4; display: flex; align-items: center; justify-content: center; }
+  .clue-glint { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle, rgba(255,247,214,0.92) 0%, rgba(226,192,125,0.45) 50%, transparent 75%); box-shadow: 0 0 12px 3px rgba(247,231,196,0.7); animation: glintPulse 2.4s infinite; pointer-events: none; }
+  .clue-glint.deep-hidden { width: 8px; height: 8px; box-shadow: 0 0 7px 2px rgba(247,231,196,0.4); animation-duration: 3.6s; }
+  @keyframes glintPulse { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 0.95; transform: scale(1.2); } }
+
+  .search-toast { position: absolute; bottom: 10px; left: 10px; right: 10px; z-index: 10; background: rgba(5, 7, 7, 0.95); border: 1px solid var(--border-gold); color: var(--champagne-bright); padding: 9px 12px; border-radius: 3px; font-size: 12px; text-align: center; pointer-events: none; opacity: 0; transition: 0.22s; }
+  .search-toast.visible { opacity: 1; }
+
+  .board-switch-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .board-tab-btn { padding: 5px 10px; font-size: 11px; font-weight: 800; background: var(--bg-obsidian); color: var(--text-sub); border: 1px solid var(--border-hairline); border-radius: 3px; cursor: pointer; }
+  .board-tab-btn.active { border-color: var(--champagne); color: var(--champagne-bright); background: var(--bg-elevated); }
+  .board-hotspot { position: absolute; z-index: 5; cursor: pointer; border: 1px dashed rgba(226, 192, 125, 0.72); background: rgba(5, 7, 7, 0.34); border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px; text-align: center; transition: 0.15s; }
+  .board-hotspot:hover { background: rgba(226, 192, 125, 0.28); border-style: solid; }
+  .board-hotspot-label { font-size: clamp(8.5px, 1.3vw, 10.5px); font-weight: 800; color: var(--champagne-bright); text-shadow: 0 1px 3px #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 96%; }
+
+  .evidence-photo-frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 3px; overflow: hidden; border: 1px solid var(--border-gold); margin-bottom: 12px; background: #0c0c0c; display: flex; align-items: center; justify-content: center; }
+  .evidence-photo-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .a4-document { width: 100%; max-height: 390px; overflow-y: auto; background: #fcfbf7; color: #141413; padding: 18px 16px; border: 1px solid #d4d0c5; font-family: 'Noto Serif KR', serif; font-size: 12.2px; line-height: 1.85; white-space: pre-line; margin: 6px 0; }
+  .raw-receipt-box { background: #f5f5f2; color: #18181b; font-family: monospace; padding: 14px; border-top: 2px dashed #a1a1aa; border-bottom: 2px dashed #a1a1aa; font-size: 12px; line-height: 1.65; white-space: pre-line; margin: 6px 0; }
+
+  .memo-pad { width: 100%; flex: 1; min-height: 290px; background: var(--bg-obsidian); border: 1px solid var(--border-hairline); border-radius: 4px; padding: 14px; color: var(--text-main); font-size: 13.5px; line-height: 1.65; resize: none; }
+  .chat-feed { flex: 1; min-height: 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-hairline); }
+  .chat-item { background: var(--bg-obsidian); border: 1px solid var(--border-hairline); padding: 10px 13px; border-radius: 4px; font-size: 13px; line-height: 1.5; max-width: 84%; align-self: flex-start; white-space: pre-line; }
+  .chat-item.mine { border-color: var(--champagne-dim); background: rgba(226, 192, 125, 0.08); align-self: flex-end; }
+  .chat-sender { font-size: 11px; font-weight: 800; color: var(--champagne); margin-bottom: 3px; }
+  .clue-quote-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(226, 192, 125, 0.16); border: 1px solid var(--border-gold);
+    color: var(--champagne-bright); padding: 3px 8px; border-radius: 3px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; margin-top: 3px;
+  }
+  .clue-quote-chip:hover { background: rgba(226, 192, 125, 0.3); }
+
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 150; align-items: center; justify-content: center; padding: 18px; }
+  .modal-panel { background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 4px; width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto; padding: 22px; }
+
+  .phone-chassis { width: 332px; height: 630px; max-height: 92dvh; background: #090b0e; border: 3px solid #3f3f46; border-radius: 36px; padding: 12px; display: flex; flex-direction: column; overflow: hidden; }
+  .phone-notch { width: 100px; height: 18px; background: #000; border-radius: 0 0 12px 12px; margin: -12px auto 6px; }
+  .phone-status { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: #e4e4e7; padding: 0 10px 8px; }
+  .phone-screen { flex: 1; background: #0d1117; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #1e293b; }
+  .phone-lockscreen { flex: 1; padding: 20px 18px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }
+  .pin-dots { display: flex; gap: 12px; margin: 10px 0; }
+  .pin-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #e2c07d; }
+  .pin-dot.filled { background: #e2c07d; }
+  .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 220px; }
+  .key-btn { width: 62px; height: 48px; border-radius: 24px; background: rgba(255,255,255,0.08); color: #f4f4f5; font-size: 18px; font-weight: 700; padding: 0; }
+  .phone-home { display: none; flex: 1; padding: 20px 16px; flex-direction: column; justify-content: space-between; }
+  .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; margin-bottom: 16px; }
+  .app-icon-btn { background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; color: #f4f4f5; font-size: 10px; }
+  .app-squircle { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .phone-app-view { display: none; flex: 1; flex-direction: column; background: #0f1318; overflow: hidden; }
+  .app-topbar { padding: 10px 12px; background: #161b22; border-bottom: 1px solid #21262d; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; gap: 6px; }
+  .app-scroll { flex: 1; overflow-y: auto; padding: 12px; font-size: 12px; }
+  .call-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #1e242c; }
+  .sms-card { background: #161b22; border: 1px solid #262d37; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; line-height: 1.5; white-space: pre-line; }
+  .search-row { padding: 8px 10px; background: #161b22; border-radius: 6px; margin-bottom: 7px; display: flex; justify-content: space-between; gap: 8px; }
+  .bank-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #1e242c; }
+  .bank-in { color: #4ade80; font-weight: 800; }
+  .bank-out { color: #fb7185; font-weight: 800; }
+  .gallery-card { background: #161b22; border: 1px solid #262d37; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+  .phone-bottom-bar { padding: 8px 12px 4px; background: #090b0e; display: flex; gap: 6px; }
+
+  /* 카카오톡 방 목록 & 개별 대화창 */
+  .kakao-room-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 11px; background: #161b22; border: 1px solid #262d37; border-radius: 10px; margin-bottom: 8px; cursor: pointer; transition: 0.15s; }
+  .kakao-room-card:hover { border-color: #fee500; background: #1b222c; }
+  .kakao-room-title { font-size: 12.5px; font-weight: 800; color: #f4f4f5; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .kakao-room-preview { font-size: 11px; color: #94a3b8; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 215px; }
+  .kakao-badge { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(254, 229, 0, 0.16); color: #fee500; border: 1px solid rgba(254, 229, 0, 0.35); }
+  .kakao-badge.ad { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.35); }
+  .kakao-badge.scrap { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border-color: rgba(59, 130, 246, 0.38); }
+  .kakao-thread-wrap { display: flex; flex-direction: column; gap: 8px; background: #9bbbd4; border-radius: 10px; padding: 10px; min-height: 100%; }
+  .kakao-msg { max-width: 86%; background: #ffffff; color: #111827; padding: 7px 10px; border-radius: 8px; line-height: 1.45; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+  .kakao-msg.mine { align-self: flex-end; background: #fee500; }
+  .kakao-msg.ad-card { max-width: 100%; background: #f8fafc; border-left: 4px solid #64748b; }
+  .kakao-link-card { max-width: 100%; background: #0f172a; color: #e2e8f0; border: 1px solid #38bdf8; border-radius: 8px; padding: 9px 10px; }
+  .kakao-link-url { font-size: 10px; color: #7dd3fc; word-break: break-all; margin-top: 3px; }
+  .kakao-meta { font-size: 10px; font-weight: 800; color: #334155; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<div id="screen-title" class="center-stage">
+  <div class="luxury-frame">
+    <div class="sub-kicker">SELECTED ARCHIVES (1–8, 25) · P2P MULTIPLAYER</div>
+    <div class="title-main serif">진실의 파편</div>
+    <p style="font-size:12.5px; color:var(--text-sub); margin-bottom:18px; line-height:1.6;">
+      시간제한 없이 현장 단서, 경비 일지, 스마트폰 기록을 대조해 진범을 색출하십시오.<br>방을 만들거나 친구의 코드로 참가하거나, 혼자 바로 테스트할 수 있습니다.
+    </p>
+    <div style="text-align:left; margin-bottom:14px;">
+      <label style="font-size:11px; font-weight:800; color:var(--champagne); display:block; margin-bottom:5px;">플레이어 닉네임 (필수)</label>
+      <input type="text" id="nickname-input" placeholder="사용할 닉네임을 입력하세요" maxlength="12" style="width:100%; font-weight:700;">
+    </div>
+    <button id="btn-create-room" style="width:100%; padding:13px; font-size:14px; margin-bottom:8px;" onclick="createRoomAndGoLobby()">방 만들기 (호스트)</button>
+    <button class="btn-outline" style="width:100%; padding:11px; font-size:13px; margin-bottom:10px;" onclick="startSoloTestMode()">혼자 테스트 모드 (오프라인 즉시 실행)</button>
+    <div style="display:flex; gap:8px;">
+      <input type="text" id="join-code-input" placeholder="초대 코드 5자리" maxlength="5" style="flex:1; text-align:center; letter-spacing:2px; text-transform:uppercase;">
+      <button id="btn-join-room" class="btn-outline" onclick="joinRoomByCode()">참가하기</button>
+    </div>
+    <div id="conn-status" style="font-size:11.5px; color:var(--champagne); margin-top:12px; min-height:16px;"></div>
+  </div>
+</div>
+
+<div id="screen-lobby" class="center-stage" style="display:none;">
+  <div class="luxury-frame">
+    <div class="sub-kicker" id="lobby-role-badge">WAITING ROOM · LOBBY</div>
+    <div class="invite-code" id="room-code">-----</div>
+    <div style="font-size:11px; color:var(--text-sub); margin-bottom:12px;">위 5자리 초대 코드를 공유하세요 (SOLO는 혼자 테스트)</div>
+    <div style="text-align:left; margin-bottom:12px;">
+      <label style="font-size:11px; font-weight:800; color:var(--champagne); display:block; margin-bottom:5px;">사건 테마 선택 (1~8, 25)</label>
+      <select id="theme-select" style="width:100%;" onchange="onThemeChange()"></select>
+    </div>
+    <div class="roster-box" id="lobby-list"></div>
+    <div id="host-controls">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <button class="btn-outline" onclick="addBot()">+ AI 봇 추가</button>
+        <button class="btn-outline" onclick="removeBot()">- AI 봇 제거</button>
+      </div>
+      <button style="width:100%; padding:13px;" onclick="hostStartGame()">사건 초대장(역할) 고르기 ➔</button>
+    </div>
+    <div id="guest-wait-msg" style="display:none; font-size:12.5px; color:var(--champagne); padding:12px; border:1px solid var(--border-hairline); background:var(--bg-obsidian);">
+      호스트가 테마를 설정하고 게임을 시작할 때까지 대기 중입니다...
+    </div>
+  </div>
+</div>
+
+<div id="screen-pick">
+  <div style="text-align:center; max-width:480px;">
+    <div class="sub-kicker" id="pick-theme-kicker">CONFIDENTIAL INVITATION</div>
+    <h2 class="serif" style="font-size:21px; margin:8px 0; color:var(--champagne-bright);">당신이 연기할 인물의 서신을 선택하십시오</h2>
+    <p style="font-size:12px; color:var(--text-sub);">다른 플레이어가 먼저 선택한 서신은 잠금 처리됩니다.</p>
+  </div>
+  <div class="letter-grid" id="envelope-grid"></div>
+</div>
+
+<div class="letter-backdrop" id="letter-modal">
+  <div class="parchment-modal">
+    <div class="seal-stamp">SECRET DOSSIER · 극비</div>
+    <div id="letter-body"></div>
+    <button style="width:100%; margin-top:18px; background:#1c1917; color:#f3ede2;" onclick="enterInvestigation()">서신 숙지 완료 · 현장 입장</button>
+  </div>
+</div>
+
+<div id="screen-game">
+  <div class="top-nav-bar">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="phase-badge">수동 진행</span>
+      <span id="phase-label" style="font-size:13px; font-weight:800; color:var(--champagne-bright);">1차 현장 수색</span>
+    </div>
+    <button class="btn-outline" id="btn-next-phase" onclick="requestNextPhase()" style="padding:6px 12px; font-size:12px;">다음 단계 ➔</button>
+  </div>
+
+  <div class="main-stage">
+    <div class="dossier-page">
+      <div id="panel-profile" class="view-pane active">
+        <div class="manor-card">
+          <div class="card-kicker"><span id="case-title-header">CASE ARCHIVE</span><span id="case-code-badge">CASE #01</span></div>
+          <div id="case-desc" style="font-size:13px; line-height:1.7; color:var(--text-main);"></div>
+        </div>
+        <div class="manor-card gold-border">
+          <div class="card-kicker"><span>기밀 인적사항 (본인 열람 전용)</span><span id="profile-alias" style="color:var(--champagne-bright);"></span></div>
+          <div id="profile-role" style="font-size:15px; font-weight:900; margin-bottom:14px;"></div>
+          <div class="detail-row"><span class="detail-label">신분 및 과거사</span><div id="profile-past"></div></div>
+          <div class="detail-row"><span class="detail-label">피해자와의 관계 및 동기</span><div id="profile-motive"></div></div>
+          <div class="detail-row"><span class="detail-label">당일 상세 알리바이 및 동선</span><div class="alibi-timeline" id="profile-alibi"></div></div>
+          <div class="detail-row" style="margin-bottom:0; background:rgba(136,19,55,0.18); padding:12px; border-radius:3px; border:1px solid rgba(225,29,72,0.35);">
+            <span class="detail-label" style="color:#fda4af;">기밀 지령 / 숨기는 비밀</span><div id="profile-weakness" style="color:#ffe4e6;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-clues" class="view-pane">
+        <div class="manor-card" style="flex:1; display:flex; flex-direction:column;">
+          <div class="card-kicker"><span>수집한 비공개 단서 (<span id="my-clue-cnt">0</span>)</span><span>용의자별 분류</span></div>
+          <div class="suspect-filter-bar" id="clue-filter-bar"></div>
+          <div class="clue-matrix" id="my-clues-grid"></div>
+        </div>
+      </div>
+
+      <div id="panel-search" class="view-pane">
+        <div id="search-locked-msg" class="manor-card" style="display:none; text-align:center; padding:50px 20px;">
+          <div class="serif" style="font-size:18px; font-weight:900; color:var(--champagne); margin-bottom:8px;">토론이 진행 중입니다</div>
+          <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:18px;">수색이 중단되었습니다. 취조실 증거 보드에서 물증을 대조하십시오.</div>
+          <button class="btn-outline" onclick="switchTab('discuss')">취조실로 이동</button>
+        </div>
+
+        <div id="search-active-box" style="display:flex; flex-direction:column; height:100%;">
+          <div id="floorplan-view" class="floorplan-wrap">
+            <div class="card-kicker">
+              <span id="floorplan-title">사건 현장 설계도</span>
+              <button id="btn-toggle-submap" class="btn-outline" style="display:none; padding:4px 9px; font-size:10.5px;" onclick="toggleSubmap()">본관 서브맵 전환</button>
+            </div>
+            <div class="stage-16x9">
+              <img id="blueprint-img" alt="설계도">
+              <div id="blueprint-zones-layer"></div>
+            </div>
+            <div class="room-quick-bar" id="room-quick-bar"></div>
+          </div>
+
+          <div id="interior-view" class="room-interior-wrap">
+            <div class="interior-header">
+              <button class="btn-outline" onclick="exitRoom()" style="padding:6px 12px; font-size:12px;">← 설계도로 나가기</button>
+              <span id="interior-room-title" class="serif" style="font-size:15px; font-weight:900; color:var(--champagne-bright);"></span>
+            </div>
+            <div class="stage-16x9" id="photo-stage">
+              <img id="room-photo-img" alt="현장 배경">
+              <div id="hotspots-layer"></div>
+              <div class="search-toast" id="search-toast"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-memo" class="view-pane">
+        <div class="card-kicker"><span>개인 수사 노트</span><span>실시간 기록</span></div>
+        <textarea class="memo-pad" id="personal-memo" placeholder="경비 일지 시각, 카드 끝자리, 통화 내역, 알리바이 시차 기록..."></textarea>
+      </div>
+
+      <div id="panel-discuss" class="view-pane">
+        <div class="card-kicker">
+          <span>대화형 공용 증거 보드 (클릭 확대)</span>
+          <span id="board-count-label">0건 공유됨</span>
+        </div>
+        <div class="board-switch-row">
+          <button class="board-tab-btn active" id="btab-white" onclick="switchBoardStyle('white')">화이트보드</button>
+          <button class="board-tab-btn" id="btab-chalk" onclick="switchBoardStyle('chalk')">칠판</button>
+          <button class="board-tab-btn" id="btab-wood" onclick="switchBoardStyle('wood')">우드보드 핀</button>
+        </div>
+        <div class="stage-16x9" id="interactive-board-stage">
+          <img id="board-bg-img" src="./clues/%ED%99%94%EC%9D%B4%ED%8A%B8%EB%B3%B4%EB%93%9C.png" alt="증거 보드">
+          <div id="board-hotspots-layer"></div>
+        </div>
+        <div class="chat-feed" id="chat-log"></div>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-shrink:0;">
+          <input type="text" id="chat-input" placeholder="질문이나 추궁할 내용을 입력하세요..." style="flex:1;" onkeypress="if(event.key==='Enter') sendChat()">
+          <button onclick="sendChat()">전송</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc-index-bar">
+      <button class="index-tab active" id="pc-tab-profile" onclick="switchTab('profile')">👤 인적사항</button>
+      <button class="index-tab" id="pc-tab-clues" onclick="switchTab('clues')">📁 단서함</button>
+      <button class="index-tab" id="pc-tab-search" onclick="switchTab('search')">🔍 방 수색</button>
+      <button class="index-tab" id="pc-tab-memo" onclick="switchTab('memo')">📝 메모장</button>
+      <button class="index-tab" id="pc-tab-discuss" onclick="switchTab('discuss')">💬 취조실</button>
+    </div>
+  </div>
+
+  <div class="mobile-bar">
+    <button class="m-btn active" id="m-tab-profile" onclick="switchTab('profile')">👤<br>인적사항</button>
+    <button class="m-btn" id="m-tab-clues" onclick="switchTab('clues')">📁<br>단서함<div class="alert-dot" id="dot-clues"></div></button>
+    <button class="m-btn" id="m-tab-search" onclick="switchTab('search')" style="color:var(--champagne);">🔍<br>방 수색</button>
+    <button class="m-btn" id="m-tab-memo" onclick="switchTab('memo')">📝<br>메모장</button>
+    <button class="m-btn" id="m-tab-discuss" onclick="switchTab('discuss')">💬<br>취조실<div class="alert-dot" id="dot-discuss"></div></button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-action">
+  <div class="modal-panel">
+    <div class="serif" id="action-title" style="font-weight:900; color:var(--champagne-bright); font-size:16px; margin-bottom:6px;">정밀 감식 수색</div>
+    <p id="action-desc" style="font-size:12px; color:var(--text-sub); margin-bottom:14px; line-height:1.55;"></p>
+    <div id="action-buttons" style="display:flex; flex-direction:column; gap:8px;"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-lock">
+  <div class="modal-panel" style="text-align:center;">
+    <div class="serif" style="font-weight:900; color:var(--champagne-bright); font-size:17px; margin-bottom:6px;">잠금장치 해제 (4자리)</div>
+    <p id="lock-hint-desc" style="font-size:12px; color:var(--champagne); margin-bottom:14px; min-height:18px; line-height:1.55;"></p>
+    <input type="text" id="lock-code-input" placeholder="숫자 4자리" maxlength="4" style="width:160px; text-align:center; font-family:monospace; font-size:20px; letter-spacing:6px; margin-bottom:14px;">
+    <div style="display:flex; gap:8px;">
+      <button style="flex:1;" onclick="tryUnlock()">잠금 해제</button>
+      <button class="btn-outline" onclick="document.getElementById('modal-lock').style.display='none'">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-phone" onclick="if(event.target===this) closePhoneModal()">
+  <div class="phone-chassis">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span>22:15</span><span id="phone-owner-label" style="color:var(--champagne);">소유자</span><span>LTE 84%</span></div>
+    <div class="phone-screen">
+      <div id="phone-lock-view" class="phone-lockscreen">
+        <div style="margin-top:8px;">
+          <div style="font-size:24px; margin-bottom:4px;">🔒</div>
+          <div style="font-size:13px; font-weight:800; color:#f4f4f5;" id="phone-lock-title">암호 입력</div>
+          <div style="font-size:11px; color:#e2c07d; margin-top:6px; min-height:16px; line-height:1.45;" id="phone-lock-hint"></div>
+          <div class="pin-dots" id="phone-pin-dots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
+        </div>
+        <div class="keypad-grid">
+          <button class="key-btn" onclick="pressPhoneKey('1')">1</button><button class="key-btn" onclick="pressPhoneKey('2')">2</button><button class="key-btn" onclick="pressPhoneKey('3')">3</button>
+          <button class="key-btn" onclick="pressPhoneKey('4')">4</button><button class="key-btn" onclick="pressPhoneKey('5')">5</button><button class="key-btn" onclick="pressPhoneKey('6')">6</button>
+          <button class="key-btn" onclick="pressPhoneKey('7')">7</button><button class="key-btn" onclick="pressPhoneKey('8')">8</button><button class="key-btn" onclick="pressPhoneKey('9')">9</button>
+          <button class="key-btn" style="font-size:12px;" onclick="clearPhonePin()">지움</button><button class="key-btn" onclick="pressPhoneKey('0')">0</button><button class="key-btn" style="font-size:12px; color:#e2c07d;" onclick="closePhoneModal()">취소</button>
+        </div>
+        <div style="height:6px;"></div>
+      </div>
+
+      <div id="phone-home-view" class="phone-home">
+        <div style="text-align:center; margin-top:6px;">
+          <div style="font-size:32px; font-weight:200; color:white;">22:15</div>
+          <div style="font-size:11px; color:#94a3b8;">12월 7일 월요일</div>
+        </div>
+        <div class="app-grid">
+          <button class="app-icon-btn" onclick="openPhoneApp('calls')"><div class="app-squircle" style="background:#16a34a;">📞</div><span>최근 통화</span></button>
+          <button class="app-icon-btn" onclick="openPhoneApp('kakao')"><div class="app-squircle" style="background:#fee500;">💬</div><span>카카오톡</span></button>
+          <button class="app-icon-btn" onclick="openPhoneApp('sms')"><div class="app-squircle" style="background:#2563eb;">✉️</div><span>메시지</span></button>
+          <button class="app-icon-btn" onclick="openPhoneApp('notes')"><div class="app-squircle" style="background:#d97706;">📝</div><span>메모</span></button>
+          <button class="app-icon-btn" onclick="openPhoneApp('browser')"><div class="app-squircle" style="background:#7c3aed;">🌐</div><span>검색기록</span></button>
+          <button class="app-icon-btn" onclick="openPhoneApp('gallery')"><div class="app-squircle" style="background:#ec4899;">🖼️</div><span>갤러리</span></button>
+          <button class="app-icon-btn" onclick="openPhoneApp('bank')"><div class="app-squircle" style="background:#0ea5e9;">🏦</div><span>뱅킹</span></button>
+          <button class="app-icon-btn" onclick="openPhoneApp('calendar')"><div class="app-squircle" style="background:#ef4444;">📅</div><span>캘린더</span></button>
+        </div>
+      </div>
+
+      <div id="phone-app-view" class="phone-app-view">
+        <div class="app-topbar">
+          <button id="app-back-btn" onclick="onPhoneAppBack()" style="background:transparent; color:var(--champagne); padding:2px 6px; font-size:12px;">◀ 홈</button>
+          <span id="app-title" style="color:white; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">앱</span>
+          <span style="width:42px;"></span>
+        </div>
+        <div class="app-scroll" id="app-body"></div>
+        <div style="padding:8px; background:#161b22; border-top:1px solid #21262d;">
+          <button onclick="capturePhoneScreen()" style="width:100%; padding:8px; font-size:11.5px;">📸 현재 화면 보드에 붙이기</button>
+        </div>
+      </div>
+    </div>
+    <div class="phone-bottom-bar">
+      <button class="btn-outline" onclick="goPhoneHome()" style="flex:1; padding:7px; font-size:11px;">홈 버튼</button>
+      <button class="btn-burgundy" onclick="closePhoneModal()" style="flex:1; padding:7px; font-size:11px;">폰 닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-clue" onclick="if(event.target===this) closeClueModal()">
+  <div class="modal-panel">
+    <div id="modal-clue-body"></div>
+    <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
+      <button id="btn-share-clue" style="flex:1;" onclick="shareClue()">증거 보드에 붙이기</button>
+      <button id="btn-quote-clue" class="btn-outline" style="flex:1;" onclick="quoteClueToChat()">📎 채팅에 인용</button>
+      <button class="btn-outline" onclick="closeClueModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-vote">
+  <div class="modal-panel">
+    <div class="serif" style="font-weight:900; color:var(--champagne-bright); font-size:18px; margin-bottom:6px;">최종 추리 보고서 제출</div>
+    <p style="font-size:12px; color:var(--text-sub); margin-bottom:14px;">진범과 결정적 사망 무기를 지목하십시오.</p>
+    <span class="detail-label">진범 지목</span>
+    <select id="vote-culprit" style="width:100%; margin-bottom:14px;"></select>
+    <span class="detail-label">결정적 사망 무기</span>
+    <select id="vote-weapon" style="width:100%; margin-bottom:18px;"></select>
+    <button style="width:100%; padding:13px;" onclick="submitVote()">최종 답안 확정</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-result">
+  <div class="modal-panel" style="text-align:center;">
+    <h3 class="serif" id="res-title" style="color:var(--champagne-bright); font-size:20px; margin-bottom:12px;">사건 전말 공개</h3>
+    <div id="res-body" style="text-align:left; font-size:13px; background:var(--bg-obsidian); padding:14px; border-radius:4px; border:1px solid var(--border-hairline); line-height:1.65; margin-bottom:16px;"></div>
+    <button style="width:100%;" id="btn-next-round" onclick="nextRound()">다음 사건 진행</button>
+  </div>
+</div>
+
+<!-- 요청한 테마 1~8, 25 외부 데이터 로드 -->
+<script src="./t1.js"></script>
+<script src="./t2.js"></script>
+<script src="./t3.js"></script>
+<script src="./t4.js"></script>
+<script src="./t5.js"></script>
+<script src="./t6.js"></script>
+<script src="./t7.js"></script>
+<script src="./t8.js"></script>
+<script src="./t25.js"></script>
+
+<script>
+const IMG_EXT = ".png";
+const BG_ROOT = ".";
+const EMOJI_MAP = { phone: "📱", weapon: "🔪", audio: "🎙️", receipt: "🧾", item: "🔎", letter: "📄", capture: "📸" };
+const BOARD_IMAGES = {
+  white: "./clues/화이트보드.png",
+  chalk: "./clues/칠판.png",
+  wood: "./clues/우드보드_핀.png"
+};
+const BOARD_SLOTS = [
+  { l: 6, t: 10, w: 20, h: 24 }, { l: 29, t: 10, w: 20, h: 24 }, { l: 52, t: 10, w: 20, h: 24 }, { l: 75, t: 10, w: 19, h: 24 },
+  { l: 6, t: 38, w: 20, h: 24 }, { l: 29, t: 38, w: 20, h: 24 }, { l: 52, t: 38, w: 20, h: 24 }, { l: 75, t: 38, w: 19, h: 24 },
+  { l: 6, t: 66, w: 20, h: 24 }, { l: 29, t: 66, w: 20, h: 24 }, { l: 52, t: 66, w: 20, h: 24 }, { l: 75, t: 66, w: 19, h: 24 }
+];
+function safeImg(path) { return encodeURI(path); }
+
+const MAP_PRESETS = {
+  manor: [
+    { l: 10, t: 54, w: 35, h: 36 }, { l: 10, t: 9, w: 22, h: 33 }, { l: 38, t: 9, w: 24, h: 33 },
+    { l: 68, t: 9, w: 22, h: 33 }, { l: 55, t: 54, w: 35, h: 36 }, { l: 10, t: 43, w: 12, h: 10 }, { l: 78, t: 43, w: 12, h: 10 }
+  ],
+  train: [
+    { l: 14, t: 26, w: 31, h: 48 }, { l: 46, t: 26, w: 13, h: 20 }, { l: 60, t: 26, w: 13, h: 20 },
+    { l: 74, t: 26, w: 12, h: 20 }, { l: 46, t: 54, w: 13, h: 20 }, { l: 60, t: 54, w: 13, h: 20 }, { l: 74, t: 54, w: 12, h: 20 }
+  ],
+  radial: [
+    { l: 34, t: 20, w: 32, h: 58 }, { l: 5, t: 9, w: 15, h: 24 }, { l: 5, t: 38, w: 15, h: 24 },
+    { l: 5, t: 67, w: 15, h: 24 }, { l: 80, t: 9, w: 15, h: 24 }, { l: 80, t: 38, w: 15, h: 24 }, { l: 80, t: 67, w: 15, h: 24 }
+  ],
+  t25: [
+    { l: 35, t: 11, w: 30, h: 33 }, { l: 20, t: 18, w: 14, h: 20 }, { l: 20, t: 39, w: 10, h: 15 },
+    { l: 20, t: 55, w: 10, h: 14 }, { l: 66, t: 18, w: 14, h: 20 }, { l: 70, t: 39, w: 10, h: 13 }, { l: 70, t: 53, w: 10, h: 15 }
+  ]
+};
+
+const TWO_STAGE_IDS = new Set([4, 8]);
+
+const THEMES = [
+  { id: 1, code: "t1", layout: "manor", title: "01. 블랙우드 대저택 유언장 살인사건", scene: "2F 비밀 서재", victim: "강회장", roles: ["강비서", "박사모", "이장남", "정주치", "조셰프", "최변호"] },
+  { id: 2, code: "t2", layout: "train", title: "02. 시베리아 횡단 특급열차 밀실 살인", scene: "특등석 라운지 칸", victim: "남궁장", roles: ["강차장", "권승객", "백작가", "송외교", "유사업", "한승무"] },
+  { id: 3, code: "t3", layout: "radial", title: "03. 심해 3,000m 해저기지 산소 차단 사건", scene: "중앙 통제실", victim: "도소장", roles: ["고잠수", "문생물", "배통신", "안의무", "오엔지", "조대장"] },
+  { id: 4, code: "t4", layout: "manor", title: "04. 청담동 하이엔드 성형외과 원장 살인", scene: "VIP 회복실", victim: "류원장", roles: ["김실장", "노간호", "마부원", "박배우", "윤사모", "차브로"] },
+  { id: 5, code: "t5", layout: "train", title: "05. 명문 사립고 기숙사 시험지 유출 살인", scene: "3층 교무실", victim: "문부장", roles: ["강교감", "김전교", "박학부", "서행정", "이학생", "최체육"] },
+  { id: 6, code: "t6", layout: "manor", title: "06. 재벌가 한옥 별장 종갓집 제사 살인", scene: "안채 대청마루", victim: "박종손", roles: ["김며느", "박차남", "배지관", "오관리", "이종부", "정친척"] },
+  { id: 7, code: "t7", layout: "radial", title: "07. 5성급 호텔 펜트하우스 파티 추락사", scene: "스카이 테라스", victim: "서회장", roles: ["구매니", "민디자", "신지배", "안모델", "장보디", "하감독"] },
+  { id: 8, code: "t8", layout: "train", title: "08. K-POP 대형 기획사 연습생 데뷔조 살인", scene: "B1 메인 녹음실", victim: "손프로", roles: ["강보컬", "김센터", "박작곡", "서안무", "윤대표", "한매니"] },
+  { id: 25, code: "t25", layout: "t25", title: "25. 심야 비디오방 밀실 살인", scene: "7번 부스 및 영사실", victim: "박사장", roles: ["도알바", "오수집", "서평론", "문감독", "강단골", "박사장"] }
+];
+
+const WEAPON_CATALOG = [
+  { name: "고급 과도", photoUrl: `./weapons/고급 과도${IMG_EXT}`, causeDesc: "좌측 흉부 자창(깊이 9cm) 실혈사" },
+  { name: "유리 문진", photoUrl: `./weapons/문진${IMG_EXT}`, causeDesc: "우측 두개골 반구형 함몰 골절 및 뇌출혈" },
+  { name: "크롬 아령", photoUrl: `./weapons/아령${IMG_EXT}`, causeDesc: "정수리 좌열창 및 두개골 골절" },
+  { name: "황금 트로피", photoUrl: `./weapons/트로피${IMG_EXT}`, causeDesc: "측두부 사각 모서리 함몰 골절" },
+  { name: "삼베 밧줄", photoUrl: `./weapons/밧줄${IMG_EXT}`, causeDesc: "경부 압박에 의한 기계적 질식사" },
+  { name: "비디오 모니터 암", photoUrl: `./t25/w_video_arm.png`, causeDesc: "우측 두개골 함몰 골절" }
+];
+
+const T1_FIXED_CASE = {
+  culpritAlias: "정주치",
+  trueWeapon: "유리 문진",
+  causeDesc: "우측 두개골 반구형 함몰 골절 및 급성 뇌출혈",
+  culpritMotive: "불법 임상·제약사 리베이트 장부가 강회장 손에 들어갔고, 내일 오전 09:00 검찰 고발장 접수를 막기 위해 범행.",
+  safeCode: "0419",
+  safeHint: "둘째의 기일.",
+  roles: {
+    "강비서": { age: 31, isCulprit: false, phonePin: "7319", phoneHint: "자주 다루던 공증 번호.", past: "7년간 블랙우드 대저택과 그룹의 결재·비자금·일정을 총괄한 최측근 비서.", motive: "강회장에게 7년간의 노고를 배신당한 분노.", alibi: "• 21:05 ~ 21:20 : 1F 응접실\n• 21:33 ~ 21:40 : 2F 비밀 서재 언쟁", weakness: "21:33 서재 언쟁 중 유언장 사본 1장 빼돌림.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
+    "박사모": { age: 52, isCulprit: false, phonePin: "1104", phoneHint: "출국 편명/날짜.", past: "안주인.", motive: "지분 방어.", alibi: "• 21:22 ~ 21:35 : 통화", weakness: "서재 앞 목격.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
+    "이장남": { age: 34, isCulprit: false, phonePin: "0420", phoneHint: "날짜.", past: "장남.", motive: "채무.", alibi: "• 21:05 ~ 21:25 : 당구장", weakness: "송금 시도.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
+    "정주치": { age: 41, isCulprit: true, phonePin: "8824", phoneHint: "처방 코드.", past: "주치의.", motive: "리베이트 은폐.", alibi: "• 21:19 ~ 21:24 : 주방", weakness: "진범.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
+    "조셰프": { age: 38, isCulprit: false, phonePin: "1508", phoneHint: "연월.", past: "셰프.", motive: "원한.", alibi: "• 21:05 ~ 21:18 : 주방", weakness: "와인잔.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
+    "최변호": { age: 49, isCulprit: false, phonePin: "2026", phoneHint: "연도.", past: "변호사.", motive: "수수료.", alibi: "• 21:05 ~ 21:20 : 응접실", weakness: "사본 갈등.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } }
+  }
+};
+const T1_GUARD_LOG = `[블랙우드 대저택 경비실 야간 일지]\n21:43 서재 문 개방 / 21:50 폐쇄.`;
+
+let peer = null, isHost = false, isSoloMode = false, hostConn = null, guestConns = [];
+let myNickname = "", roomCode = "", selectedThemeIdx = 0, playedThemeIds = [];
+let players = [], round = 1, characterPool = [], takenEnvelopes = {}, myChosenEnvelopeIdx = -1;
+let currentCase = {}, myClues = [], publicClues = [], activeClueFilter = "ALL", selectedClueId = null, selectedClueIsMine = true;
+let activePhoneClue = null, phonePinBuffer = "", unlockedPhones = {}, phoneFails = {}, activePhoneAppKey = null, activeKakaoRoomIdx = null, activeLockSpot = null, lockFails = {};
+let showingSubmap = false, activeBoardStyle = "white";
+
+const PHASES = [
+  { name: "1차 현장 수색", isSearch: true },
+  { name: "1차 취조실 토론", isSearch: false },
+  { name: "2차 추가 수색", isSearch: true },
+  { name: "최종 토론", isSearch: false }
+];
+let phaseIdx = 0, roomsData = {}, currentRoom = null, searchedObjects = {}, votesSubmitted = {};
+
+window.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('theme-select');
+  sel.innerHTML = THEMES.map((t, idx) => `<option value="${idx}">${t.title}</option>`).join('') + `<option value="random">🎲 무작위 테마 선택 (1~8, 25)</option>`;
+});
+
+function setConnStatus(msg, isErr = false) {
+  const el = document.getElementById('conn-status');
+  el.style.color = isErr ? '#fb7185' : 'var(--champagne)';
+  el.innerText = msg;
+}
+
+function startSoloTestMode() {
+  const nick = document.getElementById('nickname-input').value.trim() || "테스터";
+  myNickname = nick; isSoloMode = true; isHost = true; roomCode = "SOLO";
+  peer = { id: "solo_me" };
+  players = [{ id: "solo_me", nickname: myNickname, isBot: false, score: 0 }];
+  for (let i = 0; i < 5; i++) addBot(true);
+  document.getElementById('room-code').innerText = "SOLO";
+  document.getElementById('lobby-role-badge').innerText = "SOLO TEST · 6인 풀모드";
+  document.getElementById('host-controls').style.display = 'block';
+  document.getElementById('guest-wait-msg').style.display = 'none';
+  document.getElementById('theme-select').disabled = false;
+  document.getElementById('screen-title').style.display = 'none';
+  document.getElementById('screen-lobby').style.display = 'flex';
+  renderLobby();
+}
+
+function createRoomAndGoLobby() {
+  const nick = document.getElementById('nickname-input').value.trim();
+  if (!nick) return alert("닉네임을 먼저 입력해 주세요.");
+  myNickname = nick; isSoloMode = false;
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  roomCode = Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+  setConnStatus("방 생성 중...");
+  document.getElementById('btn-create-room').disabled = true;
+
+  peer = new Peer('CSARCH-' + roomCode);
+  peer.on('open', () => {
+    isHost = true; guestConns = [];
+    players = [{ id: peer.id, nickname: myNickname, isBot: false, score: 0 }];
+    for (let i = 0; i < 5; i++) addBot(true);
+    document.getElementById('room-code').innerText = roomCode;
+    document.getElementById('lobby-role-badge').innerText = "HOST · 방장 대기실";
+    document.getElementById('host-controls').style.display = 'block';
+    document.getElementById('guest-wait-msg').style.display = 'none';
+    document.getElementById('theme-select').disabled = false;
+    document.getElementById('screen-title').style.display = 'none';
+    document.getElementById('screen-lobby').style.display = 'flex';
+    renderLobby();
+  });
+  peer.on('connection', (conn) => {
+    conn.on('data', (data) => handleHostReceive(conn, data));
+    conn.on('close', () => {
+      guestConns = guestConns.filter(c => c.peer !== conn.peer);
+      players = players.filter(p => p.id !== conn.peer);
+      broadcastLobbyState(); renderLobby();
+    });
+  });
+  peer.on('error', (err) => {
+    document.getElementById('btn-create-room').disabled = false;
+    setConnStatus("방 생성 오류: " + err.type, true);
+  });
+}
+
+function joinRoomByCode() {
+  const nick = document.getElementById('nickname-input').value.trim();
+  if (!nick) return alert("닉네임을 먼저 입력해 주세요.");
+  const code = document.getElementById('join-code-input').value.trim().toUpperCase();
+  if (code.length < 4) return alert("초대 코드 5자리를 입력해 주세요.");
+  myNickname = nick; roomCode = code; isSoloMode = false;
+  setConnStatus(`[${roomCode}] 접속 중...`);
+  document.getElementById('btn-join-room').disabled = true;
+
+  peer = new Peer();
+  peer.on('open', () => {
+    hostConn = peer.connect('CSARCH-' + roomCode, { reliable: true });
+    hostConn.on('open', () => {
+      isHost = false;
+      hostConn.send({ type: 'JOIN', nickname: myNickname });
+      document.getElementById('room-code').innerText = roomCode;
+      document.getElementById('lobby-role-badge').innerText = "GUEST · 참가 완료";
+      document.getElementById('host-controls').style.display = 'none';
+      document.getElementById('guest-wait-msg').style.display = 'block';
+      document.getElementById('theme-select').disabled = true;
+      document.getElementById('screen-title').style.display = 'none';
+      document.getElementById('screen-lobby').style.display = 'flex';
+      setConnStatus("");
+    });
+    hostConn.on('data', (data) => handleGuestReceive(data));
+    hostConn.on('close', () => { alert("연결이 종료되었습니다."); location.reload(); });
+  });
+}
+
+function handleHostReceive(conn, data) {
+  if (data.type === 'JOIN') {
+    if (players.filter(p => !p.isBot).length >= 6) { conn.send({ type: 'REJECT', msg: '정원이 가득 찼습니다.' }); return; }
+    guestConns.push(conn);
+    if (players.length >= 6) { const bIdx = players.findIndex(p => p.isBot); if (bIdx !== -1) players.splice(bIdx, 1); }
+    players.push({ id: conn.peer, nickname: data.nickname, isBot: false, score: 0 });
+    renderLobby(); broadcastLobbyState();
+  } else if (data.type === 'PICK_ENVELOPE') {
+    if (takenEnvelopes[data.idx] === undefined) {
+      takenEnvelopes[data.idx] = conn.peer;
+      broadcastData({ type: 'ENVELOPE_UPDATE', takenEnvelopes });
+      renderEnvelopes(); checkAllPlayersPicked();
+    }
+  } else if (data.type === 'CHAT') {
+    addChat(data.sender, data.text, false, data.quotedClue || null);
+    broadcastData(data, conn.peer);
+  } else if (data.type === 'SHARE_CLUE') {
+    publicClues.push(data.clue); renderClues(); showDot('discuss');
+    addChat(data.sender, `[${data.clue.title}] 증거 보드에 부착됨.`, false, data.clue);
+    broadcastData(data, conn.peer);
+  } else if (data.type === 'SUBMIT_VOTE') {
+    votesSubmitted[conn.peer] = data.vote; checkAllVotesDone();
+  }
+}
+
+function handleGuestReceive(data) {
+  if (data.type === 'REJECT') { alert(data.msg); location.reload(); }
+  else if (data.type === 'LOBBY_STATE') { players = data.players; selectedThemeIdx = data.selectedThemeIdx; document.getElementById('theme-select').value = selectedThemeIdx; renderLobby(); }
+  else if (data.type === 'START_PICK') { players = data.players; selectedThemeIdx = data.selectedThemeIdx; characterPool = data.characterPool; currentCase = data.currentCase; takenEnvelopes = {}; myChosenEnvelopeIdx = -1; openPickScreenUI(); }
+  else if (data.type === 'ENVELOPE_UPDATE') { takenEnvelopes = data.takenEnvelopes; renderEnvelopes(); }
+  else if (data.type === 'START_INVESTIGATION') { players = data.players; enterInvestigation(); }
+  else if (data.type === 'SYNC_PHASE') { startPhase(data.phaseIdx); }
+  else if (data.type === 'CHAT') { addChat(data.sender, data.text, false, data.quotedClue || null); }
+  else if (data.type === 'SHARE_CLUE') { publicClues.push(data.clue); renderClues(); showDot('discuss'); addChat(data.sender, `[${data.clue.title}] 증거 보드에 부착됨.`, false, data.clue); }
+  else if (data.type === 'SHOW_RESULT') { showResultModalUI(data.resultsHtml); }
+}
+
+function broadcastData(payload, excludePeerId = null) {
+  if (!isHost || isSoloMode) return;
+  guestConns.forEach(c => { if (c.open && c.peer !== excludePeerId) c.send(payload); });
+}
+function broadcastLobbyState() { broadcastData({ type: 'LOBBY_STATE', players, selectedThemeIdx }); }
+
+function onThemeChange() {
+  const val = document.getElementById('theme-select').value;
+  selectedThemeIdx = (val === 'random') ? Math.floor(Math.random() * THEMES.length) : parseInt(val, 10);
+  if (isHost) broadcastLobbyState();
+}
+
+function addBot(silent = false) {
+  if (players.length >= 6) { if (!silent) alert("최대 6명까지 가능합니다."); return; }
+  const botNum = players.filter(p => p.isBot).length + 1;
+  players.push({ id: 'bot_' + Date.now() + Math.random(), nickname: `AI 봇 ${botNum}`, isBot: true, score: 0 });
+  if (!silent) { renderLobby(); broadcastLobbyState(); }
+}
+
+function removeBot() {
+  if (players.length <= 3) return alert("최소 3명이 필요합니다.");
+  for (let i = players.length - 1; i >= 0; i--) { if (players[i].isBot) { players.splice(i, 1); break; } }
+  renderLobby(); broadcastLobbyState();
+}
+
+function renderLobby() {
+  const myId = peer ? peer.id : 'solo_me';
+  document.getElementById('lobby-list').innerHTML = players.map((p, i) => `
+    <div class="roster-row">
+      <span><strong>${p.nickname}</strong> ${p.id === myId ? '(나)' : ''}</span>
+      <span style="color:var(--champagne); font-size:10.5px; font-weight:800;">${i === 0 ? 'HOST' : (p.isBot ? 'BOT' : 'READY')}</span>
+    </div>
+  `).join('');
+}
+
+function getActiveTheme() { return THEMES[selectedThemeIdx] || THEMES[0]; }
+
+function hostStartGame(forceNewTheme = false) {
+  if (!isHost) return;
+  if (forceNewTheme) {
+    const candidates = THEMES.map((_, idx) => idx).filter(idx => !playedThemeIds.includes(THEMES[idx].id));
+    selectedThemeIdx = candidates.length > 0 ? candidates[Math.floor(Math.random() * candidates.length)] : (selectedThemeIdx + 1) % THEMES.length;
+    if (candidates.length === 0) playedThemeIds = [];
+  } else if (round === 1) {
+    const val = document.getElementById('theme-select').value;
+    selectedThemeIdx = (val === 'random') ? Math.floor(Math.random() * THEMES.length) : parseInt(val, 10);
+  }
+
+  const theme = getActiveTheme();
+  if (!playedThemeIds.includes(theme.id)) playedThemeIds.push(theme.id);
+
+  const extCase = window.CASE_DATA && window.CASE_DATA[theme.code];
+  const roleNames = extCase && extCase.roles ? Object.keys(extCase.roles) : theme.roles;
+  const selectedRoles = roleNames.slice(0, players.length).map((name, idx) => ({
+    name,
+    roomFile: `${theme.code}_r${idx + 1}${IMG_EXT}`
+  }));
+
+  if (extCase && extCase.roles) {
+    characterPool = selectedRoles.map((roleObj, idx) => {
+      const rp = extCase.roles[roleObj.name] || {};
+      return {
+        alias: roleObj.name,
+        age: rp.age || (30 + idx * 3),
+        roomFile: roleObj.roomFile,
+        isCulprit: Boolean(rp.isCulprit),
+        past: rp.past || `${theme.title} 관계자.`,
+        motive: rp.motive || "사건 관련 갈등.",
+        alibi: rp.alibi || "• 동선 확인 필요.",
+        weakness: rp.weakness || "특이사항 확인 필요.",
+        phonePin: rp.phonePin || "0000",
+        phoneHint: rp.phoneHint || "4자리 암호.",
+        phoneData: rp.phoneData || { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] }
+      };
+    });
+    const matchedWeapon = WEAPON_CATALOG.find(w => w.name === extCase.trueWeapon) || { name: extCase.trueWeapon || "현장 흉기", causeDesc: extCase.causeDesc || "사망 원인 확인 중" };
+    currentCase = {
+      culpritAlias: extCase.culpritAlias || selectedRoles[0].name,
+      culpritMotive: extCase.culpritMotive || "",
+      weaponObj: matchedWeapon,
+      trueWeapon: matchedWeapon.name,
+      causeDesc: extCase.causeDesc || matchedWeapon.causeDesc
+    };
+  } else if (theme.id === 1) {
+    characterPool = selectedRoles.map(roleObj => {
+      const rp = T1_FIXED_CASE.roles[roleObj.name];
+      return { alias: roleObj.name, age: rp.age, roomFile: roleObj.roomFile, ...rp };
+    });
+    const wObj = WEAPON_CATALOG.find(w => w.name === T1_FIXED_CASE.trueWeapon);
+    currentCase = {
+      culpritAlias: T1_FIXED_CASE.culpritAlias,
+      culpritMotive: T1_FIXED_CASE.culpritMotive,
+      weaponObj: wObj,
+      trueWeapon: wObj.name,
+      causeDesc: T1_FIXED_CASE.causeDesc
+    };
+  } else {
+    const culpritIdx = Math.floor(Math.random() * selectedRoles.length);
+    characterPool = selectedRoles.map((roleObj, idx) => ({
+      alias: roleObj.name, age: 30 + idx * 4, roomFile: roleObj.roomFile,
+      isCulprit: idx === culpritIdx,
+      past: `${theme.title} 사건 관계자 (${roleObj.name}).`,
+      motive: "피해자와의 갈등.",
+      alibi: "• 현장 인근 체류.",
+      weakness: idx === culpritIdx ? "현장 흔적 주의." : "알리바이 불명확.",
+      phonePin: "0419", phoneHint: "중요한 날짜 4자리.",
+      phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] }
+    }));
+    const wObj = WEAPON_CATALOG[theme.id % WEAPON_CATALOG.length];
+    currentCase = {
+      culpritAlias: characterPool[culpritIdx].alias,
+      culpritMotive: characterPool[culpritIdx].motive,
+      weaponObj: wObj, trueWeapon: wObj.name, causeDesc: wObj.causeDesc
+    };
+  }
+
+  takenEnvelopes = {}; myChosenEnvelopeIdx = -1;
+  broadcastData({ type: 'START_PICK', players, selectedThemeIdx, characterPool, currentCase });
+  openPickScreenUI();
+}
+
+function openPickScreenUI() {
+  document.getElementById('screen-lobby').style.display = 'none';
+  document.getElementById('screen-game').style.display = 'none';
+  document.getElementById('screen-pick').style.display = 'flex';
+  document.getElementById('pick-theme-kicker').innerText = getActiveTheme().title;
+  renderEnvelopes();
+}
+
+function renderEnvelopes() {
+  const myId = peer ? peer.id : 'solo_me';
+  document.getElementById('envelope-grid').innerHTML = characterPool.map((char, idx) => {
+    const takerId = takenEnvelopes[idx];
+    const isTakenByOther = takerId && takerId !== myId;
+    return `
+      <div class="sealed-card ${isTakenByOther ? 'taken' : ''}" onclick="pickEnvelope(${idx})">
+        <div style="font-size:28px; margin-bottom:8px;">✉️</div>
+        <div class="serif" style="font-size:18px; font-weight:900; color:var(--champagne-bright);">${char.alias} (${char.age}세)</div>
+        <div style="font-size:11px; color:${isTakenByOther ? '#fb7185' : 'var(--text-sub)'}; margin-top:4px;">${isTakenByOther ? '선택됨' : '기밀 서신'}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function pickEnvelope(chosenIdx) {
+  if (myChosenEnvelopeIdx !== -1) return;
+  const myId = peer ? peer.id : 'solo_me';
+  if (takenEnvelopes[chosenIdx] && takenEnvelopes[chosenIdx] !== myId) return;
+
+  myChosenEnvelopeIdx = chosenIdx;
+  const me = players.find(p => p.id === myId);
+  Object.assign(me, characterPool[chosenIdx]);
+
+  if (isHost) {
+    takenEnvelopes[chosenIdx] = myId;
+    broadcastData({ type: 'ENVELOPE_UPDATE', takenEnvelopes });
+    renderEnvelopes();
+  } else {
+    hostConn.send({ type: 'PICK_ENVELOPE', idx: chosenIdx });
+  }
+
+  document.getElementById('letter-body').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <div class="serif" style="font-size:20px; font-weight:900;">${me.alias} (${me.age}세)</div>
+      <span style="padding:4px 10px; font-size:11px; font-weight:900; background:${me.isCulprit?'#881337':'#1c1917'}; color:#f3ede2;">${me.isCulprit ? '진범' : '용의자'}</span>
+    </div>
+    <div class="p-block"><div class="p-label">신분 및 과거사</div><div class="p-text">${me.past}</div></div>
+    <div class="p-block"><div class="p-label">동기</div><div class="p-text">${me.motive}</div></div>
+    <div class="p-block"><div class="p-label">당일 상세 알리바이 및 동선</div><div class="p-text" style="font-weight:700;">${me.alibi}</div></div>
+    <div class="p-block" style="border:none; margin-bottom:0; padding-bottom:0;">
+      <div class="p-label" style="color:#881337;">기밀 지령 / 숨기는 비밀</div>
+      <div class="p-text" style="color:#881337;">${me.weakness}</div>
+    </div>
+  `;
+  document.getElementById('letter-modal').style.display = 'flex';
+}
+
+function checkAllPlayersPicked() {
+  if (!isHost) return;
+  const humans = players.filter(p => !p.isBot);
+  if (Object.keys(takenEnvelopes).length >= humans.length) {
+    const remaining = characterPool.filter((_, idx) => takenEnvelopes[idx] === undefined);
+    players.filter(p => p.isBot).forEach((bot, bIdx) => { if (remaining[bIdx]) Object.assign(bot, remaining[bIdx]); });
+    broadcastData({ type: 'START_INVESTIGATION', players });
+  }
+}
+
+function enterInvestigation() {
+  if (isHost) checkAllPlayersPicked();
+  document.getElementById('letter-modal').style.display = 'none';
+  document.getElementById('screen-pick').style.display = 'none';
+  document.getElementById('screen-game').style.display = 'flex';
+  setupInvestigation();
+}
+
+function setupInvestigation() {
+  const theme = getActiveTheme();
+  const me = players.find(p => p.id === (peer ? peer.id : 'solo_me'));
+  myClues = []; publicClues = []; activeClueFilter = "ALL";
+  searchedObjects = {}; votesSubmitted = {}; unlockedPhones = {}; phoneFails = {}; lockFails = {}; showingSubmap = false;
+  document.getElementById('chat-log').innerHTML = '';
+  document.getElementById('personal-memo').value = '';
+
+  document.getElementById('case-title-header').innerText = theme.title;
+  document.getElementById('case-code-badge').innerText = `CASE #${String(theme.id).padStart(2, '0')}`;
+  document.getElementById('case-desc').innerHTML = `
+    <strong>• 피해자:</strong> ${theme.victim}<br>
+    <strong>• 추정 사망 시각:</strong> 21:45경<br>
+    <strong>• 사인:</strong> ${currentCase.causeDesc}
+  `;
+
+  document.getElementById('profile-alias').innerText = `${me.alias} (${me.age}세)`;
+  document.getElementById('profile-role').innerHTML = me.isCulprit
+    ? `<span style="color:var(--burgundy-bright);">진범 (${currentCase.trueWeapon})</span>`
+    : `<span style="color:var(--champagne);">용의자</span>`;
+  document.getElementById('profile-past').innerText = me.past;
+  document.getElementById('profile-motive').innerText = me.motive;
+  document.getElementById('profile-alibi').innerText = me.alibi;
+  document.getElementById('profile-weakness').innerText = me.weakness;
+
+  document.getElementById('btn-next-phase').style.display = isHost ? 'inline-block' : 'none';
+  document.getElementById('btn-toggle-submap').style.display = TWO_STAGE_IDS.has(theme.id) ? 'inline-block' : 'none';
+
+  buildRooms(); renderFloorplan(); exitRoom(); renderClues(); switchTab('profile'); startPhase(0);
+}
+
+function switchTab(tabKey) {
+  document.querySelectorAll('.view-pane').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.index-tab').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.m-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('panel-' + tabKey).classList.add('active');
+  document.getElementById('pc-tab-' + tabKey)?.classList.add('active');
+  document.getElementById('m-tab-' + tabKey)?.classList.add('active');
+  const dot = document.getElementById('dot-' + tabKey);
+  if (dot) dot.style.display = 'none';
+}
+
+function showDot(tabKey) {
+  if (!document.getElementById('panel-' + tabKey).classList.contains('active')) {
+    const dot = document.getElementById('dot-' + tabKey);
+    if (dot) dot.style.display = 'block';
+  }
+}
+
+function requestNextPhase() {
+  if (!isHost) return;
+  if (phaseIdx < PHASES.length - 1) {
+    const nextIdx = phaseIdx + 1;
+    broadcastData({ type: 'SYNC_PHASE', phaseIdx: nextIdx });
+    startPhase(nextIdx);
+  } else {
+    broadcastData({ type: 'SYNC_PHASE', phaseIdx: 4 });
+    openVoteModal();
+  }
+}
+
+function startPhase(idx) {
+  if (idx >= PHASES.length) { openVoteModal(); return; }
+  phaseIdx = idx;
+  const p = PHASES[idx];
+  document.getElementById('phase-label').innerText = p.name;
+  document.getElementById('btn-next-phase').innerText = (idx === PHASES.length - 1) ? "최종 지목 ➔" : "다음 단계 ➔";
+
+  if (p.isSearch) {
+    document.getElementById('search-locked-msg').style.display = 'none';
+    document.getElementById('search-active-box').style.display = 'flex';
+    exitRoom();
+    if (idx === 2) switchTab('search');
+  } else {
+    document.getElementById('search-locked-msg').style.display = 'block';
+    document.getElementById('search-active-box').style.display = 'none';
+    document.getElementById('modal-action').style.display = 'none';
+    switchTab('discuss');
+  }
+}
+
+const SCENE_ZONES = [
+  { id: 'sc_b1', name: '야간 일지', l: 2, t: 10, w: 20, h: 24, deepHidden: false },
+  { id: 'sc_chair', name: '좌측 의자 밑', l: 2, t: 62, w: 20, h: 34, deepHidden: true },
+  { id: 'sc_curtain_l', name: '좌측 창가/탁자', l: 24, t: 10, w: 16, h: 46, deepHidden: false },
+  { id: 'sc_fireplace', name: '벽난로/환기구', l: 42, t: 22, w: 16, h: 36, deepHidden: true },
+  { id: 'sc_shelf', name: '서가/선반', l: 60, t: 10, w: 18, h: 36, deepHidden: false },
+  { id: 'sc_clock', name: '전표/시계', l: 80, t: 10, w: 18, h: 40, deepHidden: false },
+  { id: 'sc_rug', name: '바닥 흔적', l: 24, t: 62, w: 20, h: 34, deepHidden: true },
+  { id: 'sc_blood', name: '시신 감식', l: 46, t: 62, w: 20, h: 34, deepHidden: false },
+  { id: 'sc_ink', name: '피해자 소지품', l: 68, t: 64, w: 14, h: 30, deepHidden: false },
+  { id: 'sc_b4', name: '잠긴 금고', l: 84, t: 68, w: 14, h: 28, deepHidden: true }
+];
+
+const ROOM_ZONES = [
+  { id: 'rm_frame', name: '액자/서류', l: 4, t: 10, w: 22, h: 30, deepHidden: false },
+  { id: 'rm_pillow', name: '베개', l: 2, t: 44, w: 22, h: 20, deepHidden: false },
+  { id: 'rm_underbed', name: '침대 밑', l: 2, t: 78, w: 24, h: 18, deepHidden: true },
+  { id: 'rm_desk_top', name: '스마트폰', l: 40, t: 44, w: 20, h: 18, deepHidden: false },
+  { id: 'rm_d1', name: '상단 서랍', l: 40, t: 64, w: 20, h: 15, deepHidden: false },
+  { id: 'rm_d2', name: '하단 서랍', l: 40, t: 81, w: 20, h: 15, deepHidden: true },
+  { id: 'rm_trash', name: '휴지통', l: 27, t: 72, w: 12, h: 24, deepHidden: true },
+  { id: 'rm_coat', name: '외투', l: 64, t: 20, w: 14, h: 46, deepHidden: false },
+  { id: 'rm_c_btm', name: '수납장 하단', l: 82, t: 54, w: 15, h: 42, deepHidden: true },
+  { id: 'rm_c_top', name: '수납장 상단', l: 82, t: 14, w: 15, h: 36, deepHidden: true }
+];
+
+function buildRooms() {
+  const theme = getActiveTheme();
+  const folder = `${BG_ROOT}/${theme.code}`;
+  const extCase = window.CASE_DATA && window.CASE_DATA[theme.code];
+  roomsData = {};
+
+  if (extCase && extCase.sceneObjects) {
+    roomsData['scene'] = {
+      label: theme.scene, sub: '현장', type: 'scene',
+      photoUrl: `${folder}/${theme.code}_scene${IMG_EXT}`, fallbackUrl: `${BG_ROOT}/t1/t1_scene${IMG_EXT}`,
+      objects: extCase.sceneObjects
+    };
+  } else {
+    roomsData['scene'] = {
+      label: theme.scene, sub: '현장', type: 'scene',
+      photoUrl: `${folder}/${theme.code}_scene${IMG_EXT}`, fallbackUrl: `${BG_ROOT}/t1/t1_scene${IMG_EXT}`,
+      objects: {
+        'sc_b1': { clue: { ownerGroup: "현장", tier: 3, iconKey: 'letter', type: 'a4', title: '경비실 야간 일지', photoUrl: `./clues/펼쳐진노트${IMG_EXT}`, text: T1_GUARD_LOG } },
+        'sc_blood': { isActionSpot: true, actionTitle: "시신 감식", actionDesc: "확인할 항목", choices: [{ label: "두부 확인", clue: { ownerGroup: "현장", tier: 3, iconKey: 'letter', type: 'a4', title: '감식 소견', text: currentCase.causeDesc } }] },
+        'sc_b4': { isLocked: true, unlockCode: T1_FIXED_CASE.safeCode, lockHint: T1_FIXED_CASE.safeHint, clue: { ownerGroup: "현장", tier: 3, iconKey: 'letter', type: 'a4', title: '금고 서류', text: '원본 보관.' } }
+      }
+    };
+  }
+
+  players.forEach(p => {
+    const key = `room_${p.alias}`;
+    const extRole = extCase && extCase.roles && extCase.roles[p.alias];
+    const phone = {
+      ownerGroup: p.alias, tier: 3, iconKey: 'phone', type: 'phone', title: `${p.alias}의 폰`,
+      owner: p.alias, pinCode: p.phonePin, pinHint: p.phoneHint, phoneData: p.phoneData
+    };
+    const objMap = Object.assign({ 'rm_desk_top': { clue: phone } }, (extRole && extRole.roomObjects) || {});
+    roomsData[key] = {
+      label: `${p.alias} 방`, sub: p.nickname, type: 'room',
+      photoUrl: `${folder}/${p.roomFile}`, fallbackUrl: `${BG_ROOT}/t1/t1_r1${IMG_EXT}`,
+      objects: objMap
+    };
+  });
+}
+
+function toggleSubmap() { showingSubmap = !showingSubmap; renderFloorplan(); }
+
+function renderFloorplan() {
+  const theme = getActiveTheme();
+  const suffix = showingSubmap ? "_submap" : "_map";
+  document.getElementById('floorplan-title').innerText = `${theme.title} ${showingSubmap ? '(서브맵)' : '설계도'}`;
+  document.getElementById('btn-toggle-submap').innerText = showingSubmap ? "전체 지도로 복귀" : "본관 서브맵 전환";
+
+  const bpEl = document.getElementById('blueprint-img');
+  bpEl.onerror = function () { if (!this.dataset.retried) { this.dataset.retried = "1"; this.src = safeImg(`${BG_ROOT}/t1/t1_map${IMG_EXT}`); } };
+  delete bpEl.dataset.retried;
+  bpEl.src = safeImg(`${BG_ROOT}/${theme.code}/${theme.code}${suffix}${IMG_EXT}`);
+
+  const presetCoords = MAP_PRESETS[theme.layout] || MAP_PRESETS.manor;
+  const keys = Object.keys(roomsData);
+
+  document.getElementById('blueprint-zones-layer').innerHTML = keys.map((k, idx) => {
+    const r = roomsData[k];
+    const pos = presetCoords[idx % presetCoords.length];
+    return `<div class="map-room-zone ${r.type==='scene'?'scene-zone':''}" style="left:${pos.l}%; top:${pos.t}%; width:${pos.w}%; height:${pos.h}%;" onclick="enterRoom('${k}')"><div class="map-zone-title serif">${r.label}</div><div class="map-zone-sub">${r.sub}</div></div>`;
+  }).join('');
+
+  document.getElementById('room-quick-bar').innerHTML = keys.map(k => {
+    const r = roomsData[k];
+    return `<button class="room-quick-btn ${r.type==='scene'?'btn-burgundy':'btn-outline'}" onclick="enterRoom('${k}')">${r.type==='scene'?'🚨 ':'🚪 '}${r.label}</button>`;
+  }).join('');
+}
+
+function enterRoom(key) {
+  currentRoom = key;
+  const r = roomsData[key];
+  document.getElementById('floorplan-view').style.display = 'none';
+  document.getElementById('interior-view').style.display = 'flex';
+  document.getElementById('interior-room-title').innerText = r.label;
+  const imgEl = document.getElementById('room-photo-img');
+  imgEl.onerror = function () { if (!this.dataset.retried) { this.dataset.retried = "1"; this.src = safeImg(r.fallbackUrl); } };
+  delete imgEl.dataset.retried;
+  imgEl.src = safeImg(r.photoUrl);
+  renderRoomHotspots();
+}
+
+function renderRoomHotspots() {
+  if (!currentRoom) return;
+  const r = roomsData[currentRoom];
+  const zones = (r.type === 'scene') ? SCENE_ZONES : ROOM_ZONES;
+  document.getElementById('hotspots-layer').innerHTML = zones.map(z => {
+    const target = r.objects[z.id];
+    const uniqueKey = `${currentRoom}_${z.id}`;
+    const hasUnfound = target && (target.clue || target.isLocked || target.isActionSpot) && !searchedObjects[uniqueKey];
+    return `<div class="invisible-zone" style="left:${z.l}%; top:${z.t}%; width:${z.w}%; height:${z.h}%;" onclick="inspectProp('${z.id}', '${z.name}')">${hasUnfound ? `<div class="clue-glint ${z.deepHidden?'deep-hidden':''}"></div>` : ''}</div>`;
+  }).join('');
+}
+
+function exitRoom() {
+  currentRoom = null;
+  document.getElementById('interior-view').style.display = 'none';
+  document.getElementById('floorplan-view').style.display = 'flex';
+}
+
+function inspectProp(propId, propName) {
+  if (!PHASES[phaseIdx].isSearch || !currentRoom) return;
+  const target = roomsData[currentRoom].objects[propId];
+  if (!target) return;
+  const uniqueKey = `${currentRoom}_${propId}`;
+
+  if (target.isLocked && !target.unlocked) {
+    activeLockSpot = { target, uniqueKey };
+    document.getElementById('lock-hint-desc').innerText = lockFails[uniqueKey] ? `힌트: ${target.lockHint}` : "";
+    document.getElementById('lock-code-input').value = '';
+    document.getElementById('modal-lock').style.display = 'flex';
+    return;
+  }
+  if (target.isActionSpot) {
+    if (searchedObjects[uniqueKey]) { showSearchToast("이미 확인함."); return; }
+    document.getElementById('action-title').innerText = target.actionTitle;
+    document.getElementById('action-desc').innerText = target.actionDesc;
+    document.getElementById('action-buttons').innerHTML = target.choices.map((ch, cIdx) => `<button class="btn-outline" style="text-align:left;" onclick="resolveActionChoice('${propId}', ${cIdx})">${cIdx + 1}. ${ch.label}</button>`).join('') + `<button class="btn-burgundy" onclick="document.getElementById('modal-action').style.display='none'">닫기</button>`;
+    document.getElementById('modal-action').style.display = 'flex';
+    return;
+  }
+  if (target.clue) {
+    if (searchedObjects[uniqueKey]) { showSearchToast("이미 회수함."); return; }
+    searchedObjects[uniqueKey] = true; renderRoomHotspots(); collectClueObject(target.clue);
+  } else {
+    showSearchToast(`[${propName}] ${target.emptyMsg || "특이사항 없음."}`);
+  }
+}
+
+function resolveActionChoice(propId, choiceIdx) {
+  document.getElementById('modal-action').style.display = 'none';
+  const choice = roomsData[currentRoom].objects[propId].choices[choiceIdx];
+  const uniqueKey = `${currentRoom}_${propId}`;
+  if (choice.clue) { searchedObjects[uniqueKey] = true; renderRoomHotspots(); collectClueObject(choice.clue); }
+  else showSearchToast(choice.emptyMsg || "단서 없음.");
+}
+
+function collectClueObject(rawClue) {
+  const clue = { id: Date.now() + Math.random(), shared: false, ...rawClue };
+  myClues.push(clue); renderClues(); showDot('clues');
+  if (clue.type === 'phone') openPhoneModal(clue); else openClueModal(clue, true);
+}
+
+function tryUnlock() {
+  if (!activeLockSpot) return;
+  if (document.getElementById('lock-code-input').value.trim() === activeLockSpot.target.unlockCode) {
+    activeLockSpot.target.unlocked = true;
+    document.getElementById('modal-lock').style.display = 'none';
+    searchedObjects[activeLockSpot.uniqueKey] = true;
+    renderRoomHotspots(); collectClueObject(activeLockSpot.target.clue);
+  } else {
+    lockFails[activeLockSpot.uniqueKey] = true;
+    document.getElementById('lock-hint-desc').innerText = `힌트: ${activeLockSpot.target.lockHint}`;
+    alert("불일치.");
+  }
+}
+
+let toastTimer = null;
+function showSearchToast(msg) {
+  const el = document.getElementById('search-toast');
+  el.innerText = msg; el.classList.add('visible');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('visible'), 2200);
+}
+
+function switchBoardStyle(styleKey) {
+  activeBoardStyle = styleKey;
+  document.querySelectorAll('.board-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btab-' + styleKey)?.classList.add('active');
+  document.getElementById('board-bg-img').src = safeImg(BOARD_IMAGES[styleKey]);
+}
+
+function openPhoneModal(phoneClue) {
+  activePhoneClue = phoneClue; phonePinBuffer = ""; activeKakaoRoomIdx = null;
+  document.getElementById('phone-owner-label').innerText = phoneClue.owner;
+  if (unlockedPhones[phoneClue.title]) { document.getElementById('phone-lock-view').style.display = 'none'; goPhoneHome(); }
+  else {
+    document.getElementById('phone-lock-title').innerText = `${phoneClue.owner} 암호`;
+    document.getElementById('phone-lock-hint').innerText = phoneFails[phoneClue.title] ? `힌트: ${phoneClue.pinHint}` : "";
+    updatePinDots();
+    document.getElementById('phone-lock-view').style.display = 'flex';
+    document.getElementById('phone-home-view').style.display = 'none';
+    document.getElementById('phone-app-view').style.display = 'none';
+  }
+  document.getElementById('modal-phone').style.display = 'flex';
+}
+function pressPhoneKey(d) {
+  if (!activePhoneClue || phonePinBuffer.length >= 4) return;
+  phonePinBuffer += d; updatePinDots();
+  if (phonePinBuffer.length === 4) {
+    if (phonePinBuffer === activePhoneClue.pinCode) {
+      unlockedPhones[activePhoneClue.title] = true;
+      setTimeout(() => { document.getElementById('phone-lock-view').style.display = 'none'; goPhoneHome(); }, 120);
+    } else {
+      phoneFails[activePhoneClue.title] = true;
+      setTimeout(() => { document.getElementById('phone-lock-hint').innerText = `힌트: ${activePhoneClue.pinHint}`; clearPhonePin(); }, 120);
+    }
+  }
+}
+function clearPhonePin() { phonePinBuffer = ""; updatePinDots(); }
+function updatePinDots() { document.querySelectorAll('#phone-pin-dots .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < phonePinBuffer.length)); }
+function closePhoneModal() { document.getElementById('modal-phone').style.display = 'none'; }
+function goPhoneHome() {
+  if (activePhoneClue && !unlockedPhones[activePhoneClue.title]) return;
+  activePhoneAppKey = null; activeKakaoRoomIdx = null;
+  document.getElementById('phone-lock-view').style.display = 'none';
+  document.getElementById('phone-home-view').style.display = 'flex';
+  document.getElementById('phone-app-view').style.display = 'none';
+}
+function onPhoneAppBack() {
+  if (activePhoneAppKey === 'kakao' && activeKakaoRoomIdx !== null) {
+    activeKakaoRoomIdx = null;
+    renderKakaoView();
+    return;
+  }
+  goPhoneHome();
+}
+
+function getKakaoRoomKind(roomObj) {
+  if (roomObj.roomType) return roomObj.roomType;
+  const name = String(roomObj.room || "");
+  if (name.includes("나와의 채팅") || name.includes("스크랩") || name.includes("북마크")) return "scrap";
+  if (name.includes("광고") || name.includes("스팸") || name.includes("알림") || name.includes("쿠폰")) return "ad";
+  if (name.includes("단톡") || name.includes("그룹") || name.includes("팀")) return "group";
+  return "dm";
+}
+
+function renderKakaoView() {
+  const data = activePhoneClue.phoneData || {};
+  const rooms = data.kakao || [];
+  const bodyEl = document.getElementById('app-body');
+  const backBtn = document.getElementById('app-back-btn');
+  const titleEl = document.getElementById('app-title');
+
+  if (activeKakaoRoomIdx === null) {
+    backBtn.innerText = "◀ 홈";
+    titleEl.innerText = "채팅 목록";
+    if (!rooms.length) {
+      bodyEl.innerHTML = `<div style="color:#94a3b8; text-align:center; padding:24px 0;">대화 내역 없음</div>`;
+      return;
+    }
+    bodyEl.innerHTML = rooms.map((cr, idx) => {
+      const kind = getKakaoRoomKind(cr);
+      const msgs = cr.msgs || [];
+      const last = msgs[msgs.length - 1];
+      const preview = last ? (last.linkTitle || last.text || "") : "";
+      const badgeHtml = kind === "ad"
+        ? `<span class="kakao-badge ad">광고·알림</span>`
+        : kind === "scrap"
+          ? `<span class="kakao-badge scrap">스크랩</span>`
+          : kind === "group"
+            ? `<span class="kakao-badge">단톡</span>`
+            : "";
+      return `
+        <div class="kakao-room-card" onclick="openKakaoRoom(${idx})">
+          <div style="min-width:0;">
+            <div class="kakao-room-title"><span>${cr.room || "대화방"}</span>${badgeHtml}</div>
+            <div class="kakao-room-preview">${preview}</div>
+          </div>
+          <span style="color:#fee500; font-size:12px; font-weight:800; flex-shrink:0;">›</span>
+        </div>
+      `;
+    }).join('');
+    return;
+  }
+
+  const cr = rooms[activeKakaoRoomIdx];
+  if (!cr) { activeKakaoRoomIdx = null; renderKakaoView(); return; }
+  const kind = getKakaoRoomKind(cr);
+  backBtn.innerText = "◀ 목록";
+  titleEl.innerText = cr.room || "대화방";
+
+  const msgsHtml = (cr.msgs || []).map(m => {
+    const isMine = m.sender === activePhoneClue.owner;
+    if (m.linkUrl || kind === "scrap") {
+      return `
+        <div class="kakao-link-card">
+          <div style="font-size:10px; color:#94a3b8; margin-bottom:2px;">${m.sender || "북마크"} · ${m.time || ""}</div>
+          <div style="font-weight:800; color:#f8fafc;">🔗 ${m.linkTitle || m.text || "저장된 링크"}</div>
+          ${m.linkUrl ? `<div class="kakao-link-url">${m.linkUrl}</div>` : ""}
+          ${m.text && m.linkTitle ? `<div style="font-size:11px; color:#cbd5e1; margin-top:4px;">${m.text}</div>` : ""}
+        </div>
+      `;
+    }
+    if (kind === "ad") {
+      return `
+        <div class="kakao-msg ad-card">
+          <div class="kakao-meta">[광고/알림] ${m.sender || "발신"} · ${m.time || ""}</div>
+          <div>${m.text || ""}</div>
+        </div>
+      `;
+    }
+    return `
+      <div class="kakao-msg ${isMine ? 'mine' : ''}">
+        <div class="kakao-meta">${m.sender || ""} ${m.time ? "· " + m.time : ""}</div>
+        <div>${m.text || ""}</div>
+      </div>
+    `;
+  }).join('');
+
+  bodyEl.innerHTML = `<div class="kakao-thread-wrap">${msgsHtml || '<div style="color:#1e293b; text-align:center;">메시지 없음</div>'}</div>`;
+}
+
+function openKakaoRoom(idx) {
+  activeKakaoRoomIdx = idx;
+  renderKakaoView();
+}
+
+function openPhoneApp(appKey) {
+  activePhoneAppKey = appKey;
+  activeKakaoRoomIdx = null;
+  document.getElementById('phone-home-view').style.display = 'none';
+  document.getElementById('phone-app-view').style.display = 'flex';
+  document.getElementById('app-back-btn').innerText = "◀ 홈";
+  const data = activePhoneClue.phoneData || {};
+  const bodyEl = document.getElementById('app-body');
+  const labels = { calls: "최근 통화", kakao: "카카오톡", sms: "메시지", notes: "메모", browser: "검색기록", gallery: "갤러리", bank: "뱅킹", calendar: "캘린더" };
+  document.getElementById('app-title').innerText = labels[appKey] || appKey.toUpperCase();
+
+  if (appKey === 'kakao') { renderKakaoView(); return; }
+  if (appKey === 'calls') bodyEl.innerHTML = (data.calls || []).map(c => `<div class="call-row"><div><strong>${c.name}</strong><div style="font-size:10px;color:#94a3b8;">${c.type} · ${c.duration}</div></div><span style="color:#e2c07d;">${c.time}</span></div>`).join('');
+  else if (appKey === 'sms') bodyEl.innerHTML = (data.sms || []).map(s => `<div class="sms-card"><strong>${s.from}</strong> <span style="color:#e2c07d;">${s.time}</span><div>${s.text}</div></div>`).join('');
+  else if (appKey === 'notes') bodyEl.innerHTML = (data.notes || []).map(n => `<div class="sms-card"><strong>${n.title}</strong><div>${n.body}</div></div>`).join('');
+  else if (appKey === 'browser') bodyEl.innerHTML = (data.searches || []).map(s => `<div class="search-row"><span>${s.query}</span><span style="color:#94a3b8; flex-shrink:0;">${s.time}</span></div>`).join('');
+  else if (appKey === 'gallery') bodyEl.innerHTML = (data.gallery || []).map(g => `<div class="gallery-card"><div style="color:#f472b6; font-weight:800; margin-bottom:4px;">🖼️ ${g.title}</div><div style="color:#e4e4e7; line-height:1.5;">${g.desc}</div></div>`).join('');
+  else if (appKey === 'bank') bodyEl.innerHTML = (data.bank || []).map(b => `<div class="bank-row"><div><div style="font-weight:700;">${b.label}</div><div style="font-size:10px;color:#94a3b8;">${b.date}</div></div><span class="${b.type==='in'?'bank-in':'bank-out'}">${b.amt}</span></div>`).join('');
+  else if (appKey === 'calendar') bodyEl.innerHTML = (data.calendar || []).map(c => `<div class="sms-card"><div style="color:#f87171; font-weight:800;">${c.date}</div><div>${c.title}</div></div>`).join('');
+}
+
+function capturePhoneScreen() {
+  if (!activePhoneClue || !activePhoneAppKey) return;
+  const subLabel = (activePhoneAppKey === 'kakao' && activeKakaoRoomIdx !== null)
+    ? `kakao:${(activePhoneClue.phoneData?.kakao?.[activeKakaoRoomIdx]?.room || '방')}`
+    : activePhoneAppKey;
+  const capturedClue = { id: Date.now() + Math.random(), ownerGroup: activePhoneClue.ownerGroup || "현장", tier: 3, iconKey: 'capture', type: 'capture', title: `[캡처] ${activePhoneClue.owner} ${subLabel}`, text: document.getElementById('app-body').innerText };
+  publicClues.push(capturedClue); renderClues(); closePhoneModal(); switchTab('discuss');
+  addChat(myNickname, `[${capturedClue.title}] 캡처 공유`, true, capturedClue);
+  if (isHost) broadcastData({ type: 'SHARE_CLUE', sender: myNickname, clue: capturedClue });
+  else hostConn?.send({ type: 'SHARE_CLUE', sender: myNickname, clue: capturedClue });
+}
+
+function renderClues() {
+  const groups = ["ALL", "현장", ...players.map(p => p.alias)];
+  document.getElementById('clue-filter-bar').innerHTML = groups.map(g => `<button class="filter-chip ${activeClueFilter===g?'active':''}" onclick="activeClueFilter='${g}';renderClues();">${g==="ALL"?`전체 (${myClues.length})`:`${g} (${myClues.filter(c=>(c.ownerGroup||"현장")===g).length})`}</button>`).join('');
+  const list = activeClueFilter === "ALL" ? myClues : myClues.filter(c => (c.ownerGroup || "현장") === activeClueFilter);
+  document.getElementById('my-clue-cnt').innerText = list.length;
+  document.getElementById('my-clues-grid').innerHTML = list.length ? list.map(c => `<div class="clue-box ${c.type==='phone'?'phone-item':''} ${c.type==='weapon'?'weapon-item':''}" onclick="openClueModalById(${c.id}, true)"><span class="tier-tag tier-${c.tier||1}">${c.tier===3?'결정적':(c.tier===2?'중급':'사소')}</span>${c.shared?'<div class="shared-pip"></div>':''}<div style="font-size:22px;">${EMOJI_MAP[c.iconKey]||"🔎"}</div><div class="clue-label">${c.title}</div></div>`).join('') : '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:30px 0;">단서 없음</div>';
+
+  document.getElementById('board-count-label').innerText = `${publicClues.length}건 공유됨`;
+  document.getElementById('board-hotspots-layer').innerHTML = publicClues.slice(0, BOARD_SLOTS.length).map((c, idx) => {
+    const pos = BOARD_SLOTS[idx];
+    return `<div class="board-hotspot" style="left:${pos.l}%; top:${pos.t}%; width:${pos.w}%; height:${pos.h}%;" onclick="openClueModalById(${c.id}, false)"><div style="font-size:18px;">${EMOJI_MAP[c.iconKey]||"📄"}</div><div class="board-hotspot-label">${c.title}</div></div>`;
+  }).join('');
+}
+
+function openClueModalById(id, isMine) {
+  const c = (isMine ? myClues : publicClues).find(x => x.id === id);
+  if (!c) return;
+  if (c.type === 'phone') openPhoneModal(c); else openClueModal(c, isMine);
+}
+function openClueModal(c, isMine) {
+  selectedClueId = c.id; selectedClueIsMine = isMine;
+  let html = `<div style="font-weight:800; font-size:15px; color:${c.type==='weapon'?'#fb7185':'var(--champagne-bright)'}; margin-bottom:10px;">${EMOJI_MAP[c.iconKey]||"🔎"} ${c.title}</div>`;
+  if (c.photoUrl) html += `<div class="evidence-photo-frame"><img src="${safeImg(c.photoUrl)}" alt="${c.title}"></div>`;
+  if (c.type === 'a4' || c.isA4) html += `<div class="a4-document">${c.text}</div>`;
+  else if (c.type === 'receipt') html += `<div class="raw-receipt-box">${c.text}</div>`;
+  else html += `<div style="font-size:13px; background:var(--bg-obsidian); padding:14px; border:1px solid var(--border-hairline); white-space:pre-line; line-height:1.6;">${c.text}</div>`;
+  document.getElementById('modal-clue-body').innerHTML = html;
+  document.getElementById('btn-share-clue').style.display = (isMine && !c.shared) ? 'block' : 'none';
+  document.getElementById('modal-clue').style.display = 'flex';
+}
+function closeClueModal() { document.getElementById('modal-clue').style.display = 'none'; }
+function shareClue() {
+  const c = myClues.find(x => x.id === selectedClueId);
+  if (!c || c.shared) return;
+  c.shared = true; const copy = { ...c }; publicClues.push(copy);
+  renderClues(); closeClueModal(); switchTab('discuss');
+  addChat(myNickname, `[${c.title}] 보드 부착.`, true, copy);
+  if (isHost) broadcastData({ type: 'SHARE_CLUE', sender: myNickname, clue: copy });
+  else hostConn?.send({ type: 'SHARE_CLUE', sender: myNickname, clue: copy });
+}
+
+function quoteClueToChat() {
+  const pool = selectedClueIsMine ? myClues : publicClues;
+  const c = pool.find(x => x.id === selectedClueId);
+  if (!c) return;
+  closeClueModal(); switchTab('discuss');
+  addChat(myNickname, "아래 단서를 확인해 주세요.", true, c);
+  if (isHost) broadcastData({ type: 'CHAT', sender: myNickname, text: "아래 단서를 확인해 주세요.", quotedClue: c });
+  else hostConn?.send({ type: 'CHAT', sender: myNickname, text: "아래 단서를 확인해 주세요.", quotedClue: c });
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const txt = input.value.trim(); if (!txt) return;
+  addChat(myNickname, txt, true); input.value = '';
+  if (isHost) broadcastData({ type: 'CHAT', sender: myNickname, text: txt });
+  else hostConn?.send({ type: 'CHAT', sender: myNickname, text: txt });
+}
+const quotedCluesCache = {};
+function addChat(sender, text, isMine, quotedClue = null) {
+  const box = document.getElementById('chat-log');
+  let quoteHtml = "";
+  if (quotedClue) {
+    const qKey = 'q_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+    quotedCluesCache[qKey] = quotedClue;
+    quoteHtml = `<div><button class="clue-quote-chip" onclick="openQuotedClue('${qKey}')">📎 ${quotedClue.title}</button></div>`;
+  }
+  box.innerHTML += `<div class="chat-item ${isMine?'mine':''}"><div class="chat-sender">${sender}</div>${text}${quoteHtml}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+function openQuotedClue(qKey) {
+  const c = quotedCluesCache[qKey];
+  if (!c) return;
+  if (c.type === 'phone') openPhoneModal(c); else openClueModal(c, false);
+}
+
+function openVoteModal() {
+  document.getElementById('vote-culprit').innerHTML = players.map(p => `<option value="${p.alias}">${p.alias} (${p.age}세)</option>`).join('');
+  document.getElementById('vote-weapon').innerHTML = WEAPON_CATALOG.map(w => `<option value="${w.name}">${w.name}</option>`).join('');
+  document.getElementById('modal-vote').style.display = 'flex';
+}
+function submitVote() {
+  document.getElementById('modal-vote').style.display = 'none';
+  const v = { culprit: document.getElementById('vote-culprit').value, weapon: document.getElementById('vote-weapon').value };
+  const myId = peer ? peer.id : 'solo_me';
+  if (isHost) { votesSubmitted[myId] = v; checkAllVotesDone(); }
+  else hostConn?.send({ type: 'SUBMIT_VOTE', vote: v });
+}
+function checkAllVotesDone() {
+  if (!isHost) return;
+  const humans = players.filter(p => !p.isBot);
+  if (Object.keys(votesSubmitted).length < humans.length) return;
+  const lines = humans.map(p => {
+    const v = votesSubmitted[p.id];
+    const pts = p.isCulprit ? 5 : ((v.culprit === currentCase.culpritAlias ? 3 : 0) + (v.weapon === currentCase.trueWeapon ? 2 : 0) + 1);
+    p.score += pts;
+    return `• <strong>${p.nickname} (${p.alias})</strong>: [${v.culprit} / ${v.weapon}] ➔ +${pts}점 (누적 ${p.score}점)`;
+  }).join('<br>');
+  const html = `• <strong>진범:</strong> ${currentCase.culpritAlias}<br>• <strong>흉기:</strong> ${currentCase.trueWeapon}<br>• <strong>동기:</strong> ${currentCase.culpritMotive}<hr style="border-color:var(--border-hairline);margin:10px 0;">${lines}`;
+  broadcastData({ type: 'SHOW_RESULT', resultsHtml: html });
+  showResultModalUI(html);
+}
+function showResultModalUI(html) {
+  document.getElementById('res-body').innerHTML = html;
+  document.getElementById('btn-next-round').style.display = isHost ? 'block' : 'none';
+  document.getElementById('modal-result').style.display = 'flex';
+}
+function nextRound() {
+  if (!isHost) return;
+  document.getElementById('modal-result').style.display = 'none';
+  round++; hostStartGame(true);
+}
+</script>
+</body>
+</html>
