@@ -41,11 +41,11 @@
   .sealed-card.taken { opacity: 0.45; cursor: not-allowed; }
 
   .letter-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
-  .parchment-modal { background: var(--parchment); color: var(--ink); width: 100%; max-width: 500px; max-height: 88dvh; overflow-y: auto; border-radius: 2px; padding: 26px 22px; border: 1px solid #cfc3b0; }
+  .parchment-modal { background: var(--parchment); color: var(--ink); width: 100%; max-width: 540px; max-height: 88dvh; overflow-y: auto; border-radius: 2px; padding: 26px 22px; border: 1px solid #cfc3b0; }
   .seal-stamp { display: inline-block; padding: 4px 12px; background: var(--burgundy); color: #fff1f2; font-size: 10.5px; font-weight: 800; letter-spacing: 2px; margin-bottom: 14px; }
   .p-block { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(28, 25, 23, 0.14); }
   .p-label { font-size: 10.5px; font-weight: 800; color: #78716c; margin-bottom: 4px; }
-  .p-text { font-size: 13px; line-height: 1.65; }
+  .p-text { font-size: 13px; line-height: 1.65; white-space: pre-line; }
 
   #screen-game { display: none; flex-direction: column; height: 100dvh; width: 100%; max-width: 1120px; margin: 0 auto; background: var(--bg-obsidian); }
   .top-nav-bar { height: 54px; padding: 0 16px; background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
@@ -69,9 +69,9 @@
   .manor-card { background: var(--bg-obsidian); border: 1px solid var(--border-hairline); border-radius: 4px; padding: 16px; margin-bottom: 14px; }
   .manor-card.gold-border { border-color: var(--border-gold); }
   .card-kicker { font-size: 10.5px; font-weight: 800; color: var(--champagne); letter-spacing: 1px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .detail-row { margin-bottom: 12px; font-size: 13px; line-height: 1.6; }
+  .detail-row { margin-bottom: 12px; font-size: 13px; line-height: 1.65; }
   .detail-label { font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 3px; }
-  .alibi-timeline { background: var(--bg-surface); border-left: 2px solid var(--champagne); padding: 10px 12px; font-size: 12.5px; line-height: 1.7; color: var(--champagne-bright); white-space: pre-line; }
+  .alibi-timeline { background: var(--bg-surface); border-left: 2px solid var(--champagne); padding: 10px 12px; font-size: 12.5px; line-height: 1.75; color: var(--champagne-bright); white-space: pre-line; }
 
   .suspect-filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border-hairline); flex-shrink: 0; }
   .filter-chip { flex-shrink: 0; padding: 6px 12px; font-size: 11.5px; font-weight: 700; background: var(--bg-surface); color: var(--text-sub); border: 1px solid var(--border-hairline); border-radius: 20px; cursor: pointer; }
@@ -89,25 +89,11 @@
   .tier-3 { background: rgba(225, 29, 72, 0.28); color: #fda4af; }
   .shared-pip { position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--champagne); }
 
-  /* 16:9 비율 고정 컨테이너 (PC·모바일 잘림 및 핫스팟 틀어짐 완전 방지) */
   .stage-16x9 {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    background: #030504;
-    border: 1px solid var(--border-gold);
-    border-radius: 4px;
-    overflow: hidden;
-    margin: 0 auto;
+    position: relative; aspect-ratio: 16 / 9; width: 100%; height: auto; min-height: 0;
+    background: #030504; border: 1px solid var(--border-gold); border-radius: 4px; overflow: hidden; margin: 0 auto;
   }
-  .stage-16x9 img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
+  .stage-16x9 img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
   .floorplan-wrap { display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; }
   .map-room-zone { position: absolute; cursor: pointer; z-index: 4; background: rgba(5, 7, 7, 0.48); border: 1px solid rgba(226, 192, 125, 0.68); border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px; text-align: center; transition: 0.15s; }
@@ -128,7 +114,6 @@
   .search-toast { position: absolute; bottom: 10px; left: 10px; right: 10px; z-index: 10; background: rgba(5, 7, 7, 0.95); border: 1px solid var(--border-gold); color: var(--champagne-bright); padding: 9px 12px; border-radius: 3px; font-size: 12px; text-align: center; pointer-events: none; opacity: 0; transition: 0.22s; }
   .search-toast.visible { opacity: 1; }
 
-  /* 대화형 증거 보드 */
   .board-switch-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
   .board-tab-btn { padding: 5px 10px; font-size: 11px; font-weight: 800; background: var(--bg-obsidian); color: var(--text-sub); border: 1px solid var(--border-hairline); border-radius: 3px; cursor: pointer; }
   .board-tab-btn.active { border-color: var(--champagne); color: var(--champagne-bright); background: var(--bg-elevated); }
@@ -138,7 +123,7 @@
 
   .evidence-photo-frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 3px; overflow: hidden; border: 1px solid var(--border-gold); margin-bottom: 12px; background: #0c0c0c; display: flex; align-items: center; justify-content: center; }
   .evidence-photo-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .a4-document { width: 100%; max-height: 360px; overflow-y: auto; background: #fcfbf7; color: #141413; padding: 20px 18px; border: 1px solid #d4d0c5; font-family: 'Noto Serif KR', serif; font-size: 12.5px; line-height: 1.85; white-space: pre-line; margin: 6px 0; }
+  .a4-document { width: 100%; max-height: 390px; overflow-y: auto; background: #fcfbf7; color: #141413; padding: 18px 16px; border: 1px solid #d4d0c5; font-family: 'Noto Serif KR', serif; font-size: 12.2px; line-height: 1.85; white-space: pre-line; margin: 6px 0; }
   .raw-receipt-box { background: #f5f5f2; color: #18181b; font-family: monospace; padding: 14px; border-top: 2px dashed #a1a1aa; border-bottom: 2px dashed #a1a1aa; font-size: 12px; line-height: 1.65; white-space: pre-line; margin: 6px 0; }
 
   .memo-pad { width: 100%; flex: 1; min-height: 290px; background: var(--bg-obsidian); border: 1px solid var(--border-hairline); border-radius: 4px; padding: 14px; color: var(--text-main); font-size: 13.5px; line-height: 1.65; resize: none; }
@@ -146,12 +131,20 @@
   .chat-item { background: var(--bg-obsidian); border: 1px solid var(--border-hairline); padding: 10px 13px; border-radius: 4px; font-size: 13px; line-height: 1.5; max-width: 84%; align-self: flex-start; white-space: pre-line; }
   .chat-item.mine { border-color: var(--champagne-dim); background: rgba(226, 192, 125, 0.08); align-self: flex-end; }
   .chat-sender { font-size: 11px; font-weight: 800; color: var(--champagne); margin-bottom: 3px; }
+  /* 5번: 단서 인용 태그 스타일 */
+  .clue-quote-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(226, 192, 125, 0.16); border: 1px solid var(--border-gold);
+    color: var(--champagne-bright); padding: 3px 8px; border-radius: 3px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; margin-top: 3px;
+  }
+  .clue-quote-chip:hover { background: rgba(226, 192, 125, 0.3); }
 
   .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 150; align-items: center; justify-content: center; padding: 18px; }
-  .modal-panel { background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 4px; width: 100%; max-width: 440px; max-height: 90dvh; overflow-y: auto; padding: 22px; }
+  .modal-panel { background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 4px; width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto; padding: 22px; }
 
-  /* 스마트폰 실물 UI */
-  .phone-chassis { width: 326px; height: 610px; max-height: 92dvh; background: #090b0e; border: 3px solid #3f3f46; border-radius: 36px; padding: 12px; display: flex; flex-direction: column; overflow: hidden; }
+  /* 스마트폰 실물 UI (8개 앱) */
+  .phone-chassis { width: 332px; height: 630px; max-height: 92dvh; background: #090b0e; border: 3px solid #3f3f46; border-radius: 36px; padding: 12px; display: flex; flex-direction: column; overflow: hidden; }
   .phone-notch { width: 100px; height: 18px; background: #000; border-radius: 0 0 12px 12px; margin: -12px auto 6px; }
   .phone-status { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: #e4e4e7; padding: 0 10px 8px; }
   .phone-screen { flex: 1; background: #0d1117; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #1e293b; }
@@ -161,16 +154,20 @@
   .pin-dot.filled { background: #e2c07d; }
   .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 220px; }
   .key-btn { width: 62px; height: 48px; border-radius: 24px; background: rgba(255,255,255,0.08); color: #f4f4f5; font-size: 18px; font-weight: 700; padding: 0; }
-  .phone-home { display: none; flex: 1; padding: 22px 18px; flex-direction: column; justify-content: space-between; }
-  .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 10px; margin-bottom: 16px; }
-  .app-icon-btn { background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #f4f4f5; font-size: 11px; }
-  .app-squircle { width: 52px; height: 52px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .phone-home { display: none; flex: 1; padding: 20px 16px; flex-direction: column; justify-content: space-between; }
+  .app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; margin-bottom: 16px; }
+  .app-icon-btn { background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; color: #f4f4f5; font-size: 10px; }
+  .app-squircle { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
   .phone-app-view { display: none; flex: 1; flex-direction: column; background: #0f1318; overflow: hidden; }
   .app-topbar { padding: 10px 12px; background: #161b22; border-bottom: 1px solid #21262d; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; }
   .app-scroll { flex: 1; overflow-y: auto; padding: 12px; font-size: 12px; }
-  .call-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #1e242c; }
-  .sms-card { background: #161b22; border: 1px solid #262d37; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; line-height: 1.45; }
-  .search-row { padding: 9px 10px; background: #161b22; border-radius: 6px; margin-bottom: 7px; display: flex; justify-content: space-between; }
+  .call-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #1e242c; }
+  .sms-card { background: #161b22; border: 1px solid #262d37; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; line-height: 1.5; white-space: pre-line; }
+  .search-row { padding: 8px 10px; background: #161b22; border-radius: 6px; margin-bottom: 7px; display: flex; justify-content: space-between; gap: 8px; }
+  .bank-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #1e242c; }
+  .bank-in { color: #4ade80; font-weight: 800; }
+  .bank-out { color: #fb7185; font-weight: 800; }
+  .gallery-card { background: #161b22; border: 1px solid #262d37; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
   .phone-bottom-bar { padding: 8px 12px 4px; background: #090b0e; display: flex; gap: 6px; }
 </style>
 </head>
@@ -181,7 +178,7 @@
     <div class="sub-kicker">35 MYSTERY ARCHIVES · P2P MULTIPLAYER</div>
     <div class="title-main serif">진실의 파편</div>
     <p style="font-size:12.5px; color:var(--text-sub); margin-bottom:18px; line-height:1.6;">
-      시간제한 없이 현장 단서와 알리바이를 대조해 진범을 색출하십시오.<br>방을 만들거나 친구의 코드로 참가하거나, 혼자 바로 테스트할 수 있습니다.
+      시간제한 없이 현장 단서, 경비 일지, 스마트폰 기록을 대조해 진범을 색출하십시오.<br>방을 만들거나 친구의 코드로 참가하거나, 혼자 바로 테스트할 수 있습니다.
     </p>
     <div style="text-align:left; margin-bottom:14px;">
       <label style="font-size:11px; font-weight:800; color:var(--champagne); display:block; margin-bottom:5px;">플레이어 닉네임 (필수)</label>
@@ -258,9 +255,9 @@
           <div id="profile-role" style="font-size:15px; font-weight:900; margin-bottom:14px;"></div>
           <div class="detail-row"><span class="detail-label">신분 및 과거사</span><div id="profile-past"></div></div>
           <div class="detail-row"><span class="detail-label">피해자와의 관계 및 동기</span><div id="profile-motive"></div></div>
-          <div class="detail-row"><span class="detail-label">당일 상세 알리바이</span><div class="alibi-timeline" id="profile-alibi"></div></div>
+          <div class="detail-row"><span class="detail-label">당일 상세 알리바이 및 동선</span><div class="alibi-timeline" id="profile-alibi"></div></div>
           <div class="detail-row" style="margin-bottom:0; background:rgba(136,19,55,0.18); padding:12px; border-radius:3px; border:1px solid rgba(225,29,72,0.35);">
-            <span class="detail-label" style="color:#fda4af;">기밀 지령 / 약점</span><div id="profile-weakness" style="color:#ffe4e6;"></div>
+            <span class="detail-label" style="color:#fda4af;">기밀 지령 / 숨기는 비밀</span><div id="profile-weakness" style="color:#ffe4e6;"></div>
           </div>
         </div>
       </div>
@@ -309,7 +306,7 @@
 
       <div id="panel-memo" class="view-pane">
         <div class="card-kicker"><span>개인 수사 노트</span><span>실시간 기록</span></div>
-        <textarea class="memo-pad" id="personal-memo" placeholder="영수증 시각, 카드 끝자리, 알리바이 시차 기록..."></textarea>
+        <textarea class="memo-pad" id="personal-memo" placeholder="경비 일지 시각, 카드 끝자리, 통화 내역, 알리바이 시차 기록..."></textarea>
       </div>
 
       <div id="panel-discuss" class="view-pane">
@@ -361,11 +358,11 @@
   </div>
 </div>
 
-<!-- 4자리 비밀번호 잠금 해제 모달 -->
+<!-- 4자리 비밀번호 잠금 해제 모달 (무힌트 -> 오답 시에만 간접 힌트) -->
 <div class="modal-overlay" id="modal-lock">
   <div class="modal-panel" style="text-align:center;">
     <div class="serif" style="font-weight:900; color:var(--champagne-bright); font-size:17px; margin-bottom:6px;">잠금장치 해제 (4자리)</div>
-    <p id="lock-hint-desc" style="font-size:12px; color:var(--text-sub); margin-bottom:14px; line-height:1.55;"></p>
+    <p id="lock-hint-desc" style="font-size:12px; color:var(--champagne); margin-bottom:14px; min-height:18px; line-height:1.55;"></p>
     <input type="text" id="lock-code-input" placeholder="숫자 4자리" maxlength="4" style="width:160px; text-align:center; font-family:monospace; font-size:20px; letter-spacing:6px; margin-bottom:14px;">
     <div style="display:flex; gap:8px;">
       <button style="flex:1;" onclick="tryUnlock()">잠금 해제</button>
@@ -374,7 +371,7 @@
   </div>
 </div>
 
-<!-- 스마트폰 실물 UI 모달 -->
+<!-- 스마트폰 실물 UI 모달 (8개 앱) -->
 <div class="modal-overlay" id="modal-phone" onclick="if(event.target===this) closePhoneModal()">
   <div class="phone-chassis">
     <div class="phone-notch"></div>
@@ -384,7 +381,7 @@
         <div style="margin-top:8px;">
           <div style="font-size:24px; margin-bottom:4px;">🔒</div>
           <div style="font-size:13px; font-weight:800; color:#f4f4f5;" id="phone-lock-title">암호 입력</div>
-          <div style="font-size:10.5px; color:#94a3b8; margin-top:4px; line-height:1.45;" id="phone-lock-hint"></div>
+          <div style="font-size:11px; color:#e2c07d; margin-top:6px; min-height:16px; line-height:1.45;" id="phone-lock-hint"></div>
           <div class="pin-dots" id="phone-pin-dots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
         </div>
         <div class="keypad-grid">
@@ -407,6 +404,9 @@
           <button class="app-icon-btn" onclick="openPhoneApp('sms')"><div class="app-squircle" style="background:#2563eb;">✉️</div><span>메시지</span></button>
           <button class="app-icon-btn" onclick="openPhoneApp('notes')"><div class="app-squircle" style="background:#d97706;">📝</div><span>메모</span></button>
           <button class="app-icon-btn" onclick="openPhoneApp('browser')"><div class="app-squircle" style="background:#7c3aed;">🌐</div><span>검색기록</span></button>
+          <button class="app-icon-btn" onclick="openPhoneApp('gallery')"><div class="app-squircle" style="background:#ec4899;">🖼️</div><span>갤러리</span></button>
+          <button class="app-icon-btn" onclick="openPhoneApp('bank')"><div class="app-squircle" style="background:#0ea5e9;">🏦</div><span>뱅킹</span></button>
+          <button class="app-icon-btn" onclick="openPhoneApp('calendar')"><div class="app-squircle" style="background:#ef4444;">📅</div><span>캘린더</span></button>
         </div>
       </div>
 
@@ -428,12 +428,13 @@
   </div>
 </div>
 
-<!-- 단서 정밀 조사 / 보드 확대 팝업 -->
+<!-- 단서 정밀 조사 / 보드 확대 팝업 (5번: 채팅에 인용하기 버튼 추가) -->
 <div class="modal-overlay" id="modal-clue" onclick="if(event.target===this) closeClueModal()">
   <div class="modal-panel">
     <div id="modal-clue-body"></div>
-    <div style="display:flex; gap:8px; margin-top:16px;">
+    <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
       <button id="btn-share-clue" style="flex:1;" onclick="shareClue()">증거 보드에 붙이기</button>
+      <button id="btn-quote-clue" class="btn-outline" style="flex:1;" onclick="quoteClueToChat()">📎 채팅에 인용</button>
       <button class="btn-outline" onclick="closeClueModal()">닫기</button>
     </div>
   </div>
@@ -471,66 +472,33 @@ const BOARD_IMAGES = {
   wood: "./clues/우드보드_핀.png"
 };
 const BOARD_SLOTS = [
-  { l: 6, t: 10, w: 20, h: 24 },
-  { l: 29, t: 10, w: 20, h: 24 },
-  { l: 52, t: 10, w: 20, h: 24 },
-  { l: 75, t: 10, w: 19, h: 24 },
-  { l: 6, t: 38, w: 20, h: 24 },
-  { l: 29, t: 38, w: 20, h: 24 },
-  { l: 52, t: 38, w: 20, h: 24 },
-  { l: 75, t: 38, w: 19, h: 24 },
-  { l: 6, t: 66, w: 20, h: 24 },
-  { l: 29, t: 66, w: 20, h: 24 },
-  { l: 52, t: 66, w: 20, h: 24 },
-  { l: 75, t: 66, w: 19, h: 24 }
+  { l: 6, t: 10, w: 20, h: 24 }, { l: 29, t: 10, w: 20, h: 24 }, { l: 52, t: 10, w: 20, h: 24 }, { l: 75, t: 10, w: 19, h: 24 },
+  { l: 6, t: 38, w: 20, h: 24 }, { l: 29, t: 38, w: 20, h: 24 }, { l: 52, t: 38, w: 20, h: 24 }, { l: 75, t: 38, w: 19, h: 24 },
+  { l: 6, t: 66, w: 20, h: 24 }, { l: 29, t: 66, w: 20, h: 24 }, { l: 52, t: 66, w: 20, h: 24 }, { l: 75, t: 66, w: 19, h: 24 }
 ];
-
 function safeImg(path) { return encodeURI(path); }
 
-// 16:9 contain 기준 실제 설계도 좌표 프리셋 (0번 = 사건 현장, 1~6번 = 용의자 방 6개)
 const MAP_PRESETS = {
   manor: [
-    { l: 10, t: 54, w: 35, h: 36 },
-    { l: 10, t: 9, w: 22, h: 33 },
-    { l: 38, t: 9, w: 24, h: 33 },
-    { l: 68, t: 9, w: 22, h: 33 },
-    { l: 55, t: 54, w: 35, h: 36 },
-    { l: 10, t: 43, w: 12, h: 10 },
-    { l: 78, t: 43, w: 12, h: 10 }
+    { l: 10, t: 54, w: 35, h: 36 }, { l: 10, t: 9, w: 22, h: 33 }, { l: 38, t: 9, w: 24, h: 33 },
+    { l: 68, t: 9, w: 22, h: 33 }, { l: 55, t: 54, w: 35, h: 36 }, { l: 10, t: 43, w: 12, h: 10 }, { l: 78, t: 43, w: 12, h: 10 }
   ],
   train: [
-    { l: 14, t: 26, w: 31, h: 48 },
-    { l: 46, t: 26, w: 13, h: 20 },
-    { l: 60, t: 26, w: 13, h: 20 },
-    { l: 74, t: 26, w: 12, h: 20 },
-    { l: 46, t: 54, w: 13, h: 20 },
-    { l: 60, t: 54, w: 13, h: 20 },
-    { l: 74, t: 54, w: 12, h: 20 }
+    { l: 14, t: 26, w: 31, h: 48 }, { l: 46, t: 26, w: 13, h: 20 }, { l: 60, t: 26, w: 13, h: 20 },
+    { l: 74, t: 26, w: 12, h: 20 }, { l: 46, t: 54, w: 13, h: 20 }, { l: 60, t: 54, w: 13, h: 20 }, { l: 74, t: 54, w: 12, h: 20 }
   ],
   radial: [
-    { l: 34, t: 20, w: 32, h: 58 },
-    { l: 5, t: 9, w: 15, h: 24 },
-    { l: 5, t: 38, w: 15, h: 24 },
-    { l: 5, t: 67, w: 15, h: 24 },
-    { l: 80, t: 9, w: 15, h: 24 },
-    { l: 80, t: 38, w: 15, h: 24 },
-    { l: 80, t: 67, w: 15, h: 24 }
+    { l: 34, t: 20, w: 32, h: 58 }, { l: 5, t: 9, w: 15, h: 24 }, { l: 5, t: 38, w: 15, h: 24 },
+    { l: 5, t: 67, w: 15, h: 24 }, { l: 80, t: 9, w: 15, h: 24 }, { l: 80, t: 38, w: 15, h: 24 }, { l: 80, t: 67, w: 15, h: 24 }
   ],
-  // t25_map.png 전용 좌표 (중앙 상·하 + 좌3·우3)
   t25: [
-    { l: 35, t: 11, w: 30, h: 33 },
-    { l: 20, t: 18, w: 14, h: 20 },
-    { l: 20, t: 39, w: 10, h: 15 },
-    { l: 20, t: 55, w: 10, h: 14 },
-    { l: 66, t: 18, w: 14, h: 20 },
-    { l: 70, t: 39, w: 10, h: 13 },
-    { l: 70, t: 53, w: 10, h: 15 }
+    { l: 35, t: 11, w: 30, h: 33 }, { l: 20, t: 18, w: 14, h: 20 }, { l: 20, t: 39, w: 10, h: 15 },
+    { l: 20, t: 55, w: 10, h: 14 }, { l: 66, t: 18, w: 14, h: 20 }, { l: 70, t: 39, w: 10, h: 13 }, { l: 70, t: 53, w: 10, h: 15 }
   ]
 };
 
 const TWO_STAGE_IDS = new Set([4, 5, 8, 9, 12, 19, 23, 24, 28, 29, 31]);
 
-// 총 35종 테마 확정 (t1~t3 명단 사용자 확정본 정확 반영)
 const THEMES = [
   { id: 1, code: "t1", layout: "manor", title: "01. 블랙우드 대저택 유언장 살인사건", scene: "2F 비밀 서재", victim: "강회장", roles: ["강비서", "박사모", "이장남", "정주치", "조셰프", "최변호"] },
   { id: 2, code: "t2", layout: "train", title: "02. 시베리아 횡단 특급열차 밀실 살인", scene: "특등석 라운지 칸", victim: "남궁장", roles: ["강차장", "권승객", "백작가", "송외교", "유사업", "한승무"] },
@@ -569,110 +537,307 @@ const THEMES = [
   { id: 35, code: "t35", layout: "manor", title: "35. [현대] 복합문화공간 미술관 관장 살인", scene: "특별 전시관", victim: "허관장", roles: ["강큐레", "김복원", "박사모", "이수집", "정경매", "최보안"] }
 ];
 
-// 치밀하고 계산적인 실세 서사 + 건조하고 짧은 개인 메모 톤 반영
-const MOTIVE_MODULES = [
-  {
-    age: 31,
-    past: "핵심 실무를 장악하고 있으며, 20년 전 피해자 결재로 누명을 쓴 [이철수]의 친아들(개명 전 이민호).",
-    motive: "어젯밤 금고에서 부친에게 죄를 떠넘긴 원본 결재 문서를 확보.",
-    cardDigits: "4819", phonePin: "0419",
-    clueTitle: "긴 영수증 (24시 생활마트)", photoUrl: `./clues/영수증_긴거${IMG_EXT}`, iconKey: "receipt", rawType: "receipt",
-    rawText: `[영수증]\n2026.12.07 21:28:11\n카드: ****-****-****-4819\n표백제 2L / 대형 비닐백 / 청테이프\n합계: 18,400원`,
-    pinClueTitle: "A4 가족관계증명서", pinCluePhoto: `./clues/클립 고정 된 종이${IMG_EXT}`,
-    pinClueText: `기 본 증 명 서\n개명 전: 이민호\n부: 이철수 (2006.04.19 사망)`
-  },
-  {
-    age: 39,
-    past: "겉으론 조용하지만 가문 지분 28%와 차명 자금을 직접 굴리는 실세.",
-    motive: "피해자가 지분 회수와 경영 배제를 통보. 내일 오전 공증 예정.",
-    cardDigits: "7302", phonePin: "1128",
-    clueTitle: "짧은 영수증 (심야 편의점)", photoUrl: `./clues/영수증_짧은거${IMG_EXT}`, iconKey: "receipt", rawType: "receipt",
-    rawText: `[영수증]\n2026.12.07 21:39:18\n카드: ****-****-****-7302\n니트릴 장갑(L) / 생수 500ml\n합계: 4,500원`,
-    pinClueTitle: "국제선 항공 티켓", pinCluePhoto: `./clues/지갑속 비행티켓${IMG_EXT}`,
-    pinClueText: `KE081 SEOUL ➔ NYC\n08 DEC 2026 09:20\nREF: 1128`
-  },
-  {
-    age: 29,
-    past: "유전자 검사상 친자 불일치 판정을 받았으나, 이미 외부 투자 라인을 확보한 인물.",
-    motive: "오늘 밤 상속 배제 공증서가 서재 금고로 넘어감.",
-    cardDigits: "1194", phonePin: "0921",
-    clueTitle: "찢긴 노트 페이지", photoUrl: `./clues/찢긴 노트${IMG_EXT}`, iconKey: "letter", rawType: "a4",
-    rawText: `금고 다이얼: 0419\n22시 이후 서재 보관.`,
-    pinClueTitle: "찢긴 폴라로이드", pinCluePhoto: `./clues/찢긴 폴라로이드${IMG_EXT}`,
-    pinClueText: `뒷면 메모: 2006.09.21`
-  },
-  {
-    age: 45,
-    past: "비자금과 차명 계좌 구조를 유일하게 꿰고 있는 실무 책임자.",
-    motive: "피해자가 모든 책임을 넘기고 자수서를 제출하려 함.",
-    cardDigits: "9055", phonePin: "9055",
-    clueTitle: "현금 돈뭉치 (5천만 원)", photoUrl: `./clues/돈뭉치${IMG_EXT}`, iconKey: "item", rawType: "a4",
-    rawText: `2026.12.07 16:20 인출\n계좌 끝자리: 9055\n오만 원권 1,000매`,
-    pinClueTitle: "낡은 명함", pinCluePhoto: `./clues/낡은 명함${IMG_EXT}`,
-    pinClueText: `감식팀장 오진우\n(뒷면: 9055)`
-  },
-  {
-    age: 38,
-    past: "과거 사고 전력을 빌미로 묶여 있었으나, 반대로 피해자의 약점 자료를 수집 중.",
-    motive: "핵심 공적을 빼앗긴 데다 폭로 협박까지 받음.",
-    cardDigits: "3621", phonePin: "3621",
-    clueTitle: "선불 유심칩", photoUrl: `./clues/유심칩${IMG_EXT}`, iconKey: "item", rawType: "a4",
-    rawText: `USIM-8820-3621\n최종 접속: 21:46:44`,
-    pinClueTitle: "택배 운송장", pinCluePhoto: `./clues/택배 상자${IMG_EXT}`,
-    pinClueText: `품목: 공기계/유심\n개통 인증: 3621`
-  },
-  {
-    age: 41,
-    past: "위조 경력으로 진입했으나 이미 주요 거래선을 장악한 인물.",
-    motive: "피해자가 뒷조사를 마치고 계약 파기 예고.",
-    cardDigits: "6480", phonePin: "6480",
-    clueTitle: "금색 원형 브로치", photoUrl: `./clues/금색 브로치_부자${IMG_EXT}`, iconKey: "item", rawType: "a4",
-    rawText: `각인: NO.6480\n핀 35도 휘어짐. 남색 섬유 2올 부착.`,
-    pinClueTitle: "고급 명함", pinCluePhoto: `./clues/고급 명함${IMG_EXT}`,
-    pinClueText: `PRIVATE CLUB\nVIP NO. 6480`
-  }
-];
-
-const WEAKNESS_POOL = [
-  "소지품 누락. 현장 재확인.",
-  "21:28 서재. 브로치 분실.",
-  "아까 단추 떨어진 것 같음. 꼭 다시 확인.",
-  "21:30 서류 회수. 컵 지문 닦았는지 확인.",
-  "21:44 통화 기록 삭제 누락.",
-  "22:08 현장 열쇠 챙김. 위치 숨길 것."
-];
-
-const TIER1_MINOR_CLUES = [
-  { tier: 1, title: "접힌 종이", photoUrl: `./clues/접힌 흔적이 있는 종이${IMG_EXT}`, iconKey: "letter", isA4: true, text: `19:00 석식\n안심 / 새우 카나페 / 복숭아 홍차 / 와인` },
-  { tier: 1, title: "빈 보석함", photoUrl: `./clues/보석 없는 보석함${IMG_EXT}`, iconKey: "item", isA4: false, text: `12cm 벨벳 케이스. 내부 비어 있음.` },
-  { tier: 1, title: "빈 약통", photoUrl: `./clues/빈 약통${IMG_EXT}`, iconKey: "item", isA4: false, text: `30ml 갈색 차광병. 라벨 제거됨.` },
-  { tier: 1, title: "펼쳐진 노트", photoUrl: `./clues/펼쳐진노트${IMG_EXT}`, iconKey: "letter", isA4: true, text: `앞장 3매 뜯김.` }
-];
-const TIER2_MID_CLUES = [
-  { tier: 2, title: "알약 봉투", photoUrl: `./clues/알약 봉투${IMG_EXT}`, iconKey: "receipt", isA4: true, text: `졸피뎀 10mg / 에피네프린 자가주사제` },
-  { tier: 2, title: "알약 묶음", photoUrl: `./clues/많은 알약${IMG_EXT}`, iconKey: "item", isA4: false, text: `ZLP-10. 10정 중 2정 개봉.` },
-  { tier: 2, title: "황동 열쇠", photoUrl: `./clues/열쇠${IMG_EXT}`, iconKey: "item", isA4: false, text: `TAG-02. 끝부분 윤활유 묻음.` },
-  { tier: 2, title: "찢긴 종이 조각", photoUrl: `./clues/찢긴 종이${IMG_EXT}`, iconKey: "letter", isA4: true, text: `"...21:45 정각. 눈에 띄지 않게..."` }
-];
-const TIER3_CRITICAL_CLUES = [
-  { tier: 3, title: "금간 시계", photoUrl: `./clues/금간 시계${IMG_EXT}`, iconKey: "item", isA4: false, text: `정지 시각: 21:45:00` },
-  { tier: 3, title: "검은 단추", photoUrl: `./clues/검은 단추${IMG_EXT}`, iconKey: "item", isA4: false, text: `직경 2.2cm. 찢어진 면실 잔존.` },
-  { tier: 3, title: "얼룩진 천 장갑", photoUrl: `./clues/천 장갑${IMG_EXT}`, iconKey: "item", isA4: false, text: `우측 손끝 붉은 얼룩 3점. 기름때 부착.` }
-];
-
 const WEAPON_CATALOG = [
-  { name: "고급 과도", photoUrl: `./weapons/고급 과도${IMG_EXT}`, causeDesc: "좌측 흉부 자창(깊이 9cm) 실혈사", searchQuery: "엔틱 과도 칼날 깊이", dirtyObs: "황동 조각 손잡이 과도. 코등 틈새에 건조 혈흔 잔존.", cleanObs: "혈흔 및 사용 흔적 없음." },
-  { name: "유리 문진", photoUrl: `./weapons/문진${IMG_EXT}`, causeDesc: "우측 두개골 반구형 함몰 골절", searchQuery: "유리 문진 무게 충격량", dirtyObs: "밑면 테두리 혈흔 및 머리카락 1가닥.", cleanObs: "표면 깨끗함." },
-  { name: "크롬 아령", photoUrl: `./weapons/아령${IMG_EXT}`, causeDesc: "정수리 좌열창 및 두개골 골절", searchQuery: "아령 타격 혈흔 세척", dirtyObs: "원판 모서리 홈에 검붉은 얼룩.", cleanObs: "사용 흔적 없음." },
-  { name: "황금 트로피", photoUrl: `./weapons/트로피${IMG_EXT}`, causeDesc: "측두부 사각 모서리 함몰 골절", searchQuery: "트로피 받침대 모서리 타격", dirtyObs: "하단 모서리 찌그러짐 및 혈흔.", cleanObs: "모서리 반듯함." },
-  { name: "삼베 밧줄", photoUrl: `./weapons/밧줄${IMG_EXT}`, causeDesc: "경부 압박에 의한 기계적 질식사", searchQuery: "삼베 로프 삭흔", dirtyObs: "중앙 40cm 꼬임 팽팽함. 각질 흔적.", cleanObs: "느슨하게 감겨 있음." }
+  { name: "고급 과도", photoUrl: `./weapons/고급 과도${IMG_EXT}`, causeDesc: "좌측 흉부 자창(깊이 9cm) 실혈사" },
+  { name: "유리 문진", photoUrl: `./weapons/문진${IMG_EXT}`, causeDesc: "우측 두개골 반구형 함몰 골절 및 뇌출혈" },
+  { name: "크롬 아령", photoUrl: `./weapons/아령${IMG_EXT}`, causeDesc: "정수리 좌열창 및 두개골 골절" },
+  { name: "황금 트로피", photoUrl: `./weapons/트로피${IMG_EXT}`, causeDesc: "측두부 사각 모서리 함몰 골절" },
+  { name: "삼베 밧줄", photoUrl: `./weapons/밧줄${IMG_EXT}`, causeDesc: "경부 압박에 의한 기계적 질식사" }
 ];
+
+const T1_FIXED_CASE = {
+  culpritAlias: "정주치",
+  trueWeapon: "유리 문진",
+  causeDesc: "우측 두개골 반구형 함몰 골절 및 급성 뇌출혈",
+  culpritMotive: "불법 임상·제약사 리베이트 장부가 강회장 손에 들어갔고, 내일 오전 09:00 검찰 고발장 접수를 막기 위해 범행.",
+  safeCode: "0419",
+  safeHint: "둘째의 기일.",
+  roles: {
+    "강비서": {
+      age: 31, isCulprit: false, phonePin: "7319", phoneHint: "자주 다루던 공증 번호.",
+      past: "7년간 블랙우드 대저택과 그룹의 결재·비자금·일정을 총괄한 최측근 비서. 최근 강회장이 자신의 모든 권한을 회수하고 이장남에게 넘기려 한다는 사실을 알았다.",
+      motive: "강회장에게 7년간의 노고를 배신당한 분노. 유언장 사본을 빼돌려 최변호와 거래할 계획이었다.",
+      alibi: "• 21:05 ~ 21:20 : 1F 응접실 — 최변호와 유언장 봉인 상태 확인\n• 21:25 ~ 21:32 : 1F 주방 앞 — 조셰프에게 서재용 홍차 전달 지시\n• 21:33 ~ 21:40 : 2F 비밀 서재 — 강회장과 격렬한 언쟁 후 쫓겨남\n• 21:41 ~ 21:55 : 1F 복도/비서실 — CCTV 사각지대에서 최변호에게 문자 전송",
+      weakness: "21:33 서재 언쟁 중 유언장 사본 1장 빼돌림. 단추 떨어졌는지 확인 필요.",
+      phoneData: {
+        calls: [
+          { name: "최변호", type: "발신", time: "21:03:12", duration: "1분 04초" },
+          { name: "강회장", type: "수신", time: "21:31:45", duration: "0분 22초" },
+          { name: "24시 마트", type: "발신", time: "21:24:09", duration: "0분 18초" },
+          { name: "최변호", type: "부재중", time: "21:48:33", duration: "부재" }
+        ],
+        kakao: [
+          { room: "최변호", msgs: [
+            { sender: "최변호", time: "21:08", text: "봉인 번호 7319 그대로지? 내일 오전 9시 전에는 절대 열면 안 돼." },
+            { sender: "강비서", time: "21:42", text: "사본 1장 확보함. 1층 복도에서 잠깐 보자." }
+          ]},
+          { room: "나와의 채팅", msgs: [
+            { sender: "강비서", time: "21:28", text: "21:28 마트 영수증 챙길 것." },
+            { sender: "강비서", time: "21:39", text: "아까 단추 떨어진 것 같음. 꼭 다시 확인." }
+          ]}
+        ],
+        sms: [
+          { from: "[카드]", time: "21:28:11", text: "승인 ****-4819 / 24시 마트 / 18,400원 (표백제 외)" },
+          { from: "[비서실]", time: "19:40:00", text: "내일(12/8) 09:00 검찰청 민원실 예약 확정." }
+        ],
+        notes: [
+          { title: "업무 체크", body: "유언장 원본: 2F 서재 금고\n사본 1부: 내 방 액자 뒤\n출국일 메모: 박사모 편명 끝 04일" },
+          { title: "급함", body: "21:33 서재. 고성 오감. 회장님 살아 계셨음. 21:40 나오면서 문 닫음." }
+        ],
+        searches: [
+          { query: "유언장 사본 법적 효력", time: "21:14" },
+          { query: "저택 CCTV 저장 주기", time: "20:52" },
+          { query: "24시 마트 위치", time: "20:10" }
+        ],
+        gallery: [
+          { title: "IMG_2136.jpg", desc: "2F 비밀 서재 책상 위 유언장 사본을 급하게 찍은 사진. 배경에 [유리 문진]이 제자리에 놓여 있음." },
+          { title: "IMG_2128.jpg", desc: "표백제와 청테이프 구매 영수증(21:28). 본인의 자취방 청소용으로 샀다고 주장." }
+        ],
+        bank: [
+          { date: "12.07 15:10", label: "월급 입금 (블랙우드)", amt: "+6,500,000원", type: "in" },
+          { date: "12.07 21:28", label: "24시 생활마트", amt: "-18,400원", type: "out" },
+          { date: "12.06 23:40", label: "변호사 자문료(차명)", amt: "-3,000,000원", type: "out" }
+        ],
+        calendar: [
+          { date: "12.07 21:00", title: "최변호와 유언장 봉인 점검" },
+          { date: "12.08 09:00", title: "강회장 검찰 고발장 접수 수행" },
+          { date: "12.08 11:00", title: "박사모 이혼 공증 미팅" }
+        ]
+      }
+    },
+    "박사모": {
+      age: 52, isCulprit: false, phonePin: "1104", phoneHint: "곧 떠날 편명과 날짜.",
+      past: "겉으론 조용한 안주인이지만 실제로는 가문 차명 지분 28%와 해외 법인 자금을 직접 굴리는 실세. 강회장이 내일 오전 이혼과 지분 전량 회수를 통보했다.",
+      motive: "이혼 시 지분과 경영권이 모두 박탈되는 위기. 해외로 자산과 함께 출국할 항공권을 이미 예매해 두었다.",
+      alibi: "• 21:00 ~ 21:18 : 안방 — 정주치와 혈압약 처방 건으로 언쟁\n• 21:22 ~ 21:35 : 2F 테라스 복도 — 외부 지인과 12분간 비밀 통화\n• 21:38 ~ 21:42 : 2F 서재 문 앞 — 안에서 강회장의 전화 목소리를 들었으나 돌아섬\n• 21:45 ~ 22:05 : 안방 — 혼자 있었음 (목격자 없음)",
+      weakness: "21:41 서재 문 앞에서 강회장 생존 목소리 들었음. 비밀 통화 때문에 숨김.",
+      phoneData: {
+        calls: [
+          { name: "정주치", type: "발신", time: "21:19:02", duration: "부재중" },
+          { name: "김이사(해외법인)", type: "발신", time: "21:22:40", duration: "12분 11초" },
+          { name: "강회장", type: "수신", time: "20:55:10", duration: "0분 44초" }
+        ],
+        kakao: [
+          { room: "김이사", msgs: [
+            { sender: "박사모", time: "21:21", text: "내일 KE-11 04일 변경건 확정. 자금부터 빼." },
+            { sender: "김이사", time: "21:36", text: "알겠습니다. 강회장 쪽 공증만 막으면 됩니다." }
+          ]},
+          { room: "나와의 채팅", msgs: [
+            { sender: "박사모", time: "21:42", text: "서재 안 통화 소리 들음. 살아 있었음. 언급 금지." }
+          ]}
+        ],
+        sms: [
+          { from: "[대한항공]", time: "17:12:00", text: "KE-11 인천->뉴욕 예약번호 1104 발권 완료." },
+          { from: "[법무팀]", time: "20:10:00", text: "내일 오전 이혼/지분 회수 공증서 강회장 서재 금고 보관." }
+        ],
+        notes: [
+          { title: "정리", body: "정주치 21:19에 안 받음. 주방 쪽으로 간 듯.\n금고 둘째 기일 뒤 숫자: 19" }
+        ],
+        searches: [
+          { query: "차명 지분 해외 이전", time: "21:05" },
+          { query: "이혼 재산분할 방어", time: "19:40" }
+        ],
+        gallery: [
+          { title: "TICKET_1104.jpg", desc: "KE-11 항공권 예매 캡처. 편도." },
+          { title: "MEMO_0419.jpg", desc: "둘째 아이 기일 메모 조각 (19일)." }
+        ],
+        bank: [
+          { date: "12.07 14:20", label: "해외법인 송금 (차명)", amt: "-300,000,000원", type: "out" },
+          { date: "12.07 17:12", label: "대한항공 결제", amt: "-4,850,000원", type: "out" }
+        ],
+        calendar: [
+          { date: "12.08 09:20", title: "KE-11 출국" },
+          { date: "12.08 11:00", title: "강회장 이혼 공증 (회피 예정)" }
+        ]
+      }
+    },
+    "이장남": {
+      age: 34, isCulprit: false, phonePin: "0420", phoneHint: "둘째가 떠난 달과 내 생일.",
+      past: "해외 사업 실패로 18억 원의 사채 빚을 지고 있는 장남. 경영권 승계를 기대했으나 유전자 불일치 소문으로 불안해하고 있다.",
+      motive: "상속에서 배제될까 두려웠으나, 아버지를 해칠 담력은 없어 사채 독촉만 막으려 했다.",
+      alibi: "• 21:05 ~ 21:25 : 1F 당구장 — 조셰프가 가져다준 위스키 음주\n• 21:28 ~ 21:40 : 개인 방 — 사채업자 독촉 문자에 답장 및 송금 시도\n• 21:42 ~ 21:55 : 2F 복도 — 서재 쪽에서 문 닫히는 소리를 들었으나 박사모와 마주치기 싫어 숨음",
+      weakness: "21:35 사채업자에게 5천만 원 송금 시도. 21:43 서재 문 소리 들었음.",
+      phoneData: {
+        calls: [
+          { name: "장사장(사채)", type: "수신", time: "21:29:14", duration: "1분 50초" },
+          { name: "조셰프", type: "발신", time: "21:04:11", duration: "0분 15초" }
+        ],
+        kakao: [
+          { room: "장사장", msgs: [
+            { sender: "장사장", time: "21:28", text: "오늘 자정까지 5천 안 들어오면 내일 강회장 집에 내용증명 보낸다." },
+            { sender: "이장남", time: "21:34", text: "지금 이체 중입니다. 제발 아버지께는..." }
+          ]}
+        ],
+        sms: [
+          { from: "[은행]", time: "21:35:02", text: "한도 초과로 이체 실패 (50,000,000원)." }
+        ],
+        notes: [
+          { title: "메모", body: "서재 금고 앞 숫자: 04 (둘째 기일 4월).\n21:43 서재 문 닫히는 소리 들음." }
+        ],
+        searches: [
+          { query: "사채 연체 내용증명 막는 법", time: "21:15" },
+          { query: "1회 이체 한도 증액", time: "21:36" }
+        ],
+        gallery: [
+          { title: "FAMILY_04.jpg", desc: "오래된 가족사진 뒷면: '둘째 기일 04월'." }
+        ],
+        bank: [
+          { date: "12.07 21:35", label: "장사장 이체 (실패)", amt: "0원", type: "out" },
+          { date: "12.05 18:00", label: "카드값 자동이체", amt: "-8,420,000원", type: "out" }
+        ],
+        calendar: [
+          { date: "12.07 23:59", title: "사채 이자 납입 마감" }
+        ]
+      }
+    },
+    "정주치": {
+      age: 41, isCulprit: true, phonePin: "8824", phoneHint: "어제의 최종 처방 코드.",
+      past: "10년간 블랙우드 일가의 건강을 전담한 주치의. 겉으론 차분하고 과묵하지만, 뒤에서는 제약사 리베이트와 불법 임상 시험을 주도했다.",
+      motive: "내일 오전 09:00 강회장이 자신의 불법 임상·리베이트 장부 원본을 검찰에 제출할 예정. 이를 막기 위해 범행을 결심했다.",
+      alibi: "• 21:00 ~ 21:18 : 안방 — 박사모와 혈압약 처방 건으로 언쟁\n• 21:19 ~ 21:24 : 1F 주방 — 물 마시러 잠깐 들렀다고 주장\n• 21:25 ~ 21:42 : 의무실 — 진료 기록 정리했다고 주장\n• 21:52 ~ 22:05 : 1F 로비 — 최변호와 마주침",
+      weakness: "[진범] 21:19 주방에서 홍차에 졸피뎀 2정 투여. 21:43 서재 진입 후 유리 문진으로 타격. 21:50 퇴실.",
+      phoneData: {
+        calls: [
+          { name: "강회장", type: "발신", time: "21:02:11", duration: "1분 12초" },
+          { name: "김부장(제약사)", type: "수신", time: "21:10:45", duration: "0분 42초" },
+          { name: "박사모", type: "부재중", time: "21:19:02", duration: "부재" },
+          { name: "사설 소각장", type: "발신", time: "21:51:10", duration: "0분 15초" }
+        ],
+        kakao: [
+          { room: "김부장(제약사)", msgs: [
+            { sender: "김부장(제약사)", time: "21:08", text: "강회장이 내일 9시에 검찰 넘긴다는데 진짜입니까?" },
+            { sender: "정주치", time: "21:11", text: "오늘 밤 안에 끝낸다. 연락하지 마." }
+          ]},
+          { room: "나와의 채팅", msgs: [
+            { sender: "정주치", time: "21:18", text: "RX-88 / 진료 24 / 홍차 2정." },
+            { sender: "정주치", time: "21:50", text: "문진 밑면 닦기. 시계 21:45 고정." }
+          ]}
+        ],
+        sms: [
+          { from: "[보안]", time: "21:43:12", text: "2F 비밀 서재 출입문 센서 [개방]" },
+          { from: "[보안]", time: "21:50:04", text: "2F 비밀 서재 출입문 센서 [폐쇄]" },
+          { from: "[카드]", time: "20:42:18", text: "승인 ****-7302 / 편의점 / 4,500원 (니트릴 장갑)" }
+        ],
+        notes: [
+          { title: "처방 코드", body: "RX-88 (졸피뎀 10mg)\n진료코드 24\n21:19 주방 뒷문 사용." },
+          { title: "긴급", body: "내일 오전 09:00 검찰 고발 전 원본 회수 필수." }
+        ],
+        searches: [
+          { query: "졸피뎀 홍차 용해 속도", time: "20:15" },
+          { query: "유리 문진 지문 세척", time: "20:30" },
+          { query: "사후 시반 형성 시간", time: "21:55" },
+          { query: "사설 문서 소각장 야간", time: "21:48" }
+        ],
+        gallery: [
+          { title: "RX_LEDGER.jpg", desc: "제약사 리베이트 장부 촬영본. 총액 14억 원." },
+          { title: "STUDY_SAFE.jpg", desc: "서재 책상 위 [유리 문진] 위치 확인 사진." }
+        ],
+        bank: [
+          { date: "12.06 16:40", label: "OO제약 (자문료 명목)", amt: "+120,000,000원", type: "in" },
+          { date: "12.07 20:42", label: "심야 편의점", amt: "-4,500원", type: "out" }
+        ],
+        calendar: [
+          { date: "12.08 09:00", title: "강회장 검찰 고발장 접수 (저지 필요)" },
+          { date: "12.08 14:00", title: "OO제약 김부장 접선" }
+        ]
+      }
+    },
+    "조셰프": {
+      age: 38, isCulprit: false, phonePin: "1508", phoneHint: "형님이 누명을 쓴 해와 달.",
+      past: "대저택 식음 총괄. 15년 전 식중독 사고로 누명을 쓰고 해고된 전임 주방장의 친동생이다.",
+      motive: "강회장에게 원한이 깊어 언젠가 진실을 밝히려 했으나, 오늘 밤 살인은 자신의 계획이 아니다.",
+      alibi: "• 21:05 ~ 21:18 : 1F 주방 — 서재용 홍차와 다과 준비\n• 21:19 ~ 21:24 : 식자재 창고 — 잠시 자리 비움\n• 21:25 ~ 21:33 : 2F 서재 앞 — 강비서에게 쟁반 인계\n• 21:34 ~ 22:00 : 1F 주방 — 혼자 뒷정리 (강회장이 먹던 와인잔 깬 뒤 숨김)",
+      weakness: "21:19~21:24 주방 비웠을 때 뒷문 센서 울림. 깬 와인잔 숨김.",
+      phoneData: {
+        calls: [
+          { name: "강비서", type: "수신", time: "21:25:01", duration: "0분 12초" },
+          { name: "이장남", type: "수신", time: "21:04:11", duration: "0분 15초" }
+        ],
+        kakao: [
+          { room: "나와의 채팅", msgs: [
+            { sender: "조셰프", time: "21:24", text: "주방 돌아오니 홍차 쟁반 위치 조금 틀어져 있었음. 기분 탓인가." },
+            { sender: "조셰프", time: "21:40", text: "와인잔 깨뜨림. 버리지 말고 수납장에 일단 숨김." }
+          ]}
+        ],
+        sms: [
+          { from: "[식자재]", time: "18:00:00", text: "내일 오전 배송 예정." }
+        ],
+        notes: [
+          { title: "메모", body: "15년 전 8월 사고 원본 기록 꼭 찾을 것.\n21:19 뒷문 열림." }
+        ],
+        searches: [
+          { query: "15년 전 식중독 공소시효", time: "19:20" }
+        ],
+        gallery: [
+          { title: "TEA_TRAY.jpg", desc: "21:17 완성한 서재용 홍차 쟁반 사진." }
+        ],
+        bank: [
+          { date: "12.07 15:10", label: "월급 입금 (블랙우드)", amt: "+4,200,000원", type: "in" }
+        ],
+        calendar: [
+          { date: "12.07 21:15", title: "서재 홍차/다과 준비" }
+        ]
+      }
+    },
+    "최변호": {
+      age: 49, isCulprit: false, phonePin: "2026", phoneHint: "올해 유언장 봉인 연도.",
+      past: "대저택 고문 변호사. 유언장 공증을 담당하며 강회장의 탈세 자료를 일부 쥐고 있다.",
+      motive: "공증 후 두둑한 성공 보수를 챙길 계획이었으나, 강비서와 사본을 두고 신경전을 벌였다.",
+      alibi: "• 21:05 ~ 21:20 : 1F 응접실 — 강비서와 유언장 봉인 확인\n• 21:22 ~ 21:40 : 1F 응접실 — 강회장 호출 대기\n• 21:41 ~ 21:50 : 1F 복도 — 강비서와 문자 교환\n• 21:52 ~ 22:05 : 1F 로비 — 정주치가 땀을 닦으며 내려오는 것을 목격",
+      weakness: "21:42 강비서에게 유언장 사본을 넘기라고 압박함.",
+      phoneData: {
+        calls: [
+          { name: "강비서", type: "수신", time: "21:03:12", duration: "1분 04초" },
+          { name: "강비서", type: "발신", time: "21:48:33", duration: "부재중" }
+        ],
+        kakao: [
+          { room: "강비서", msgs: [
+            { sender: "최변호", time: "21:08", text: "봉인 번호 7319 그대로지? 내일 오전 9시 전에는 절대 열면 안 돼." },
+            { sender: "강비서", time: "21:42", text: "사본 1장 확보함. 1층 복도에서 잠깐 보자." }
+          ]}
+        ],
+        sms: [
+          { from: "[법무법인]", time: "16:30:00", text: "공증 제2026-7319호 접수 완료." }
+        ],
+        notes: [
+          { title: "목격", body: "21:52 1F 로비. 정주치 계단에서 급하게 내려옴. 손수건으로 이마 닦음." }
+        ],
+        searches: [
+          { query: "유언장 사본 위조 처벌", time: "21:10" }
+        ],
+        gallery: [
+          { title: "SEAL_7319.jpg", desc: "봉인된 유언장 봉투 라벨 (공증 제2026-7319호)." }
+        ],
+        bank: [
+          { date: "12.07 11:00", label: "고문료 입금", amt: "+15,000,000원", type: "in" }
+        ],
+        calendar: [
+          { date: "12.08 11:00", title: "박사모 이혼/지분 회수 공증" }
+        ]
+      }
+    }
+  }
+};
+
+const T1_GUARD_LOG = `[블랙우드 대저택 경비실 야간 일지]
+작성일: 2026.12.07 (월) / 당직: 김경비
+
+21:00  정문 및 지하 주차장 시건 완료. 외부인 출입 없음.
+21:08  2F 테라스 조명 점등 확인 (박사모 체류 추정).
+21:19  1F 주방 뒷문 개폐 센서 감지 (3분 후 복귀).
+21:25  조셰프, 2F 계단으로 홍차 쟁반 이동 목격.
+21:33  2F 비밀 서재 내부 고성 들림 (약 5분간 지속).
+21:41  2F 서재 복도 방향 발소리 감지. 인원 미확인.
+21:43  2F 비밀 서재 출입문 센서 [개방] 기록.
+21:50  2F 비밀 서재 출입문 센서 [폐쇄] 기록.
+21:52  최변호, 정주치 1F 로비에서 조우 (정주치 땀 흘림).
+22:10  이장남, 2F 서재 문 열림 확인 후 비명 -> 신고.`;
 
 let peer = null, isHost = false, isSoloMode = false, hostConn = null, guestConns = [];
 let myNickname = "", roomCode = "", selectedThemeIdx = 0, playedThemeIds = [];
 let players = [], round = 1, characterPool = [], takenEnvelopes = {}, myChosenEnvelopeIdx = -1;
-let currentCase = {}, myClues = [], publicClues = [], activeClueFilter = "ALL", selectedClueId = null;
-let activePhoneClue = null, phonePinBuffer = "", unlockedPhones = {}, activePhoneAppKey = null, activeLockSpot = null;
+let currentCase = {}, myClues = [], publicClues = [], activeClueFilter = "ALL", selectedClueId = null, selectedClueIsMine = true;
+let activePhoneClue = null, phonePinBuffer = "", unlockedPhones = {}, phoneFails = {}, activePhoneAppKey = null, activeLockSpot = null, lockFails = {};
 let showingSubmap = false, activeBoardStyle = "white";
 
 const PHASES = [
@@ -699,9 +864,9 @@ function startSoloTestMode() {
   myNickname = nick; isSoloMode = true; isHost = true; roomCode = "SOLO";
   peer = { id: "solo_me" };
   players = [{ id: "solo_me", nickname: myNickname, isBot: false, score: 0 }];
-  addBot(true); addBot(true);
+  for(let i = 0; i < 5; i++) addBot(true);
   document.getElementById('room-code').innerText = "SOLO";
-  document.getElementById('lobby-role-badge').innerText = "SOLO TEST · 오프라인 모드";
+  document.getElementById('lobby-role-badge').innerText = "SOLO TEST · 6인 풀모드";
   document.getElementById('host-controls').style.display = 'block';
   document.getElementById('guest-wait-msg').style.display = 'none';
   document.getElementById('theme-select').disabled = false;
@@ -723,7 +888,7 @@ function createRoomAndGoLobby() {
   peer.on('open', () => {
     isHost = true; guestConns = [];
     players = [{ id: peer.id, nickname: myNickname, isBot: false, score: 0 }];
-    addBot(true); addBot(true);
+    for(let i = 0; i < 5; i++) addBot(true);
     document.getElementById('room-code').innerText = roomCode;
     document.getElementById('lobby-role-badge').innerText = "HOST · 방장 대기실";
     document.getElementById('host-controls').style.display = 'block';
@@ -790,10 +955,11 @@ function handleHostReceive(conn, data) {
       renderEnvelopes(); checkAllPlayersPicked();
     }
   } else if(data.type === 'CHAT') {
-    addChat(data.sender, data.text, false); broadcastData(data, conn.peer);
+    addChat(data.sender, data.text, false, data.quotedClue || null);
+    broadcastData(data, conn.peer);
   } else if(data.type === 'SHARE_CLUE') {
     publicClues.push(data.clue); renderClues(); showDot('discuss');
-    addChat(data.sender, `[${data.clue.title}] 증거 보드에 부착됨.`, false);
+    addChat(data.sender, `[${data.clue.title}] 증거 보드에 부착됨.`, false, data.clue);
     broadcastData(data, conn.peer);
   } else if(data.type === 'SUBMIT_VOTE') {
     votesSubmitted[conn.peer] = data.vote; checkAllVotesDone();
@@ -807,8 +973,8 @@ function handleGuestReceive(data) {
   else if(data.type === 'ENVELOPE_UPDATE') { takenEnvelopes = data.takenEnvelopes; renderEnvelopes(); }
   else if(data.type === 'START_INVESTIGATION') { players = data.players; enterInvestigation(); }
   else if(data.type === 'SYNC_PHASE') { startPhase(data.phaseIdx); }
-  else if(data.type === 'CHAT') { addChat(data.sender, data.text, false); }
-  else if(data.type === 'SHARE_CLUE') { publicClues.push(data.clue); renderClues(); showDot('discuss'); addChat(data.sender, `[${data.clue.title}] 증거 보드에 부착됨.`, false); }
+  else if(data.type === 'CHAT') { addChat(data.sender, data.text, false, data.quotedClue || null); }
+  else if(data.type === 'SHARE_CLUE') { publicClues.push(data.clue); renderClues(); showDot('discuss'); addChat(data.sender, `[${data.clue.title}] 증거 보드에 부착됨.`, false, data.clue); }
   else if(data.type === 'SHOW_RESULT') { showResultModalUI(data.resultsHtml); }
 }
 
@@ -863,40 +1029,56 @@ function hostStartGame(forceNewTheme = false) {
   const theme = getActiveTheme();
   if(!playedThemeIds.includes(theme.id)) playedThemeIds.push(theme.id);
 
-  // 가나다순 r1~r6 매칭
   const sortedRoles = theme.roles.slice().sort((a, b) => a.localeCompare(b, 'ko'));
   const indexedRoles = sortedRoles.map((name, idx) => ({ name, roomFile: `${theme.code}_r${idx + 1}${IMG_EXT}` }));
-  const selectedRoles = indexedRoles.slice(0, players.length).sort(() => Math.random() - 0.5);
-  const shuffledMotives = MOTIVE_MODULES.slice().sort(() => Math.random() - 0.5);
-  const shuffledWeaknesses = WEAKNESS_POOL.slice().sort(() => Math.random() - 0.5);
-  const culpritIndex = Math.floor(Math.random() * players.length);
+  const selectedRoles = indexedRoles.slice(0, players.length);
 
-  characterPool = selectedRoles.map((roleObj, idx) => {
-    const partner1 = selectedRoles[(idx + 1) % selectedRoles.length].name;
-    const partner2 = selectedRoles[(idx + 2) % selectedRoles.length].name;
-    const isCulprit = (idx === culpritIndex);
-    const mod = shuffledMotives[idx % shuffledMotives.length];
-
-    const alibiText = isCulprit
-      ? `• 21:15 ~ 21:30 : 로비 (${partner1} 목격)\n• 21:35 ~ 22:02 : 단독 이동 (목격자 없음)\n• 22:05 ~ 22:20 : 복도 (${partner2} 목격)`
-      : `• 21:15 ~ 21:30 : 로비 (${partner1} 목격)\n• 21:35 ~ 21:55 : 개인 방 대기\n• 22:00 ~ 22:20 : 복도 (${partner2} 목격)`;
-
-    return {
-      alias: roleObj.name, age: mod.age, roomFile: roleObj.roomFile, isCulprit,
-      past: mod.past, motive: mod.motive, alibi: alibiText,
-      weakness: shuffledWeaknesses[idx % shuffledWeaknesses.length],
-      iconKey: mod.iconKey, clueTitle: mod.clueTitle, cardDigits: mod.cardDigits,
-      phonePin: mod.phonePin, pinClueTitle: mod.pinClueTitle, pinCluePhoto: mod.pinCluePhoto, pinClueText: mod.pinClueText,
-      rawType: mod.rawType, rawText: mod.rawText, photoUrl: mod.photoUrl
+  if(theme.id === 1) {
+    characterPool = selectedRoles.map(roleObj => {
+      const rp = T1_FIXED_CASE.roles[roleObj.name];
+      return {
+        alias: roleObj.name, age: rp.age, roomFile: roleObj.roomFile,
+        isCulprit: rp.isCulprit, past: rp.past, motive: rp.motive,
+        alibi: rp.alibi, weakness: rp.weakness,
+        phonePin: rp.phonePin, phoneHint: rp.phoneHint, phoneData: rp.phoneData
+      };
+    });
+    const wObj = WEAPON_CATALOG.find(w => w.name === T1_FIXED_CASE.trueWeapon);
+    currentCase = {
+      culpritAlias: T1_FIXED_CASE.culpritAlias,
+      culpritMotive: T1_FIXED_CASE.culpritMotive,
+      weaponObj: wObj,
+      trueWeapon: wObj.name,
+      causeDesc: T1_FIXED_CASE.causeDesc
     };
-  });
-
-  const chosenWeaponObj = WEAPON_CATALOG[Math.floor(Math.random() * WEAPON_CATALOG.length)];
-  const culpritChar = characterPool.find(c => c.isCulprit);
-  currentCase = {
-    culpritAlias: culpritChar.alias, culpritAge: culpritChar.age, culpritMotive: culpritChar.motive,
-    weaponObj: chosenWeaponObj, trueWeapon: chosenWeaponObj.name
-  };
+  } else {
+    const culpritIdx = Math.floor(Math.random() * selectedRoles.length);
+    characterPool = selectedRoles.map((roleObj, idx) => ({
+      alias: roleObj.name, age: 30 + idx * 4, roomFile: roleObj.roomFile,
+      isCulprit: idx === culpritIdx,
+      past: `${theme.title} 사건 관계자 (${roleObj.name}). 피해자와 깊은 금전·업무 관계가 얽혀 있다.`,
+      motive: `피해자가 비밀을 폭로하려 한다는 소식을 듣고 사건 당일 현장을 찾았다.`,
+      alibi: `• 21:05 ~ 21:25 : 로비 대기\n• 21:30 ~ 21:50 : 개인 방 체류 (목격자 없음)\n• 21:55 ~ 22:10 : 복도 이동`,
+      weakness: idx === culpritIdx ? "현장에 결정적 흔적을 남겼을 가능성 있음." : "사건 직전 피해자와 다툰 사실을 숨기는 중.",
+      phonePin: "0419", phoneHint: "중요한 날짜 4자리.",
+      phoneData: {
+        calls: [{ name: theme.victim, type: "부재중", time: "21:35:00", duration: "부재" }],
+        kakao: [{ room: "나와의 채팅", msgs: [{ sender: roleObj.name, time: "21:40", text: "오늘 밤 조용히 지나가길." }] }],
+        sms: [{ from: "[알림]", time: "20:00:00", text: "내일 오전 미팅 일정 확인." }],
+        notes: [{ title: "메모", body: "서류 확인 필요." }],
+        searches: [{ query: "CCTV 보존 기간", time: "21:10" }],
+        gallery: [{ title: "PHOTO_01.jpg", desc: "사건 현장 복도에서 찍힌 흐릿한 사진." }],
+        bank: [{ date: "12.07 15:00", label: "정기 입금", amt: "+3,000,000원", type: "in" }],
+        calendar: [{ date: "12.08 10:00", title: "중요 미팅" }]
+      }
+    }));
+    const wObj = WEAPON_CATALOG[theme.id % WEAPON_CATALOG.length];
+    currentCase = {
+      culpritAlias: characterPool[culpritIdx].alias,
+      culpritMotive: characterPool[culpritIdx].motive,
+      weaponObj: wObj, trueWeapon: wObj.name, causeDesc: wObj.causeDesc
+    };
+  }
 
   takenEnvelopes = {}; myChosenEnvelopeIdx = -1;
   broadcastData({ type: 'START_PICK', players, selectedThemeIdx, characterPool, currentCase });
@@ -948,12 +1130,12 @@ function pickEnvelope(chosenIdx) {
       <div class="serif" style="font-size:20px; font-weight:900;">${me.alias} (${me.age}세)</div>
       <span style="padding:4px 10px; font-size:11px; font-weight:900; background:${me.isCulprit?'#881337':'#1c1917'}; color:#f3ede2;">${me.isCulprit ? '진범' : '용의자'}</span>
     </div>
-    <div class="p-block"><div class="p-label">과거사</div><div class="p-text">${me.past}</div></div>
+    <div class="p-block"><div class="p-label">신분 및 과거사</div><div class="p-text">${me.past}</div></div>
     <div class="p-block"><div class="p-label">동기</div><div class="p-text">${me.motive}</div></div>
-    <div class="p-block"><div class="p-label">알리바이</div><div class="p-text" style="white-space:pre-line; font-weight:700;">${me.alibi}</div></div>
+    <div class="p-block"><div class="p-label">당일 상세 알리바이 및 동선</div><div class="p-text" style="font-weight:700;">${me.alibi}</div></div>
     <div class="p-block" style="border:none; margin-bottom:0; padding-bottom:0;">
-      <div class="p-label" style="color:#881337;">메모 / 지령</div>
-      <div class="p-text" style="color:#881337;">${me.isCulprit ? `21:45 [${currentCase.trueWeapon}] 범행. 22:10 이동. 카드 ${me.cardDigits} / 폰 ${me.phonePin}` : `${me.weakness}`}</div>
+      <div class="p-label" style="color:#881337;">기밀 지령 / 숨기는 비밀</div>
+      <div class="p-text" style="color:#881337;">${me.weakness}</div>
     </div>
   `;
   document.getElementById('letter-modal').style.display = 'flex';
@@ -964,7 +1146,7 @@ function checkAllPlayersPicked() {
   const humans = players.filter(p => !p.isBot);
   if(Object.keys(takenEnvelopes).length >= humans.length) {
     const remaining = characterPool.filter((_, idx) => takenEnvelopes[idx] === undefined);
-    players.filter(p => p.isBot).forEach((bot, bIdx) => Object.assign(bot, remaining[bIdx]));
+    players.filter(p => p.isBot).forEach((bot, bIdx) => { if(remaining[bIdx]) Object.assign(bot, remaining[bIdx]); });
     broadcastData({ type: 'START_INVESTIGATION', players });
   }
 }
@@ -981,16 +1163,16 @@ function setupInvestigation() {
   const theme = getActiveTheme();
   const me = players.find(p => p.id === (peer ? peer.id : 'solo_me'));
   myClues = []; publicClues = []; activeClueFilter = "ALL";
-  searchedObjects = {}; votesSubmitted = {}; unlockedPhones = {}; showingSubmap = false;
+  searchedObjects = {}; votesSubmitted = {}; unlockedPhones = {}; phoneFails = {}; lockFails = {}; showingSubmap = false;
   document.getElementById('chat-log').innerHTML = '';
   document.getElementById('personal-memo').value = '';
 
-  // 기본 정보 축소: 사인 및 추정 사망 시각만 노출
   document.getElementById('case-title-header').innerText = theme.title;
   document.getElementById('case-code-badge').innerText = `CASE #${String(theme.id).padStart(2, '0')}`;
   document.getElementById('case-desc').innerHTML = `
+    <strong>• 피해자:</strong> ${theme.victim}<br>
     <strong>• 추정 사망 시각:</strong> 21:45경<br>
-    <strong>• 사인:</strong> ${currentCase.weaponObj.causeDesc}
+    <strong>• 사인:</strong> ${currentCase.causeDesc}
   `;
 
   document.getElementById('profile-alias').innerText = `${me.alias} (${me.age}세)`;
@@ -1000,7 +1182,7 @@ function setupInvestigation() {
   document.getElementById('profile-past').innerText = me.past;
   document.getElementById('profile-motive').innerText = me.motive;
   document.getElementById('profile-alibi').innerText = me.alibi;
-  document.getElementById('profile-weakness').innerText = me.isCulprit ? `카드 ${me.cardDigits} / 폰 ${me.phonePin}` : me.weakness;
+  document.getElementById('profile-weakness').innerText = me.weakness;
 
   document.getElementById('btn-next-phase').style.display = isHost ? 'inline-block' : 'none';
   document.getElementById('btn-toggle-submap').style.display = TWO_STAGE_IDS.has(theme.id) ? 'inline-block' : 'none';
@@ -1061,9 +1243,9 @@ function startPhase(idx) {
 }
 
 const SCENE_ZONES = [
-  { id: 'sc_b1', name: '좌측 서가 상단', l: 2, t: 10, w: 24, h: 25, deepHidden: false },
+  { id: 'sc_b1', name: '경비실 야간 일지', l: 2, t: 10, w: 24, h: 25, deepHidden: false },
   { id: 'sc_chair', name: '좌측 의자 밑', l: 2, t: 62, w: 24, h: 35, deepHidden: true },
-  { id: 'sc_curtain_l', name: '좌측 창가', l: 28, t: 12, w: 16, h: 48, deepHidden: false },
+  { id: 'sc_curtain_l', name: '좌측 창가/탁자', l: 28, t: 12, w: 16, h: 48, deepHidden: false },
   { id: 'sc_fireplace', name: '중앙 벽난로/환기구', l: 45, t: 25, w: 18, h: 38, deepHidden: true },
   { id: 'sc_clock', name: '우측 시계 뒤', l: 80, t: 10, w: 18, h: 42, deepHidden: false },
   { id: 'sc_rug', name: '중앙 바닥 매트 밑', l: 28, t: 62, w: 22, h: 35, deepHidden: true },
@@ -1073,10 +1255,10 @@ const SCENE_ZONES = [
 ];
 
 const ROOM_ZONES = [
-  { id: 'rm_frame', name: '벽면 액자 뒤', l: 4, t: 12, w: 26, h: 32, deepHidden: false },
+  { id: 'rm_frame', name: '벽면 액자/서류', l: 4, t: 12, w: 26, h: 32, deepHidden: false },
   { id: 'rm_pillow', name: '침대 베개', l: 2, t: 46, w: 24, h: 20, deepHidden: false },
   { id: 'rm_underbed', name: '침대 하단 틈', l: 2, t: 84, w: 28, h: 14, deepHidden: true },
-  { id: 'rm_desk_top', name: '책상 위 서류', l: 44, t: 48, w: 22, h: 18, deepHidden: false },
+  { id: 'rm_desk_top', name: '책상 위 스마트폰', l: 44, t: 48, w: 22, h: 18, deepHidden: false },
   { id: 'rm_d1', name: '책상 서랍', l: 44, t: 66, w: 22, h: 15, deepHidden: false },
   { id: 'rm_coat', name: '벽걸이 외투', l: 68, t: 22, w: 14, h: 45, deepHidden: false },
   { id: 'rm_c_btm', name: '수납장 하단 패널', l: 84, t: 56, w: 14, h: 42, deepHidden: true },
@@ -1087,96 +1269,125 @@ function buildRooms() {
   const theme = getActiveTheme();
   const folder = `${BG_ROOT}/${theme.code}`;
   roomsData = {};
-  const culpritAlias = currentCase.culpritAlias;
-  const trueWeapon = currentCase.weaponObj;
 
   roomsData['scene'] = {
     label: theme.scene, sub: '현장', type: 'scene',
     photoUrl: `${folder}/${theme.code}_scene${IMG_EXT}`, fallbackUrl: `${BG_ROOT}/t1/t1_scene${IMG_EXT}`,
     objects: {
+      'sc_b1': {
+        clue: { ownerGroup: "현장", tier: 3, iconKey: 'letter', type: 'a4', title: '경비실 야간 일지', photoUrl: `./clues/펼쳐진노트${IMG_EXT}`, text: T1_GUARD_LOG }
+      },
       'sc_ink': {
         clue: {
           ownerGroup: "현장", tier: 3, iconKey: 'phone', type: 'phone', title: `${theme.victim}의 폰`,
-          owner: theme.victim, pinCode: "2145", pinHint: "현장 시계 정지 시각(4자리)",
+          owner: theme.victim, pinCode: "2145", pinHint: "멈춰버린 시계의 시각.",
           phoneData: {
-            calls: [{ name: culpritAlias, type: '발신', time: '21:38:14', duration: '0분 48초' }, { name: culpritAlias, type: '부재중', time: '21:44:51', duration: '부재' }],
-            kakao: [{ room: culpritAlias, msgs: [{ sender: theme.victim, time: '21:35', text: `21:45 ${theme.scene}.` }, { sender: culpritAlias, time: '21:37', text: '감.' }] }],
-            sms: [{ from: '[보안]', time: '21:45:02', text: `${theme.scene} 문 열림` }],
-            notes: [{ title: '메모', body: `${culpritAlias} 건 내일 오전 처리.\n금고 0419` }],
-            searches: [{ query: '공증 취소 절차', time: '21:20' }]
+            calls: [
+              { name: "정주치", type: "수신", time: "21:02:11", duration: "1분 12초" },
+              { name: "박사모", type: "발신", time: "20:55:10", duration: "0분 44초" },
+              { name: "강비서", type: "발신", time: "21:31:45", duration: "0분 22초" }
+            ],
+            kakao: [
+              { room: "정주치", msgs: [{ sender: "강회장", time: "20:40", text: "내일 오전 9시 검찰청에 리베이트 장부 원본 제출한다." }] },
+              { room: "최변호", msgs: [{ sender: "강회장", time: "20:50", text: "박사모 이혼/지분 회수 공증서 서재 금고에 보관 완료." }] }
+            ],
+            sms: [{ from: "[보안]", time: "21:43:12", text: "2F 비밀 서재 출입문 [개방]" }, { from: "[보안]", time: "21:50:04", text: "2F 비밀 서재 출입문 [폐쇄]" }],
+            notes: [{ title: "금고", body: "둘째의 기일.\n검찰 고발 대상: 정주치" }],
+            searches: [{ query: "불법 임상 고발 절차", time: "19:30" }],
+            gallery: [{ title: "LEDGER_SCAN.jpg", desc: "정주치 제약사 리베이트 장부 원본 스캔본." }],
+            bank: [{ date: "12.07 15:00", label: "OO법무법인", amt: "-20,000,000원", type: "out" }],
+            calendar: [{ date: "12.08 09:00", title: "검찰 고발장 접수" }, { date: "12.08 11:00", title: "이혼 및 지분 회수 공증" }]
           }
         }
       },
       'sc_blood': {
-        isActionSpot: true, actionTitle: "시신 및 바닥 감식", actionDesc: "어느 부위를 확인하시겠습니까?",
+        isActionSpot: true, actionTitle: "시신 및 바닥 정밀 감식", actionDesc: "어느 부위를 확인하시겠습니까?",
         choices: [
-          { label: "등·복부 시반 위치와 바닥 마찰흔 확인", clue: { ownerGroup: "현장", tier: 3, iconKey: 'letter', type: 'a4', title: '시반·바닥 관찰', text: `천장 보고 누움. 시반은 복부에 형성.\n바닥에 바퀴 끌린 평행 자국.` } },
-          { label: "손톱 밑 및 구두 밑창 채취", emptyMsg: "특이 각질 없음." },
+          { label: "머리 상처와 시반·바닥 확인", clue: { ownerGroup: "현장", tier: 3, iconKey: 'letter', type: 'a4', title: '시신·바닥 관찰 소견', text: `우측 두개골에 반구형 함몰 골절.\n홍차 찻잔이 엎어져 있고 바닥에 유리 파편은 없음.\n시신은 천장을 보고 누워 있으며 손에 미세한 약물 졸음 반응 추정.` } },
+          { label: "손톱 밑 채취", emptyMsg: "특이 각질 없음." },
           { label: "상의 주머니 확인", emptyMsg: "비어 있음." }
         ].sort(() => Math.random() - 0.5)
       },
       'sc_b4': {
-        isLocked: true, unlockCode: "0419", lockHint: "4자리 다이얼 금고",
-        clue: { ownerGroup: "현장", tier: 3, iconKey: 'letter', type: 'a4', title: '금고 원본 서류', photoUrl: `./clues/보석함 속 종이${IMG_EXT}`, text: `대상자: ${culpritAlias}\n지분 박탈 및 고발 공증서.` }
+        isLocked: true, unlockCode: T1_FIXED_CASE.safeCode, lockHint: T1_FIXED_CASE.safeHint,
+        clue: { ownerGroup: "현장", tier: 3, iconKey: 'letter', type: 'a4', title: '금고 원본 서류 (고발장/공증서)', photoUrl: `./clues/보석함 속 종이${IMG_EXT}`, text: `[검찰 고발장 초안]\n피고발인: 정주치\n혐의: 불법 임상 및 리베이트 14억 수수\n접수 예정: 2026.12.08 09:00\n\n[별첨: 박사모 이혼·지분 회수 공증서]` }
       },
-      'sc_fireplace': { clue: { ownerGroup: "현장", tier: 3, iconKey: 'audio', type: 'item', title: '소형 녹음기', photoUrl: `./clues/녹음기${IMG_EXT}`, text: `[21:45:04] 둔탁한 타격음 및 파열음.` } },
-      'sc_rug': { clue: { ownerGroup: "현장", ...TIER3_CRITICAL_CLUES[0] } },
-      'sc_chair': { clue: { ownerGroup: "현장", ...TIER3_CRITICAL_CLUES[1] } },
-      'sc_curtain_l': { clue: { ownerGroup: "현장", ...TIER2_MID_CLUES[0] } },
-      'sc_clock': { clue: { ownerGroup: "현장", ...TIER2_MID_CLUES[1] } },
-      'sc_b1': { clue: { ownerGroup: "현장", ...TIER1_MINOR_CLUES[0] } }
+      'sc_fireplace': { clue: { ownerGroup: "현장", tier: 3, iconKey: 'audio', type: 'item', title: '소형 녹음기', photoUrl: `./clues/녹음기${IMG_EXT}`, text: `[21:43:15] 문 열리는 소리.\n[21:44:50] 둔탁한 타격음 1회.\n[21:49:58] 서재 시계 바늘 조작음.` } },
+      'sc_rug': { clue: { ownerGroup: "현장", tier: 3, iconKey: 'item', type: 'item', title: '금간 탁상시계', photoUrl: `./clues/금간 시계${IMG_EXT}`, text: `정지 시각: 21:45:00\n시침에 손자국이 문질러져 있음.` } },
+      'sc_chair': { clue: { ownerGroup: "현장", tier: 2, iconKey: 'item', type: 'item', title: '검은 양복 단추', photoUrl: `./clues/검은 단추${IMG_EXT}`, text: `남성용 비서복 단추. 강비서의 21:33 언쟁 흔적으로 보임.` } },
+      'sc_curtain_l': { clue: { ownerGroup: "현장", tier: 2, iconKey: 'letter', type: 'a4', title: '식어버린 홍차 찻잔 메모', photoUrl: `./clues/접힌 흔적이 있는 종이${IMG_EXT}`, text: `바닥에 하얀 침전물 소량 잔류.\n강회장이 반 잔 이상 마심.` } },
+      'sc_clock': { clue: { ownerGroup: "현장", tier: 2, iconKey: 'receipt', type: 'receipt', title: '처방전 봉투 조각', photoUrl: `./clues/알약 봉투${IMG_EXT}`, text: `RX-88 / 졸피뎀 10mg\n10정 중 2정 비어 있음.` } }
     }
   };
 
-  players.forEach((p, idx) => {
+  players.forEach(p => {
     const key = `room_${p.alias}`;
     const phone = {
       ownerGroup: p.alias, tier: 3, iconKey: 'phone', type: 'phone', title: `${p.alias}의 폰`,
-      owner: p.alias, pinCode: p.phonePin, pinHint: `${p.alias} 방 서류/명함에서 4자리 확인`,
-      phoneData: {
-        calls: p.isCulprit ? [{ name: theme.victim, type: '수신', time: '21:38:14', duration: '0분 48초' }] : [{ name: '지인', type: '발신', time: '21:25:10', duration: '2분 10초' }],
-        kakao: p.isCulprit
-          ? [{ room: '나와의 채팅', msgs: [{ sender: p.alias, time: '21:54', text: `끝남. 카드 ${p.cardDigits} 확인.` }] }]
-          : [{ room: '나와의 채팅', msgs: [{ sender: p.alias, time: '21:33', text: `${p.weakness}` }] }],
-        sms: [{ from: '[카드]', time: p.isCulprit ? '21:28:11' : '18:10:22', text: `카드 끝자리 ${p.cardDigits} 승인` }],
-        notes: [{ title: '메모', body: p.isCulprit ? `21:45 ${theme.scene}. 22:10 이동.` : p.weakness }],
-        searches: [{ query: p.isCulprit ? trueWeapon.searchQuery : '내일 날씨', time: '21:20' }]
-      }
+      owner: p.alias, pinCode: p.phonePin, pinHint: p.phoneHint, phoneData: p.phoneData
     };
 
     const objMap = {
       'rm_desk_top': { clue: phone },
-      'rm_frame': { clue: { ownerGroup: p.alias, tier: 2, iconKey: 'letter', type: 'a4', title: `${p.alias}: ${p.pinClueTitle}`, photoUrl: p.pinCluePhoto, text: p.pinClueText } },
-      'rm_pillow': { clue: { ownerGroup: p.alias, ...TIER1_MINOR_CLUES[idx % TIER1_MINOR_CLUES.length] } },
-      'rm_d1': { clue: { ownerGroup: p.alias, ...TIER2_MID_CLUES[idx % TIER2_MID_CLUES.length] } },
-      'rm_coat': { clue: { ownerGroup: p.alias, ...TIER3_CRITICAL_CLUES[idx % TIER3_CRITICAL_CLUES.length] } },
-      'rm_underbed': {
-        isActionSpot: true, actionTitle: `${p.alias} 침대 하단 감식`, actionDesc: "어느 지점을 확인하시겠습니까?",
-        choices: [
-          { label: "프레임 안쪽 들뜬 마감재 분리", clue: { ownerGroup: p.alias, tier: 3, iconKey: p.iconKey, type: p.rawType, title: `${p.alias}: ${p.clueTitle}`, photoUrl: p.photoUrl, text: p.rawText } },
-          { label: "바닥 먼지 채취", emptyMsg: "특이사항 없음." },
-          { label: "매트리스 모서리 확인", emptyMsg: "아무것도 없음." }
-        ].sort(() => Math.random() - 0.5)
-      },
-      'rm_c_btm': p.isCulprit ? {
-        isActionSpot: true, actionTitle: `${p.alias} 수납장 하단 감식`, actionDesc: "희미한 세제 냄새가 납니다.",
-        choices: [
-          { label: "최하단 이중 밑판 분리", clue: { ownerGroup: p.alias, tier: 3, iconKey: 'weapon', type: 'weapon', title: `${p.alias}: ${trueWeapon.name}`, photoUrl: trueWeapon.photoUrl, text: trueWeapon.dirtyObs } },
-          { label: "경첩 윤활유 확인", emptyMsg: "일반 윤활유." },
-          { label: "중간 선반 확인", emptyMsg: "비어 있음." }
-        ].sort(() => Math.random() - 0.5)
-      } : { emptyMsg: "비어 있음." },
+      'rm_pillow': { emptyMsg: "특이사항 없음." },
       'rm_c_top': { emptyMsg: "먼지만 있음." }
     };
+
+    if(p.alias === "강비서") {
+      objMap['rm_frame'] = { clue: { ownerGroup: p.alias, tier: 2, iconKey: 'letter', type: 'a4', title: '강비서: 유언장 사본 1부', photoUrl: `./clues/클립 고정 된 종이${IMG_EXT}`, text: `서재에서 21:38 몰래 빼돌린 사본.\n뒷면 메모: "출국일 04일"` } };
+      objMap['rm_underbed'] = { clue: { ownerGroup: p.alias, tier: 2, iconKey: 'receipt', type: 'receipt', title: '강비서: 24시 마트 영수증', photoUrl: `./clues/영수증_긴거${IMG_EXT}`, text: `2026.12.07 21:28:11\n카드 ****-4819\n표백제 2L / 청테이프 / 18,400원` } };
+      objMap['rm_d1'] = { emptyMsg: "빈 서류철뿐." };
+      objMap['rm_coat'] = { clue: { ownerGroup: p.alias, tier: 2, iconKey: 'item', type: 'item', title: '단추 하나 떨어진 자켓', text: `왼쪽 소매 단추 1개 분실.` } };
+      objMap['rm_c_btm'] = { emptyMsg: "비어 있음." };
+    } else if(p.alias === "박사모") {
+      objMap['rm_frame'] = { clue: { ownerGroup: p.alias, tier: 2, iconKey: 'letter', type: 'a4', title: '박사모: 국제선 티켓 조각', photoUrl: `./clues/지갑속 비행티켓${IMG_EXT}`, text: `KE-11 인천 ➔ 뉴욕\n예약번호: 1104` } };
+      objMap['rm_d1'] = { clue: { ownerGroup: p.alias, tier: 2, iconKey: 'letter', type: 'a4', title: '박사모: 찢긴 노트 조각', photoUrl: `./clues/찢긴 노트${IMG_EXT}`, text: `둘째 기일 뒷 숫자: 19` } };
+      objMap['rm_coat'] = { emptyMsg: "향수 냄새만 남." };
+      objMap['rm_underbed'] = { emptyMsg: "비어 있음." };
+      objMap['rm_c_btm'] = { emptyMsg: "비어 있음." };
+    } else if(p.alias === "이장남") {
+      objMap['rm_frame'] = { clue: { ownerGroup: p.alias, tier: 2, iconKey: 'letter', type: 'a4', title: '이장남: 가족사진 뒷면', photoUrl: `./clues/찢긴 폴라로이드${IMG_EXT}`, text: `메모: 둘째가 떠난 달은 04월.` } };
+      objMap['rm_d1'] = { clue: { ownerGroup: p.alias, tier: 2, iconKey: 'letter', type: 'a4', title: '이장남: 사채 독촉장', photoUrl: `./clues/찢긴 종이${IMG_EXT}`, text: `원리금 18억. 금일 자정까지 5천만 원 미입금 시 가족 통보.` } };
+      objMap['rm_coat'] = { emptyMsg: "비어 있음." };
+      objMap['rm_underbed'] = { emptyMsg: "비어 있음." };
+      objMap['rm_c_btm'] = { emptyMsg: "비어 있음." };
+    } else if(p.alias === "정주치") {
+      objMap['rm_coat'] = { clue: { ownerGroup: p.alias, tier: 3, iconKey: 'receipt', type: 'receipt', title: '정주치: 편의점 영수증', photoUrl: `./clues/영수증_짧은거${IMG_EXT}`, text: `2026.12.07 20:42:18\n카드 ****-7302\n니트릴 장갑(L) / 진료코드 24` } };
+      objMap['rm_d1'] = { clue: { ownerGroup: p.alias, tier: 2, iconKey: 'item', type: 'item', title: '졸피뎀 빈 약통', photoUrl: `./clues/빈 약통${IMG_EXT}`, text: `RX-88 라벨 흔적.` } };
+      objMap['rm_frame'] = { emptyMsg: "자격증 액자뿐." };
+      objMap['rm_underbed'] = { emptyMsg: "비어 있음." };
+      objMap['rm_c_btm'] = {
+        isActionSpot: true, actionTitle: "정주치 수납장 하단 정밀 감식", actionDesc: "희미한 세정제 냄새가 납니다.",
+        choices: [
+          { label: "최하단 이중 밑판 분리", clue: { ownerGroup: p.alias, tier: 3, iconKey: 'weapon', type: 'weapon', title: '정주치: 유리 문진', photoUrl: `./weapons/문진${IMG_EXT}`, text: `밑면 테두리에 닦다 남은 미세 혈흔 및 머리카락 1가닥.\n강회장 두부 골절 부위와 형태 일치.` } },
+          { label: "중간 선반 확인", emptyMsg: "소독용 알코올만 있음." }
+        ].sort(() => Math.random() - 0.5)
+      };
+    } else if(p.alias === "조셰프") {
+      objMap['rm_c_btm'] = { clue: { ownerGroup: p.alias, tier: 2, iconKey: 'item', type: 'item', title: '깨진 와인잔 조각', text: `혈흔 없음. 단순히 설거지 중 깨진 것으로 보임.` } };
+      objMap['rm_frame'] = { clue: { ownerGroup: p.alias, tier: 1, iconKey: 'letter', type: 'a4', title: '15년 전 해고 통지서', text: `조셰프 친형 해고 기록 (2011.08).` } };
+      objMap['rm_d1'] = { emptyMsg: "조리 노트뿐." };
+      objMap['rm_coat'] = { emptyMsg: "비어 있음." };
+      objMap['rm_underbed'] = { emptyMsg: "비어 있음." };
+    } else if(p.alias === "최변호") {
+      objMap['rm_frame'] = { clue: { ownerGroup: p.alias, tier: 2, iconKey: 'letter', type: 'a4', title: '최변호: 공증 봉투 라벨', photoUrl: `./clues/고급 명함${IMG_EXT}`, text: `공증 제2026-7319호\n(강비서와 동일한 번호 관리)` } };
+      objMap['rm_d1'] = { emptyMsg: "명함만 있음." };
+      objMap['rm_coat'] = { emptyMsg: "비어 있음." };
+      objMap['rm_underbed'] = { emptyMsg: "비어 있음." };
+      objMap['rm_c_btm'] = { emptyMsg: "비어 있음." };
+    } else {
+      objMap['rm_frame'] = { emptyMsg: "특이사항 없음." };
+      objMap['rm_d1'] = { emptyMsg: "비어 있음." };
+      objMap['rm_coat'] = { emptyMsg: "비어 있음." };
+      objMap['rm_underbed'] = { emptyMsg: "비어 있음." };
+      objMap['rm_c_btm'] = { emptyMsg: "비어 있음." };
+    }
 
     roomsData[key] = { label: `${p.alias} 방`, sub: p.nickname, type: 'room', photoUrl: `${folder}/${p.roomFile}`, fallbackUrl: `${BG_ROOT}/t1/t1_r1${IMG_EXT}`, objects: objMap };
   });
 }
 
-function toggleSubmap() {
-  showingSubmap = !showingSubmap;
-  renderFloorplan();
-}
+function toggleSubmap() { showingSubmap = !showingSubmap; renderFloorplan(); }
 
 function renderFloorplan() {
   const theme = getActiveTheme();
@@ -1186,10 +1397,7 @@ function renderFloorplan() {
 
   const bpEl = document.getElementById('blueprint-img');
   bpEl.onerror = function() {
-    if(!this.dataset.retried) {
-      this.dataset.retried = "1";
-      this.src = safeImg(`${BG_ROOT}/t1/t1_map${IMG_EXT}`);
-    }
+    if(!this.dataset.retried) { this.dataset.retried = "1"; this.src = safeImg(`${BG_ROOT}/t1/t1_map${IMG_EXT}`); }
   };
   delete bpEl.dataset.retried;
   bpEl.src = safeImg(`${BG_ROOT}/${theme.code}/${theme.code}${suffix}${IMG_EXT}`);
@@ -1216,12 +1424,7 @@ function enterRoom(key) {
   document.getElementById('interior-view').style.display = 'flex';
   document.getElementById('interior-room-title').innerText = r.label;
   const imgEl = document.getElementById('room-photo-img');
-  imgEl.onerror = function() {
-    if(!this.dataset.retried) {
-      this.dataset.retried = "1";
-      this.src = safeImg(r.fallbackUrl);
-    }
-  };
+  imgEl.onerror = function() { if(!this.dataset.retried) { this.dataset.retried = "1"; this.src = safeImg(r.fallbackUrl); } };
   delete imgEl.dataset.retried;
   imgEl.src = safeImg(r.photoUrl);
   renderRoomHotspots();
@@ -1253,7 +1456,7 @@ function inspectProp(propId, propName) {
 
   if(target.isLocked && !target.unlocked) {
     activeLockSpot = { target, uniqueKey };
-    document.getElementById('lock-hint-desc').innerText = target.lockHint;
+    document.getElementById('lock-hint-desc').innerText = lockFails[uniqueKey] ? `힌트: ${target.lockHint}` : "";
     document.getElementById('lock-code-input').value = '';
     document.getElementById('modal-lock').style.display = 'flex';
     return;
@@ -1295,7 +1498,11 @@ function tryUnlock() {
     document.getElementById('modal-lock').style.display = 'none';
     searchedObjects[activeLockSpot.uniqueKey] = true;
     renderRoomHotspots(); collectClueObject(activeLockSpot.target.clue);
-  } else alert("불일치.");
+  } else {
+    lockFails[activeLockSpot.uniqueKey] = true;
+    document.getElementById('lock-hint-desc').innerText = `힌트: ${activeLockSpot.target.lockHint}`;
+    alert("불일치.");
+  }
 }
 
 let toastTimer = null;
@@ -1318,7 +1525,8 @@ function openPhoneModal(phoneClue) {
   if(unlockedPhones[phoneClue.title]) { document.getElementById('phone-lock-view').style.display = 'none'; goPhoneHome(); }
   else {
     document.getElementById('phone-lock-title').innerText = `${phoneClue.owner} 암호`;
-    document.getElementById('phone-lock-hint').innerText = phoneClue.pinHint || "4자리 암호";
+    // 무힌트 -> 1회 오답 시에만 간접 힌트
+    document.getElementById('phone-lock-hint').innerText = phoneFails[phoneClue.title] ? `힌트: ${phoneClue.pinHint}` : "";
     updatePinDots();
     document.getElementById('phone-lock-view').style.display = 'flex';
     document.getElementById('phone-home-view').style.display = 'none';
@@ -1330,8 +1538,16 @@ function pressPhoneKey(d) {
   if(!activePhoneClue || phonePinBuffer.length >= 4) return;
   phonePinBuffer += d; updatePinDots();
   if(phonePinBuffer.length === 4) {
-    if(phonePinBuffer === activePhoneClue.pinCode) { unlockedPhones[activePhoneClue.title] = true; setTimeout(() => { document.getElementById('phone-lock-view').style.display = 'none'; goPhoneHome(); }, 120); }
-    else setTimeout(() => { alert("오류."); clearPhonePin(); }, 120);
+    if(phonePinBuffer === activePhoneClue.pinCode) {
+      unlockedPhones[activePhoneClue.title] = true;
+      setTimeout(() => { document.getElementById('phone-lock-view').style.display = 'none'; goPhoneHome(); }, 120);
+    } else {
+      phoneFails[activePhoneClue.title] = true;
+      setTimeout(() => {
+        document.getElementById('phone-lock-hint').innerText = `힌트: ${activePhoneClue.pinHint}`;
+        clearPhonePin();
+      }, 120);
+    }
   }
 }
 function clearPhonePin() { phonePinBuffer = ""; updatePinDots(); }
@@ -1344,17 +1560,23 @@ function openPhoneApp(appKey) {
   document.getElementById('phone-app-view').style.display = 'flex';
   const data = activePhoneClue.phoneData;
   const bodyEl = document.getElementById('app-body');
-  document.getElementById('app-title').innerText = appKey.toUpperCase();
-  if(appKey === 'calls') bodyEl.innerHTML = data.calls.map(c => `<div class="call-row"><div><strong>${c.name}</strong><div style="font-size:10px;color:#94a3b8;">${c.type} · ${c.duration}</div></div><span style="color:#e2c07d;">${c.time}</span></div>`).join('');
-  else if(appKey === 'kakao') bodyEl.innerHTML = data.kakao.map(cr => `<div style="margin-bottom:10px;"><div style="color:#fee500;font-size:11px;margin-bottom:4px;">${cr.room}</div><div style="background:#bacee0;color:#111;padding:8px;border-radius:6px;">${cr.msgs.map(m => `<div><strong>${m.sender}</strong> (${m.time}): ${m.text}</div>`).join('')}</div></div>`).join('');
-  else if(appKey === 'sms') bodyEl.innerHTML = data.sms.map(s => `<div class="sms-card"><strong>${s.from}</strong> <span style="color:#e2c07d;">${s.time}</span><div>${s.text}</div></div>`).join('');
-  else if(appKey === 'notes') bodyEl.innerHTML = data.notes.map(n => `<div class="sms-card"><strong>${n.title}</strong><div style="white-space:pre-line;">${n.body}</div></div>`).join('');
-  else if(appKey === 'browser') bodyEl.innerHTML = data.searches.map(s => `<div class="search-row"><span>${s.query}</span><span style="color:#94a3b8;">${s.time}</span></div>`).join('');
+  const labels = { calls: "최근 통화", kakao: "카카오톡", sms: "메시지", notes: "메모", browser: "검색기록", gallery: "갤러리", bank: "뱅킹", calendar: "캘린더" };
+  document.getElementById('app-title').innerText = labels[appKey] || appKey.toUpperCase();
+
+  if(appKey === 'calls') bodyEl.innerHTML = (data.calls || []).map(c => `<div class="call-row"><div><strong>${c.name}</strong><div style="font-size:10px;color:#94a3b8;">${c.type} · ${c.duration}</div></div><span style="color:#e2c07d;">${c.time}</span></div>`).join('');
+  else if(appKey === 'kakao') bodyEl.innerHTML = (data.kakao || []).map(cr => `<div style="margin-bottom:10px;"><div style="color:#fee500;font-size:11px;margin-bottom:4px;">${cr.room}</div><div style="background:#bacee0;color:#111;padding:8px;border-radius:6px;line-height:1.5;">${cr.msgs.map(m => `<div><strong>${m.sender}</strong> (${m.time}): ${m.text}</div>`).join('')}</div></div>`).join('');
+  else if(appKey === 'sms') bodyEl.innerHTML = (data.sms || []).map(s => `<div class="sms-card"><strong>${s.from}</strong> <span style="color:#e2c07d;">${s.time}</span><div>${s.text}</div></div>`).join('');
+  else if(appKey === 'notes') bodyEl.innerHTML = (data.notes || []).map(n => `<div class="sms-card"><strong>${n.title}</strong><div>${n.body}</div></div>`).join('');
+  else if(appKey === 'browser') bodyEl.innerHTML = (data.searches || []).map(s => `<div class="search-row"><span>${s.query}</span><span style="color:#94a3b8; flex-shrink:0;">${s.time}</span></div>`).join('');
+  else if(appKey === 'gallery') bodyEl.innerHTML = (data.gallery || []).map(g => `<div class="gallery-card"><div style="color:#f472b6; font-weight:800; margin-bottom:4px;">🖼️ ${g.title}</div><div style="color:#e4e4e7; line-height:1.5;">${g.desc}</div></div>`).join('');
+  else if(appKey === 'bank') bodyEl.innerHTML = (data.bank || []).map(b => `<div class="bank-row"><div><div style="font-weight:700;">${b.label}</div><div style="font-size:10px;color:#94a3b8;">${b.date}</div></div><span class="${b.type==='in'?'bank-in':'bank-out'}">${b.amt}</span></div>`).join('');
+  else if(appKey === 'calendar') bodyEl.innerHTML = (data.calendar || []).map(c => `<div class="sms-card"><div style="color:#f87171; font-weight:800;">${c.date}</div><div>${c.title}</div></div>`).join('');
 }
 function capturePhoneScreen() {
   if(!activePhoneClue || !activePhoneAppKey) return;
   const capturedClue = { id: Date.now() + Math.random(), ownerGroup: activePhoneClue.ownerGroup || "현장", tier: 3, iconKey: 'capture', type: 'capture', title: `[캡처] ${activePhoneClue.owner} ${activePhoneAppKey}`, text: document.getElementById('app-body').innerText };
   publicClues.push(capturedClue); renderClues(); closePhoneModal(); switchTab('discuss');
+  addChat(myNickname, `[${capturedClue.title}] 캡처 공유`, true, capturedClue);
   if(isHost) broadcastData({ type: 'SHARE_CLUE', sender: myNickname, clue: capturedClue });
   else hostConn?.send({ type: 'SHARE_CLUE', sender: myNickname, clue: capturedClue });
 }
@@ -1366,7 +1588,6 @@ function renderClues() {
   document.getElementById('my-clue-cnt').innerText = list.length;
   document.getElementById('my-clues-grid').innerHTML = list.length ? list.map(c => `<div class="clue-box ${c.type==='phone'?'phone-item':''} ${c.type==='weapon'?'weapon-item':''}" onclick="openClueModalById(${c.id}, true)"><span class="tier-tag tier-${c.tier||1}">${c.tier===3?'결정적':(c.tier===2?'중급':'사소')}</span>${c.shared?'<div class="shared-pip"></div>':''}<div style="font-size:22px;">${EMOJI_MAP[c.iconKey]||"🔎"}</div><div class="clue-label">${c.title}</div></div>`).join('') : '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:30px 0;">단서 없음</div>';
 
-  // 대화형 증거 보드 핫스팟 배치 (16:9 이미지 위 클릭 가능한 폴라로이드/메모지 구역)
   document.getElementById('board-count-label').innerText = `${publicClues.length}건 공유됨`;
   document.getElementById('board-hotspots-layer').innerHTML = publicClues.slice(0, BOARD_SLOTS.length).map((c, idx) => {
     const pos = BOARD_SLOTS[idx];
@@ -1381,6 +1602,7 @@ function openClueModalById(id, isMine) {
 }
 function openClueModal(c, isMine) {
   selectedClueId = c.id;
+  selectedClueIsMine = isMine;
   let html = `<div style="font-weight:800; font-size:15px; color:${c.type==='weapon'?'#fb7185':'var(--champagne-bright)'}; margin-bottom:10px;">${EMOJI_MAP[c.iconKey]||"🔎"} ${c.title}</div>`;
   if(c.photoUrl) html += `<div class="evidence-photo-frame"><img src="${safeImg(c.photoUrl)}" alt="${c.title}"></div>`;
   if(c.type === 'a4' || c.isA4) html += `<div class="a4-document">${c.text}</div>`;
@@ -1396,9 +1618,21 @@ function shareClue() {
   if(!c || c.shared) return;
   c.shared = true; const copy = { ...c }; publicClues.push(copy);
   renderClues(); closeClueModal(); switchTab('discuss');
-  addChat(myNickname, `[${c.title}] 보드 부착.`, true);
+  addChat(myNickname, `[${c.title}] 보드 부착.`, true, copy);
   if(isHost) broadcastData({ type: 'SHARE_CLUE', sender: myNickname, clue: copy });
   else hostConn?.send({ type: 'SHARE_CLUE', sender: myNickname, clue: copy });
+}
+
+// 5번: 단서 인용하기 (채팅창에 클릭 가능한 태그 전송)
+function quoteClueToChat() {
+  const pool = selectedClueIsMine ? myClues : publicClues;
+  const c = pool.find(x => x.id === selectedClueId);
+  if(!c) return;
+  closeClueModal();
+  switchTab('discuss');
+  addChat(myNickname, "아래 단서를 확인해 주세요.", true, c);
+  if(isHost) broadcastData({ type: 'CHAT', sender: myNickname, text: "아래 단서를 확인해 주세요.", quotedClue: c });
+  else hostConn?.send({ type: 'CHAT', sender: myNickname, text: "아래 단서를 확인해 주세요.", quotedClue: c });
 }
 
 function botDiscussionRound1() {
@@ -1408,7 +1642,7 @@ function botDiscussionRound1() {
 function botDiscussionRound2() {
   if(!isHost) return;
   const helper = players.find(p => p.isBot && !p.isCulprit) || players.find(p => p.isBot);
-  if(helper) addChat(helper.alias, "시반 복부. 이동 흔적 확인 필요.", false);
+  if(helper) addChat(helper.alias, "경비 일지 21:19 주방 뒷문, 21:43 서재 문 개방 시각을 대조해 봅시다.", false);
 }
 function sendChat() {
   const input = document.getElementById('chat-input');
@@ -1417,10 +1651,23 @@ function sendChat() {
   if(isHost) broadcastData({ type: 'CHAT', sender: myNickname, text: txt });
   else hostConn?.send({ type: 'CHAT', sender: myNickname, text: txt });
 }
-function addChat(sender, text, isMine) {
+const quotedCluesCache = {};
+function addChat(sender, text, isMine, quotedClue = null) {
   const box = document.getElementById('chat-log');
-  box.innerHTML += `<div class="chat-item ${isMine?'mine':''}"><div class="chat-sender">${sender}</div>${text}</div>`;
+  let quoteHtml = "";
+  if(quotedClue) {
+    const qKey = 'q_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+    quotedCluesCache[qKey] = quotedClue;
+    quoteHtml = `<div><button class="clue-quote-chip" onclick="openQuotedClue('${qKey}')">📎 ${quotedClue.title}</button></div>`;
+  }
+  box.innerHTML += `<div class="chat-item ${isMine?'mine':''}"><div class="chat-sender">${sender}</div>${text}${quoteHtml}</div>`;
   box.scrollTop = box.scrollHeight;
+}
+function openQuotedClue(qKey) {
+  const c = quotedCluesCache[qKey];
+  if(!c) return;
+  if(c.type === 'phone') openPhoneModal(c);
+  else openClueModal(c, false);
 }
 
 function openVoteModal() {
