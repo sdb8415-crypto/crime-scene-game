@@ -831,10 +831,19 @@ function hostStartGame(forceNewTheme = false) {
   const extCase = window.CASE_DATA && window.CASE_DATA[theme.code];
   const roleNames = extCase && extCase.roles ? Object.keys(extCase.roles) : theme.roles;
 
-  // 진범 이름을 먼저 찾은 뒤, 무조건 포함시키고 나머지 인원을 채움 (3~5인 플레이 시 진범 누락 방지)
-  const culpritName = (extCase && extCase.culpritAlias)
-    ? extCase.culpritAlias
-    : (theme.id === 1 ? T1_FIXED_CASE.culpritAlias : null);
+  // 1순위: isCulprit === true 인 캐릭터 직접 탐색
+  // 2순위: extCase.culpritAlias 매칭 탐색
+  // 3순위: theme.id === 1 기본값 확인
+  let culpritName = null;
+  if (extCase && extCase.roles) {
+    culpritName = roleNames.find(name => extCase.roles[name] && extCase.roles[name].isCulprit === true) || null;
+  }
+  if (!culpritName && extCase && extCase.culpritAlias) {
+    culpritName = roleNames.find(name => name === extCase.culpritAlias || extCase.culpritAlias.includes(name) || name.includes(extCase.culpritAlias)) || null;
+  }
+  if (!culpritName && theme.id === 1) {
+    culpritName = T1_FIXED_CASE.culpritAlias;
+  }
 
   let pickedNames;
   if (culpritName && roleNames.includes(culpritName)) {
@@ -859,7 +868,7 @@ function hostStartGame(forceNewTheme = false) {
         alias: roleObj.name,
         age: rp.age || (30 + idx * 3),
         roomFile: roleObj.roomFile,
-        isCulprit: Boolean(rp.isCulprit),
+        isCulprit: Boolean(rp.isCulprit || (culpritName && roleObj.name === culpritName)),
         past: rp.past || `${theme.title} 관계자.`,
         motive: rp.motive || "사건 관련 갈등.",
         alibi: rp.alibi || "• 동선 확인 필요.",
@@ -871,7 +880,7 @@ function hostStartGame(forceNewTheme = false) {
     });
     const matchedWeapon = WEAPON_CATALOG.find(w => w.name === extCase.trueWeapon) || { name: extCase.trueWeapon || "현장 흉기", causeDesc: extCase.causeDesc || "사망 원인 확인 중" };
     currentCase = {
-      culpritAlias: extCase.culpritAlias || selectedRoles[0].name,
+      culpritAlias: culpritName || extCase.culpritAlias || selectedRoles[0].name,
       culpritMotive: extCase.culpritMotive || "",
       weaponObj: matchedWeapon,
       trueWeapon: matchedWeapon.name,
@@ -908,6 +917,13 @@ function hostStartGame(forceNewTheme = false) {
       culpritMotive: characterPool[culpritIdx].motive,
       weaponObj: wObj, trueWeapon: wObj.name, causeDesc: wObj.causeDesc
     };
+  }
+
+  // 최종 안전장치: 어떤 경우에도 characterPool 내 진범이 0명이면 첫 번째 캐릭터를 진범으로 강제 지정
+  if (!characterPool.some(c => c.isCulprit) && characterPool.length > 0) {
+    const fallbackTarget = characterPool.find(c => c.alias === currentCase.culpritAlias) || characterPool[0];
+    fallbackTarget.isCulprit = true;
+    currentCase.culpritAlias = fallbackTarget.alias;
   }
 
   takenEnvelopes = {}; myChosenEnvelopeIdx = -1;
