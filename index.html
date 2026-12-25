@@ -480,7 +480,33 @@
 <script src="./t6.js"></script>
 <script src="./t7.js"></script>
 <script src="./t8.js"></script>
+<script src="./t9.js"></script>
+<script src="./t10.js"></script>
+<script src="./t11.js"></script>
+<script src="./t12.js"></script>
+<script src="./t13.js"></script>
+<script src="./t14.js"></script>
+<script src="./t15.js"></script>
+<script src="./t16.js"></script>
+<script src="./t17.js"></script>
+<script src="./t18.js"></script>
+<script src="./t19.js"></script>
+<script src="./t20.js"></script>
+<script src="./t21.js"></script>
+<script src="./t22.js"></script>
+<script src="./t23.js"></script>
+<script src="./t24.js"></script>
 <script src="./t25.js"></script>
+<script src="./t26.js"></script>
+<script src="./t27.js"></script>
+<script src="./t28.js"></script>
+<script src="./t29.js"></script>
+<script src="./t30.js"></script>
+<script src="./t31.js"></script>
+<script src="./t32.js"></script>
+<script src="./t33.js"></script>
+<script src="./t34.js"></script>
+<script src="./t35.js"></script>
 
 <script>
 const IMG_EXT = ".png";
@@ -520,15 +546,55 @@ const MAP_PRESETS = {
 const TWO_STAGE_IDS = new Set([4, 8]);
 
 const THEMES = [
-  { id: 1, code: "t1", layout: "manor", title: "01. 블랙우드 대저택 유언장 살인사건", scene: "2F 비밀 서재", victim: "강회장", roles: ["강비서", "박사모", "이장남", "정주치", "조셰프", "최변호"] },
-  { id: 2, code: "t2", layout: "train", title: "02. 시베리아 횡단 특급열차 밀실 살인", scene: "특등석 라운지 칸", victim: "남궁장", roles: ["강차장", "권승객", "백작가", "송외교", "유사업", "한승무"] },
-  { id: 3, code: "t3", layout: "radial", title: "03. 심해 3,000m 해저기지 산소 차단 사건", scene: "중앙 통제실", victim: "도소장", roles: ["고잠수", "문생물", "배통신", "안의무", "오엔지", "조대장"] },
-  { id: 4, code: "t4", layout: "manor", title: "04. 청담동 하이엔드 성형외과 원장 살인", scene: "VIP 회복실", victim: "류원장", roles: ["김실장", "노간호", "마부원", "박배우", "윤사모", "차브로"] },
-  { id: 5, code: "t5", layout: "train", title: "05. 명문 사립고 기숙사 시험지 유출 살인", scene: "3층 교무실", victim: "문부장", roles: ["강교감", "김전교", "박학부", "서행정", "이학생", "최체육"] },
-  { id: 6, code: "t6", layout: "manor", title: "06. 재벌가 한옥 별장 종갓집 제사 살인", scene: "안채 대청마루", victim: "박종손", roles: ["김며느", "박차남", "배지관", "오관리", "이종부", "정친척"] },
-  { id: 7, code: "t7", layout: "radial", title: "07. 5성급 호텔 펜트하우스 파티 추락사", scene: "스카이 테라스", victim: "서회장", roles: ["구매니", "민디자", "신지배", "안모델", "장보디", "하감독"] },
-  { id: 8, code: "t8", layout: "train", title: "08. K-POP 대형 기획사 연습생 데뷔조 살인", scene: "B1 메인 녹음실", victim: "손프로", roles: ["강보컬", "김센터", "박작곡", "서안무", "윤대표", "한매니"] },
-  { id: 25, code: "t25", layout: "t25", title: "25. 심야 비디오방 밀실 살인", scene: "7번 부스 및 영사실", victim: "박사장", roles: ["도알바", "오수집", "서평론", "문감독", "강단골", "박사장"] }
+const THEME_LIST = [
+  // [현대 테마 (21종)]
+  { id: "t1", code: "01", era: "현대", title: "블랙우드 대저택 유언장 살인사건", layout: "manor", hasSubMap: false, scene: "2F 비밀 서재", script: "./t1.js", mapUrl: "./t1_map.png", subMapUrl: "", suspects: ["강비서", "김집사", "박사모", "이장남", "정주치", "최변호"] },
+  { id: "t2", code: "02", era: "현대", title: "시베리아 횡단 특급열차 밀실 살인", layout: "train", hasSubMap: false, scene: "특등석 라운지 칸", script: "./t2.js", mapUrl: "./t2_map.png", subMapUrl: "", suspects: ["강기관", "권승무", "백보석", "송기자", "유외교", "한셰프"] },
+  { id: "t3", code: "03", era: "현대", title: "심해 3,000m 해저기지 산소 차단 사건", layout: "radial", hasSubMap: false, scene: "중앙 통제실", script: "./t3.js", mapUrl: "./t3_map.png", subMapUrl: "", suspects: ["고잠수", "문생물", "배통신", "안의무", "오엔지", "조투자"] },
+  { id: "t4", code: "04", era: "현대", title: "청담동 하이엔드 성형외과 원장 살인", layout: "submap", hasSubMap: true, scene: "VIP 회복실 + 본관 3곳", script: "./t4.js", mapUrl: "./t4_map.png", subMapUrl: "./t4_submap.png", suspects: ["김실장", "노간호", "마부원", "박배우", "윤사모", "차브로"] },
+  { id: "t5", code: "05", era: "현대", title: "명문 사립고 기숙사 시험지 유출 살인", layout: "submap", hasSubMap: true, scene: "3층 교무실 + 본관 3곳", script: "./t5.js", mapUrl: "./t5_map.png", subMapUrl: "./t5_submap.png", suspects: ["강교감", "김전교", "박학부", "서행정", "이학생", "최체육"] },
+  { id: "t6", code: "06", era: "현대", title: "재벌가 한옥 별장 종갓집 제사 살인", layout: "manor", hasSubMap: false, scene: "안채 대청마루", script: "./t6.js", mapUrl: "./t6_map.png", subMapUrl: "", suspects: ["김며느", "박차남", "배지관", "오관리", "이종부", "정친척"] },
+  { id: "t7", code: "07", era: "현대", title: "5성급 호텔 펜트하우스 파티 추락사", layout: "radial", hasSubMap: false, scene: "스카이 테라스", script: "./t7.js", mapUrl: "./t7_map.png", subMapUrl: "", suspects: ["구매니", "민디자", "신지배", "안모델", "장보디", "하감독"] },
+  { id: "t8", code: "08", era: "현대", title: "K-POP 대형 기획사 연습생 데뷔조 살인", layout: "submap", hasSubMap: true, scene: "B1 메인 녹음실 + 사옥 3곳", script: "./t8.js", mapUrl: "./t8_map.png", subMapUrl: "./t8_submap.png", suspects: ["강보컬", "김센터", "박작곡", "서안무", "윤대표", "한매니"] },
+  { id: "t9", code: "09", era: "현대", title: "경매장 위작 스캔들 수석 감정사 살인", layout: "submap", hasSubMap: true, scene: "제1 수장고 + 본관 3곳", script: "./t9.js", mapUrl: "./t9_map.png", subMapUrl: "./t9_submap.png", suspects: ["고화가", "남경매", "문관장", "배복원", "양수집", "진큐레"] },
+  { id: "t10", code: "10", era: "현대", title: "폐쇄된 정신병원 404호 원장 살인", layout: "train", hasSubMap: false, scene: "원장 진료실", script: "./t10.js", mapUrl: "./t10_map.png", subMapUrl: "", suspects: ["김수간", "박과장", "서환자", "안약사", "이보호", "최감사"] },
+  { id: "t11", code: "11", era: "현대", title: "남극 세종 과학기지 월동대 실종 살인", layout: "radial", hasSubMap: false, scene: "기상 관측동", script: "./t11.js", mapUrl: "./t11_map.png", subMapUrl: "", suspects: ["강기상", "김조리", "박지질", "오통신", "이의사", "정장비"] },
+  { id: "t12", code: "12", era: "현대", title: "IT 유니콘 기업 상장 전야 대표 살인", layout: "submap", hasSubMap: true, scene: "최고층 집무실 + 사옥 3곳", script: "./t12.js", mapUrl: "./t12_map.png", subMapUrl: "./t12_submap.png", suspects: ["고이사", "김개발", "박재무", "서홍보", "이보안", "최투자"] },
+  { id: "t13", code: "13", era: "현대", title: "호화 유람선 크루즈 선상 카지노 살인", layout: "train", hasSubMap: false, scene: "VIP 바카라룸", script: "./t13.js", mapUrl: "./t13_map.png", subMapUrl: "", suspects: ["구선장", "김딜러", "박재벌", "신가수", "안보안", "조사기"] },
+  { id: "t14", code: "14", era: "현대", title: "미슐랭 3스타 파인다이닝 오너셰프 독살", layout: "manor", hasSubMap: false, scene: "메인 주방", script: "./t14.js", mapUrl: "./t14_map.png", subMapUrl: "", suspects: ["강수셰", "김소믈", "박평론", "서홀매", "이식자", "최파티"] },
+  { id: "t15", code: "15", era: "현대", title: "고립된 산장 추리소설가 모임 살인", layout: "manor", hasSubMap: false, scene: "1층 벽난로 홀", script: "./t15.js", mapUrl: "./t15_map.png", subMapUrl: "", suspects: ["고산장", "김편집", "박신인", "서조수", "이출판", "정비평"] },
+  { id: "t16", code: "16", era: "현대", title: "E-스포츠 프로게임단 결승 전야 살인", layout: "radial", hasSubMap: false, scene: "전략 분석실", script: "./t16.js", mapUrl: "./t16_map.png", subMapUrl: "", suspects: ["강코치", "김원딜", "박미드", "서정글", "이단장", "최서폿"] },
+  { id: "t17", code: "17", era: "현대", title: "성수동 대형 법무법인 대표 변호사 살인", layout: "manor", hasSubMap: false, scene: "파트너 회의실", script: "./t17.js", mapUrl: "./t17_map.png", subMapUrl: "", suspects: ["고파트", "김어쏘", "박사무", "서의뢰", "이검사", "최판사"] },
+  { id: "t18", code: "18", era: "현대", title: "고대 유물 발굴단 사막 베이스캠프 살인", layout: "radial", hasSubMap: false, scene: "유물 보관 텐트", script: "./t18.js", mapUrl: "./t18_map.png", subMapUrl: "", suspects: ["강고고", "김통역", "박인부", "서촬영", "이후원", "정보존"] },
+  { id: "t19", code: "19", era: "현대", title: "방송국 생방송 뉴스 앵커 대기실 살인", layout: "submap", hasSubMap: true, scene: "분장 대기실 + 스튜디오동 3곳", script: "./t19.js", mapUrl: "./t19_map.png", subMapUrl: "./t19_submap.png", suspects: ["구분장", "김피디", "박기자", "서작가", "이국장", "최후배"] },
+  { id: "t20", code: "20", era: "현대", title: "우주 정거장 아레스호 선장 에어록 살인", layout: "radial", hasSubMap: false, scene: "중앙 도킹 모듈", script: "./t20.js", mapUrl: "./t20_map.png", subMapUrl: "", suspects: ["강부선", "김관제", "박공학", "서과학", "이의료", "최항법"] },
+  { id: "t35", code: "35", era: "현대", title: "심야 대형 서점·도서관 살인", layout: "train", hasSubMap: false, scene: "고서(古書) 특별 열람실", script: "./t35.js", mapUrl: "./t35_map.png", subMapUrl: "", suspects: ["강사서", "김번역", "박복원", "서교수", "이수집", "최경비"] },
+
+  // [조선시대 (2종)]
+  { id: "t21", code: "21", era: "조선시대", title: "경복궁 별채 사약·밀서 살인사건", layout: "manor", hasSubMap: false, scene: "내의원 약방", script: "./t21.js", mapUrl: "./t21_map.png", subMapUrl: "", suspects: ["강나인", "김의관", "박대감", "서호위", "이세자", "최상궁"] },
+  { id: "t30", code: "30", era: "조선시대", title: "한양 최대 기방(명월관) 암행어사 독살", layout: "manor", hasSubMap: false, scene: "후원 누각 별당", script: "./t30.js", mapUrl: "./t30_map.png", subMapUrl: "", suspects: ["강기생", "김사또", "박이방", "서악공", "이포교", "최행수"] },
+
+  // [일제강점기 (2종)]
+  { id: "t22", code: "22", era: "일제강점기", title: "1934 경성 반도호텔 밀실 살인", layout: "train", hasSubMap: false, scene: "3층 특등 연회장", script: "./t22.js", mapUrl: "./t22_map.png", subMapUrl: "", suspects: ["강독립", "김가수", "박기자", "송기생", "윤친일", "최양장"] },
+  { id: "t31", code: "31", era: "일제강점기", title: "1938 경성 영화촬영소 무성영화 감독 살인", layout: "submap", hasSubMap: true, scene: "제1 필름 현상실 + 촬영소 3곳", script: "./t31.js", mapUrl: "./t31_map.png", subMapUrl: "./t31_submap.png", suspects: ["강여배", "김변사", "박촬영", "서작가", "이투자", "최조감"] },
+
+  // [1970년대 (2종)]
+  { id: "t23", code: "23", era: "1970년대", title: "명동 통기타 음악다방 살인사건", layout: "submap", hasSubMap: true, scene: "지하 음악다방 DJ 부스 + 다방/주변 3곳", script: "./t23.js", mapUrl: "./t23_map.png", subMapUrl: "./t23_submap.png", suspects: ["강디제", "김작곡", "박가수", "서다방", "이형사", "최사채"] },
+  { id: "t32", code: "32", era: "1970년대", title: "1974 부산항 밀수 창고 부두 살인사건", layout: "train", hasSubMap: false, scene: "제3 보세 창고 사무실", script: "./t32.js", mapUrl: "./t32_map.png", subMapUrl: "", suspects: ["강선장", "김세관", "박장부", "서다방", "이형사", "최건달"] },
+
+  // [1980년대 (2종)]
+  { id: "t24", code: "24", era: "1980년대", title: "심야 라디오 방송국 · 출판사 살인", layout: "submap", hasSubMap: true, scene: "제2 라디오 생방송 부스 + 방송국/출판사 3곳", script: "./t24.js", mapUrl: "./t24_map.png", subMapUrl: "./t24_submap.png", suspects: ["강아나", "김피디", "박학생", "서인쇄", "이작가", "최안기"] },
+  { id: "t33", code: "33", era: "1980년대", title: "1986 명동 지하상가 양장점·금은방 살인", layout: "manor", hasSubMap: false, scene: "금은방 안쪽 세공실", script: "./t33.js", mapUrl: "./t33_map.png", subMapUrl: "", suspects: ["강재봉", "김세공", "박사모", "서전당", "이배달", "최단골"] },
+
+  // [1990년대 (4종)]
+  { id: "t25", code: "25", era: "1990년대", title: "1997 압구정동 PC통신·비디오 대여점 살인", layout: "manor", hasSubMap: false, scene: "카운터 안쪽 편집실", script: "./t25.js", mapUrl: "./t25_map.png", subMapUrl: "", suspects: ["강해커", "김오렌", "박연습", "서매니", "이만화", "최비디"] },
+  { id: "t27", code: "27", era: "1990년대", title: "1995 신촌 대학가 하숙집·MT 살인사건", layout: "manor", hasSubMap: false, scene: "2층 거실·응접실", script: "./t27.js", mapUrl: "./t27_map.png", subMapUrl: "", suspects: ["강복학", "김하숙", "박과대", "서여대", "이편입", "최선배"] },
+  { id: "t28", code: "28", era: "1990년대", title: "1996 홍대 지하 록카페·노래방 살인", layout: "submap", hasSubMap: true, scene: "지하 메인 스테이지 대기실 + 록카페/노래방 3곳", script: "./t28.js", mapUrl: "./t28_map.png", subMapUrl: "./t28_submap.png", suspects: ["강밴드", "김알바", "박디제", "서단골", "이매니", "최사장"] },
+  { id: "t29", code: "29", era: "1990년대", title: "1998 IMF 직전 여의도 증권사 살인사건", layout: "submap", hasSubMap: true, scene: "14층 VIP 트레이딩룸 + 사옥 3곳", script: "./t29.js", mapUrl: "./t29_map.png", subMapUrl: "./t29_submap.png", suspects: ["강펀드", "김과장", "박대리", "서사모", "이비서", "최감사"] },
+
+  // [근미래 (2종)]
+  { id: "t26", code: "26", era: "근미래", title: "2079 네오서울 사이버펑크 지하 클리닉", layout: "radial", hasSubMap: false, scene: "중앙 생체이식 수술실", script: "./t26.js", mapUrl: "./t26_map.png", subMapUrl: "", suspects: ["강사이", "김브로", "박해커", "서안드", "이의체", "최요원"] },
+  { id: "t34", code: "34", era: "근미래", title: "2088 화성 콜로니 제4돔 식량관리소 살인", layout: "radial", hasSubMap: false, scene: "중앙 수경재배 통제실", script: "./t34.js", mapUrl: "./t34_map.png", subMapUrl: "", suspects: ["강식물", "김보안", "박엔지", "서의무", "이보급", "최해커"] }
 ];
 
 const WEAPON_CATALOG = [
