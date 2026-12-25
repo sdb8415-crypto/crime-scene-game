@@ -540,6 +540,15 @@ const MAP_PRESETS = {
   t25: [
     { l: 35, t: 11, w: 30, h: 33 }, { l: 20, t: 18, w: 14, h: 20 }, { l: 20, t: 39, w: 10, h: 15 },
     { l: 20, t: 55, w: 10, h: 14 }, { l: 66, t: 18, w: 14, h: 20 }, { l: 70, t: 39, w: 10, h: 13 }, { l: 70, t: 53, w: 10, h: 15 }
+  ],
+  t10: [
+    { l: 26, t: 25, w: 48, h: 49 },
+    { l: 8,  t: 10, w: 12, h: 25 },
+    { l: 8,  t: 38, w: 12, h: 25 },
+    { l: 8,  t: 66, w: 12, h: 25 },
+    { l: 80, t: 10, w: 12, h: 25 },
+    { l: 80, t: 38, w: 12, h: 25 },
+    { l: 80, t: 66, w: 12, h: 25 }
   ]
 };
 
@@ -556,7 +565,7 @@ const THEMES = [
   { id: 7, code: "t7", era: "현대", title: "5성급 호텔 펜트하우스 파티 추락사", layout: "radial", scene: "스카이 테라스", victim: "서회장", roles: ["구매니", "민디자", "신지배", "안모델", "장보디", "하감독"] },
   { id: 8, code: "t8", era: "현대", title: "K-POP 대형 기획사 연습생 데뷔조 살인", layout: "manor", scene: "B1 메인 녹음실 + 사옥 3곳", victim: "손프로", roles: ["강보컬", "김센터", "박작곡", "서안무", "윤대표", "한매니"] },
   { id: 9, code: "t9", era: "현대", title: "경매장 위작 스캔들 수석 감정사 살인", layout: "manor", scene: "제1 수장고 + 본관 3곳", victim: "수석 감정사", roles: ["고화가", "남경매", "문관장", "배복원", "양수집", "진큐레"] },
-  { id: 10, code: "t10", era: "현대", title: "폐쇄된 정신병원 404호 원장 살인", layout: "train", scene: "원장 진료실", victim: "원장", roles: ["김수간", "박과장", "서환자", "안약사", "이보호", "최감사"] },
+  { id: 10, code: "t10", era: "현대", title: "폐쇄된 정신병원 404호 원장 살인", layout: "t10", scene: "원장 진료실", victim: "원장", roles: ["김수간", "박과장", "서환자", "안약사", "이보호", "최감사"] },
   { id: 11, code: "t11", era: "현대", title: "남극 세종 과학기지 월동대 실종 살인", layout: "radial", scene: "기상 관측동", victim: "월동대장", roles: ["강기상", "김조리", "박지질", "오통신", "이의사", "정장비"] },
   { id: 12, code: "t12", era: "현대", title: "IT 유니콘 기업 상장 전야 대표 살인", layout: "manor", scene: "최고층 집무실 + 사옥 3곳", victim: "대표이사", roles: ["고이사", "김개발", "박재무", "서홍보", "이보안", "최투자"] },
   { id: 13, code: "t13", era: "현대", title: "호화 유람선 크루즈 선상 카지노 살인", layout: "train", scene: "VIP 바카라룸", victim: "카지노 총괄", roles: ["구선장", "김딜러", "박재벌", "신가수", "안보안", "조사기"] },
@@ -821,10 +830,27 @@ function hostStartGame(forceNewTheme = false) {
 
   const extCase = window.CASE_DATA && window.CASE_DATA[theme.code];
   const roleNames = extCase && extCase.roles ? Object.keys(extCase.roles) : theme.roles;
-  const selectedRoles = roleNames.slice(0, players.length).map((name, idx) => ({
-    name,
-    roomFile: `${theme.code}_r${idx + 1}${IMG_EXT}`
-  }));
+
+  // 진범 이름을 먼저 찾은 뒤, 무조건 포함시키고 나머지 인원을 채움 (3~5인 플레이 시 진범 누락 방지)
+  const culpritName = (extCase && extCase.culpritAlias)
+    ? extCase.culpritAlias
+    : (theme.id === 1 ? T1_FIXED_CASE.culpritAlias : null);
+
+  let pickedNames;
+  if (culpritName && roleNames.includes(culpritName)) {
+    const others = roleNames.filter(n => n !== culpritName);
+    pickedNames = [culpritName, ...others.slice(0, players.length - 1)];
+  } else {
+    pickedNames = roleNames.slice(0, players.length);
+  }
+
+  const selectedRoles = pickedNames.map((name) => {
+    const origIdx = roleNames.indexOf(name);
+    return {
+      name,
+      roomFile: `${theme.code}_r${(origIdx >= 0 ? origIdx : 0) + 1}${IMG_EXT}`
+    };
+  });
 
   if (extCase && extCase.roles) {
     characterPool = selectedRoles.map((roleObj, idx) => {
