@@ -837,11 +837,18 @@ function getActiveTheme() { return THEMES[selectedThemeIdx] || THEMES[0]; }
 function getBriefingData(theme) {
   const extCase = window.CASE_DATA && window.CASE_DATA[theme.code];
   const isT1 = theme.id === 1;
+  const rawIntro = (extCase && extCase.intro)
+    ? extCase.intro
+    : (isT1 ? T1_FIXED_CASE.intro : `${theme.title} 사건이 발생했습니다. 외부 침입 흔적은 없으며, 현장 안에 있던 6명 중 한 명이 진범입니다.`);
+
+  // 현재 방에 들어온 실제 인원수(players.length)에 맞춰 "6명"을 자동 치환
+  const dynamicIntro = rawIntro.replace(/6명/g, `${players.length}명`);
+
   return {
     victim: (extCase && extCase.victim) ? extCase.victim : (isT1 ? T1_FIXED_CASE.victim : theme.victim),
     deathTime: (extCase && extCase.deathTime) ? extCase.deathTime : (isT1 ? T1_FIXED_CASE.deathTime : "21:45경"),
     discovery: (extCase && extCase.discovery) ? extCase.discovery : (isT1 ? T1_FIXED_CASE.discovery : `${theme.scene}에서 숨진 채 발견됨.`),
-    intro: (extCase && extCase.intro) ? extCase.intro : (isT1 ? T1_FIXED_CASE.intro : `${theme.title} 사건이 발생했습니다. 외부 침입 흔적은 없으며, 현장 안에 있던 용의자 중 한 명이 진범입니다.`)
+    intro: dynamicIntro
   };
 }
 
