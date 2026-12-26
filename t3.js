@@ -1,261 +1,223 @@
 window.CASE_DATA = window.CASE_DATA || {};
 
 window.CASE_DATA["t3"] = {
+  id: 3,
+  code: "t3",
+  title: "심해 3,000m 해저기지 산소 차단 사건",
+  victim: "도소장 (54세, 심해 연구기지 아틀란티스 소장)",
+  deathTime: "12월 7일 21:44경",
+  discovery: "21:55, 배통신(통신 담당)이 정기 교신 응답이 없어 중앙 통제실 해치를 열었다가 숨진 도소장을 최초 발견.",
+  intro: "수심 3,000m, 외부 수압 300기압의 칠흑 같은 심해 해저기지.\n해상 기상 악화로 부상(浮上)이 전면 중단된 밤, 내일 오전 기지 전체의 산소·연구 데이터 감사 보고가 예정되어 있었습니다.\n밤 9시 44분경, 중앙 통제실에서 도소장이 숨진 채 발견됩니다.\n외부 침입은 물리적으로 불가능하며, 기지 안에 갇힌 6명 중 한 명이 진범입니다.",
   culpritAlias: "오엔지",
   trueWeapon: "삼베 밧줄",
-  causeDesc: "경부 압박에 의한 기계적 질식사 및 산소 공급 차단에 따른 저산소증 (21:45경 추정)",
-  culpritMotive: "해저 채굴 데이터 조작 및 밸브 개조 은폐를 위해 범행.",
+  causeDesc: "경부 압박에 의한 기계적 질식사 (21:44경 사망 추정)",
+  culpritMotive: "기지 외벽 미세 균열과 산소 밸브 결함 보고서를 자신이 묵인·은폐한 증거를 도소장이 본사에 보고하려 하자, 구속과 책임 추궁을 막기 위해 범행.",
   safeCode: "3000",
-  safeHint: "기지 수심.",
+  safeHint: "해저기지 수심.",
 
   sceneObjects: {
     "sc_b1": {
-      clue: { ownerGroup: "현장", tier: 3, iconKey: "letter", type: "a4", title: "중앙 통제실 교대 로그", photoUrl: "./clues/펼쳐진노트.png",
-        text: "[심해 3,000m 기지 통제 로그 - 12월 7일]\n21:08 도소장·배통신 통신 점검 완료.\n21:20 고잠수 잠수정 도크 점검 종료.\n21:34 오엔지 2번 산소 라인 수동 밸브 접근 기록.\n21:41 통제실 내부 조명 일시 차단.\n21:46 도소장 호출 응답 없음.\n21:57 안의무 진입 후 사망 확인." }
-    },
-    "sc_chair": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "의자 밑 절단된 케이블 타이",
-        text: "통제실 콘솔 의자 밑에서 회수된 공업용 케이블 타이 절단 조각. 금속성 윤활유 묻음." }
-    },
-    "sc_curtain_l": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "receipt", type: "receipt", title: "밸브 점검 전표",
-        text: "2번 산소 라인 수동 바이패스 점검표. 21:34 승인 서명란 공란." }
-    },
-    "sc_fireplace": {
-      clue: { ownerGroup: "현장", tier: 3, iconKey: "weapon", type: "weapon", title: "삼베 밧줄 (장비함 내면)", photoUrl: "./weapons/밧줄.png",
-        text: "통제실 비상 장비함 하단에서 발견된 삼베 밧줄. 끝단에 미세 섬유와 마찰 자국이 남아 있음." }
-    },
-    "sc_shelf": {
-      clue: { ownerGroup: "현장", tier: 1, iconKey: "letter", type: "a4", title: "해저 채굴 수익 보고서",
-        text: "도소장이 수정 중이던 감사 초안. '2번 라인 출력 수치 불일치' 적색 표기." }
-    },
-    "sc_clock": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "압력계 로그 멈춤",
-        text: "산소 농도 급감 경보가 시작된 시각 21:44." }
-    },
-    "sc_rug": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "바닥 구리 분진 흔적",
-        text: "2번 산소 라인 잠금 너트와 동일한 구리 렌치 스크래치 가루." }
+      clue: {
+        ownerGroup: "현장",
+        tier: 3,
+        iconKey: "letter",
+        type: "a4",
+        title: "통제실 격벽 로그 기록",
+        photoUrl: "./clues/펼쳐진노트.png",
+        text: "[심해기지 중앙 통제실 시스템 로그 - 12월 7일]\n\n• 21:00 - 전체 격벽 야간 보안 모드 전환.\n• 21:18 - 산소 공급라인 A구역 15초간 수동 차단 후 복구.\n• 21:29 - 통제실 해치 개방 (조투자 출입, 21:35 퇴장)\n• 21:40 - 통제실 해치 개방 (출입자 미상, 21:47 퇴장)\n• 21:48 - 정비 구역 배수구 덮개 개폐 센서 작동.\n• 21:55 - 배통신, 중앙 통제실 내 시신 최초 발견."
+      }
     },
     "sc_blood": {
-      isActionSpot: true, actionTitle: "시신 정밀 감식", actionDesc: "확인할 항목을 선택하십시오.",
+      isActionSpot: true,
+      actionTitle: "시신 감식",
+      actionDesc: "어느 부위를 정밀 감식하시겠습니까?",
       choices: [
-        { label: "경부 압박흔 확인", clue: { ownerGroup: "현장", tier: 3, iconKey: "weapon", type: "a4", title: "기지 의무실 검시 소견",
-          text: "• 추정 시각: 21:42 ~ 21:48\n• 경부 둘레에 꼬인 섬유 압흔 확인.\n• 혈중 산소포화도 급감 흔적 동반." } },
-        { label: "밸브 패널 주변 확인", clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "구리 렌치 스크래치",
-          text: "2번 산소 라인 잠금 너트에 최근 공구 사용 흔적." } }
+        {
+          label: "목 부위 흔적 확인",
+          clue: {
+            ownerGroup: "현장",
+            tier: 3,
+            iconKey: "letter",
+            type: "a4",
+            title: "경부 감식 소견서",
+            text: "피해자 목 둘레에 폭 약 1.5cm의 삭흔(졸림 자국)이 선명하게 남아 있음.\n거친 섬유질 가루가 피부에 묻어 있어 삼베 밧줄로 뒤에서 기습해 교살한 것으로 추정됨.\n사망 시각은 21:42 ~ 21:45경."
+          }
+        },
+        {
+          label: "작업복 소매 확인",
+          clue: {
+            ownerGroup: "현장",
+            tier: 2,
+            iconKey: "item",
+            type: "item",
+            title: "검은 윤활유 얼룩",
+            text: "도소장의 오른쪽 소매 끝에 정비 구역 밸브에서만 사용하는 고점도 특수 윤활유가 묻어 있다."
+          }
+        }
       ]
     },
-    "sc_ink": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "피해자 수첩 메모",
-        text: "찢어진 메모: '3000 금고 열쇠 회수 — 내일 08:00 감사 직행'" }
-    },
     "sc_b4": {
-      isLocked: true, unlockCode: "3000", lockHint: "기지 수심 4자리.",
-      clue: { ownerGroup: "현장", tier: 3, iconKey: "letter", type: "a4", title: "금고 파일 - 센서 보정 원본",
-        text: "[내부 감사 보고서]\n• 21:34 수동 바이패스 승인 코드 누락\n• 오엔지 명의 외주 입금 내역 및 압력 센서 오차 보고서 제출 대기" }
+      isLocked: true,
+      unlockCode: "3000",
+      lockHint: "해저기지 수심 (숫자 4자리).",
+      clue: {
+        ownerGroup: "현장",
+        tier: 3,
+        iconKey: "letter",
+        type: "a4",
+        title: "본사 긴급 보고서 초안",
+        text: "[해저기지 안전 감사 긴급 보고 - 전송 대기]\n\n• 발송 예정: 12월 8일 06:00\n• 책임자 지목: 오엔지 (기지 수석 엔지니어)\n• 내용: 제2격벽 미세 균열 및 산소 밸브 노후화 사실을 6개월간 은폐하고, 수리 예산을 유용한 정황 적발."
+      }
     }
   },
 
   roles: {
     "고잠수": {
-      age: 36, isCulprit: false, phonePin: "1208", phoneHint: "잠수 자격 갱신일.",
-      past: "심해 ROV 및 외벽 점검 담당 잠수사.",
-      motive: "승선 수당 미지급과 무리한 야간 작업 지시에 반발했다.",
-      alibi: "• 21:00 ~ 21:20 : 도크 점검\n• 21:21 ~ 21:55 : 장비실 정비",
-      weakness: "허가 없이 외부 카메라 렌즈를 닦았다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "고잠수", tier: 1, iconKey: "item", title: "잠수 자격증 사본", text: "갱신일 1208 표기." } },
-        "rm_pillow": { clue: { ownerGroup: "고잠수", tier: 1, iconKey: "item", title: "방수 라이트 배터리", text: "장비실 정비 중 교체한 예비 배터리." } },
-        "rm_underbed": { clue: { ownerGroup: "고잠수", tier: 2, iconKey: "item", title: "도크 해치 매뉴얼", text: "수동 개방 절차 페이지 접힘." } },
-        "rm_d1": { clue: { ownerGroup: "고잠수", tier: 1, iconKey: "item", title: "조대장 통화 메모", text: "21:15 통화 — 2번 라인 금속 소리 언급." } },
-        "rm_d2": { clue: { ownerGroup: "고잠수", tier: 1, iconKey: "item", title: "위험수당 명세서", text: "12/01 720만 원 입금." } },
-        "rm_trash": { clue: { ownerGroup: "고잠수", tier: 1, iconKey: "item", title: "찢어진 작업 지시서", text: "야간 작업 반대 메모." } },
-        "rm_coat": { clue: { ownerGroup: "고잠수", tier: 1, iconKey: "item", title: "잠수복 장갑", text: "윤활유나 혈흔 없음." } },
-        "rm_c_btm": { clue: { ownerGroup: "고잠수", tier: 1, iconKey: "item", title: "감압 테이블 표", text: "수심 3000m 기준." } },
-        "rm_c_top": { clue: { ownerGroup: "고잠수", tier: 1, iconKey: "item", title: "부상 일정표", text: "12/09 상승 예정." } }
-      },
+      age: 39,
+      isCulprit: false,
+      phonePin: "0214",
+      phoneHint: "심해 잠수 기록 날짜.",
+      past: "외벽 점검을 담당하는 베테랑 심해 잠수사입니다.\n최근 도소장의 무리한 야간 잠수 지시로 감압병 위험을 겪으며 심한 갈등을 빚었습니다.",
+      motive: "무리한 작업 지시로 인한 생명의 위협과 산업재해 은폐.",
+      alibi: "• 21:00 ~ 21:30 : 잠수 장비실 산소통 점검\n• 21:31 ~ 21:55 : 개인 숙소 휴식",
+      rpTip: "직설적이고 시원시원한 말투를 쓰세요.\n도소장이 자신을 무리하게 부려먹었다며 불만은 숨기지 않되, '죽일 생각은 없었고 오늘 밤 21:30 이후엔 숙소 밖으로 한 발짝도 안 나갔다'고 못 박으세요.",
+      weakness: "장비실에서 쓰던 삼베 밧줄 한 묶음이 사라졌지만, 누가 가져갔는지 모릅니다.",
       phoneData: {
-        calls: [{ name: "조대장", type: "수신", duration: "01:18", time: "21:15" }],
+        calls: [],
         kakao: [
-          { room: "조대장", roomType: "dm", msgs: [{ sender: "조대장", time: "21:12", text: "도크 쪽 이상 없어?" }, { sender: "고잠수", time: "21:14", text: "없습니다. 2번 라인 쪽에서 금속 소리만 잠깐 났어요." }] },
-          { room: "해양탐사 크루 단톡", roomType: "group", msgs: [{ sender: "배통신", time: "20:00", text: "수면 링크 지연 4초 발생 중." }, { sender: "오엔지", time: "20:04", text: "압력 밸브는 정상입니다." }] },
-          { room: "잠수장비 스토어", roomType: "ad", msgs: [{ sender: "딥기어", time: "13:10", text: "[광고] 3000m 방수 라이트 교체 안내 (1208)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "17:05", linkTitle: "심해 도크 해치 수동 개방 매뉴얼", linkUrl: "https://archive.local/sub/hatch-manual" }] }
+          {
+            room: "도소장",
+            roomType: "dm",
+            msgs: [
+              { sender: "고잠수", time: "18:40", text: "수압 경고 떴습니다. 오늘 야간 잠수는 절대 못 들어갑니다." }
+            ]
+          }
         ],
-        sms: [{ from: "관제", time: "21:58", text: "전 대원 통제실 집결." }],
-        notes: [{ title: "장비 체크", body: "• 1208\n• 수심 3000 기준" }],
-        searches: [{ query: "심해 감압 테이블", time: "19:40" }],
-        gallery: [{ title: "도크 압력계", desc: "정상 범위 표기." }],
-        bank: [{ label: "위험수당", date: "12/01", amt: "+7,200,000", type: "in" }],
-        calendar: [{ date: "12/09", title: "부상 상승 예정" }]
+        sms: [],
+        notes: [{ title: "잠수 기록", body: "02/14 최고 수심 달성." }],
+        searches: [],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     },
 
     "문생물": {
-      age: 33, isCulprit: false, phonePin: "4412", phoneHint: "샘플 보관함 코드.",
-      past: "열수구 미생물 연구원.",
-      motive: "연구 샘플 우선권이 도소장 명의로 등록되었다.",
-      alibi: "• 21:05 ~ 21:55 : 실험실 배양 관찰",
-      weakness: "통제실 시약 일부를 반출하려 했다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "문생물", tier: 1, iconKey: "item", title: "샘플 보관함 라벨", text: "보관 코드 4412." } },
-        "rm_pillow": { clue: { ownerGroup: "문생물", tier: 1, iconKey: "item", title: "연구 노트", text: "열수구 군집 기록." } },
-        "rm_underbed": { clue: { ownerGroup: "문생물", tier: 2, iconKey: "item", title: "저온 보존 튜브", text: "미보고 시약 2병 보관." } },
-        "rm_d1": { clue: { ownerGroup: "문생물", tier: 1, iconKey: "item", title: "특허 출원 사본", text: "도소장 단독 명의 등록." } },
-        "rm_d2": { clue: { ownerGroup: "문생물", tier: 1, iconKey: "item", title: "안의무 통화 메모", text: "20:50 통화 기록." } },
-        "rm_trash": { clue: { ownerGroup: "문생물", tier: 1, iconKey: "item", title: "찢어진 이의제기서", text: "연구권 반환 요구 초안." } },
-        "rm_coat": { clue: { ownerGroup: "문생물", tier: 1, iconKey: "item", title: "실험실 가운", text: "특이 얼룩 없음." } },
-        "rm_c_btm": { clue: { ownerGroup: "문생물", tier: 1, iconKey: "item", title: "냉동고 온도 로그", text: "20:10 기록 완료." } },
-        "rm_c_top": { clue: { ownerGroup: "문생물", tier: 1, iconKey: "item", title: "논문 초안", text: "12/11 제출 예정." } }
-      },
+      age: 33,
+      isCulprit: false,
+      phonePin: "0819",
+      phoneHint: "신종 발견일.",
+      past: "해저기지 수석 해양생물학자입니다.\n자신이 발견한 심해 신종 미생물의 특허권을 도소장이 기지 명의로 가로채려 하자 크게 반발해 왔습니다.",
+      motive: "수년간 매달린 연구 성과 및 특허권 탈취 위기.",
+      alibi: "• 21:00 ~ 21:45 : 생물 배양실 현미경 관찰\n• 21:46 ~ 21:55 : 복도 정수기 이용 후 배양실 복귀",
+      rpTip: "차분하고 학자다운 말투를 유지하세요.\n연구 데이터 이야기를 꺼내면 흥분해서 도소장을 비난할 수 있지만, 알리바이를 물을 땐 배양실 자동 로그가 남아있다는 점을 강조하세요.",
+      weakness: "도소장의 연구 노트 일부를 몰래 촬영해 개인 클라우드에 백업해 두었습니다.",
       phoneData: {
-        calls: [{ name: "안의무", type: "발신", duration: "02:04", time: "20:50" }],
-        kakao: [
-          { room: "해양탐사 크루 단톡", roomType: "group", msgs: [{ sender: "문생물", time: "20:10", text: "샘플 7번 냉동고 온도 기록 남겨뒀어요." }, { sender: "안의무", time: "20:15", text: "알겠습니다." }] },
-          { room: "랩서플라이 알림", roomType: "ad", msgs: [{ sender: "바이오몰", time: "11:20", text: "[광고] 저온 보존 튜브 재주문 (코드 4412)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "14:50", linkTitle: "특허 출원 우선권 분쟁 사례", linkUrl: "https://archive.local/bio/patent-ref" }] }
-        ],
-        sms: [{ from: "연구소", time: "18:00", text: "원본 데이터 업로드 완료." }],
-        notes: [{ title: "샘플 메모", body: "• 4412\n• 21시 이후 실험실 유지" }],
-        searches: [{ query: "저산소 뇌손상 시간", time: "21:50" }],
-        gallery: [{ title: "배양 접시", desc: "열수구 군집 사진." }],
-        bank: [{ label: "연구비", date: "12/02", amt: "+4,100,000", type: "in" }],
-        calendar: [{ date: "12/11", title: "논문 제출" }]
+        calls: [],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "샘플 코드", body: "0819 심해 미생물 특허 서류." }],
+        searches: [{ query: "공동 연구 특허 단독 등록 무효", time: "20:10" }],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     },
 
     "배통신": {
-      age: 28, isCulprit: false, phonePin: "7701", phoneHint: "주파수 채널 끝 4자리.",
-      past: "음파·위성 중계 담당 통신관.",
-      motive: "로그 삭제 요청을 거부하다 징계 경고를 받았다.",
-      alibi: "• 21:00 ~ 21:38 : 통신실\n• 21:39 ~ 21:55 : 중계 랙 점검",
-      weakness: "21:41 조명 차단 직전 3초간 로그를 백업해 두었다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "배통신", tier: 1, iconKey: "item", title: "주파수 배정표", text: "채널 코드 7701." } },
-        "rm_pillow": { clue: { ownerGroup: "배통신", tier: 1, iconKey: "item", title: "무선 헤드셋", text: "통제실 비상 채널 설정." } },
-        "rm_underbed": { clue: { ownerGroup: "배통신", tier: 2, iconKey: "letter", type: "a4", title: "백업 스냅샷 USB", text: "21:34 오엔지 2번 밸브 접근 및 21:41 신호 차단 로그." } },
-        "rm_d1": { clue: { ownerGroup: "배통신", tier: 2, iconKey: "item", title: "오엔지 메시지 메모", text: "21:30 밸브 로그 덮어쓰기 요청 거절." } },
-        "rm_d2": { clue: { ownerGroup: "배통신", tier: 1, iconKey: "item", title: "광케이블 점검 키트", text: "정상 작동." } },
-        "rm_trash": { clue: { ownerGroup: "배통신", tier: 1, iconKey: "item", title: "징계 경고장 사본", text: "도소장 결재 경고." } },
-        "rm_coat": { clue: { ownerGroup: "배통신", tier: 1, iconKey: "item", title: "위성 교대 표", text: "12/08 교대 예정." } },
-        "rm_c_btm": { clue: { ownerGroup: "배통신", tier: 1, iconKey: "item", title: "파형 출력물", text: "21:41 급격한 신호 끊김." } },
-        "rm_c_top": { clue: { ownerGroup: "배통신", tier: 1, iconKey: "item", title: "급여 명세서", text: "12/01 390만 원." } }
-      },
+      age: 28,
+      isCulprit: false,
+      phonePin: "1122",
+      phoneHint: "주파수 번호.",
+      past: "해상 본사와의 교신을 전담하는 통신 담당관입니다.\n기지 내 모든 무전과 데이터 송수신 기록을 관리하며, 사건 당일 시신을 최초 발견했습니다.",
+      motive: "본사에 보낼 기밀 통신 내역을 도소장에게 감시당하던 압박감.",
+      alibi: "• 21:00 ~ 21:54 : 통신실에서 해상 본부 기상 수신\n• 21:55 : 중앙 통제실 방문 후 시신 최초 발견",
+      rpTip: "조금 긴장한 듯하지만 빠르고 정확한 말투를 쓰세요.\n최초 발견자라는 이유로 의심받으면 '교신이 끊겨서 확인하러 갔을 뿐이다. 통신 로그를 봐라'며 억울해하세요.",
+      weakness: "21:40경 통제실 인근에서 무전기 잡음과 함께 묵직한 문 닫히는 소리를 들었습니다.",
       phoneData: {
-        calls: [{ name: "도소장", type: "수신", duration: "00:55", time: "21:09" }],
-        kakao: [
-          { room: "오엔지", roomType: "dm", msgs: [{ sender: "오엔지", time: "21:30", text: "2번 밸브 로그 잠깐 덮어쓸 수 있어?" }, { sender: "배통신", time: "21:31", text: "안 됩니다. 하드웨어 기록은 남아요." }] },
-          { room: "해양탐사 크루 단톡", roomType: "group", msgs: [{ sender: "배통신", time: "20:00", text: "수면 링크 지연 4초 발생 중." }] },
-          { room: "전파관리 알림", roomType: "ad", msgs: [{ sender: "RF마켓", time: "15:00", text: "[광고] 광케이블 점검 키트 (7701)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "21:36", linkTitle: "스냅샷 백업 위치 링크", linkUrl: "https://archive.local/net/snap-7701" }] }
-        ],
-        sms: [{ from: "해경", time: "22:01", text: "응답 확인 중." }],
-        notes: [{ title: "회선 메모", body: "• 7701\n• 21:34 밸브 접근 기록" }],
-        searches: [{ query: "해저 케이블 노이즈 원인", time: "20:22" }],
-        gallery: [{ title: "파형 캡처", desc: "21:41 신호 끊김 구간." }],
-        bank: [{ label: "급여", date: "12/01", amt: "+3,900,000", type: "in" }],
-        calendar: [{ date: "12/08", title: "위성 창구 교대" }]
+        calls: [{ name: "해상 기지", type: "수신", duration: "03:10", time: "21:20" }],
+        kakao: [],
+        sms: [{ from: "본부", time: "17:00", text: "비상 주파수 1122 유지." }],
+        notes: [],
+        searches: [],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     },
 
     "안의무": {
-      age: 42, isCulprit: false, phonePin: "9021", phoneHint: "응급키트 번호.",
-      past: "기지 상주 의무관.",
-      motive: "건강검진 판정 조작 압박을 받아 왔다.",
-      alibi: "• 21:00 ~ 21:56 : 의무실\n• 21:57 ~ 22:00 : 통제실 이동",
-      weakness: "사망 추정 시각을 늦춰 말하려 했다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "안의무", tier: 1, iconKey: "item", title: "응급키트 등록표", text: "키트 번호 9021." } },
-        "rm_pillow": { clue: { ownerGroup: "안의무", tier: 1, iconKey: "item", title: "산소포화도 측정기", text: "21:57 출동 당시 지참." } },
-        "rm_underbed": { clue: { ownerGroup: "안의무", tier: 2, iconKey: "letter", type: "a4", title: "검시 초안 수정본", text: "초기 추정 시각을 21:50 이후로 수정한 흔적." } },
-        "rm_d1": { clue: { ownerGroup: "안의무", tier: 1, iconKey: "item", title: "조대장 보고 메모", text: "21:59 경부 압박흔 보고." } },
-        "rm_d2": { clue: { ownerGroup: "안의무", tier: 1, iconKey: "item", title: "정기 검진표", text: "12/10 예정." } },
-        "rm_trash": { clue: { ownerGroup: "안의무", tier: 1, iconKey: "item", title: "빈 소독 거즈", text: "의무실 일반 소모품." } },
-        "rm_coat": { clue: { ownerGroup: "안의무", tier: 1, iconKey: "item", title: "진료 기록부", text: "특이사항 없음." } },
-        "rm_c_btm": { clue: { ownerGroup: "안의무", tier: 1, iconKey: "item", title: "의학 서적", text: "질식사 감별 기준 책갈피." } },
-        "rm_c_top": { clue: { ownerGroup: "안의무", tier: 1, iconKey: "item", title: "진료수당 내역", text: "12/01 650만 원." } }
-      },
+      age: 36,
+      isCulprit: false,
+      phonePin: "0510",
+      phoneHint: "면허 번호.",
+      past: "기지 승무원들의 건강과 심리 상태를 관리하는 의무관입니다.\n과거 의료 사고를 도소장이 덮어준 덕분에 이곳에 왔으나, 계속되는 약점 잡기에 지쳐 있었습니다.",
+      motive: "과거 의료 사고 약점으로 인한 협박과 통제.",
+      alibi: "• 21:00 ~ 21:40 : 의무실 약품 재고 정리\n• 21:41 ~ 21:55 : 중앙 식당에서 따뜻한 차 음용",
+      rpTip: "차분하고 다정한 존댓말을 사용하세요.\n시신 소견이나 질식사 관련 정보를 들으면 전문적인 지식으로 동료들을 도와주며, 자연스럽게 수리 구역 쪽으로 시선을 유도하세요.",
+      weakness: "의무실 비상 약품 중 신경안정제 일부가 수량이 맞지 않습니다.",
       phoneData: {
-        calls: [{ name: "문생물", type: "수신", duration: "02:04", time: "20:50" }],
-        kakao: [
-          { room: "조대장", roomType: "dm", msgs: [{ sender: "조대장", time: "21:58", text: "소장 상태 어때?" }, { sender: "안의무", time: "21:59", text: "목에 압박흔이 있습니다. 단순 사고가 아니에요." }] },
-          { room: "의료기기 안내", roomType: "ad", msgs: [{ sender: "메디팜", time: "12:40", text: "[광고] 휴대용 산소포화도 측정기 (9021)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "16:15", linkTitle: "질식사 경부 압흔 감별 기준", linkUrl: "https://archive.local/med/asphyxia" }] }
-        ],
-        sms: [{ from: "본부", time: "22:05", text: "검시 소견서 송부 요망." }],
-        notes: [{ title: "의무 기록", body: "• 9021\n• 21:57 출동" }],
-        searches: [{ query: "저산소증 사후 경직", time: "22:00" }],
-        gallery: [{ title: "모니터 사진", desc: "산소 농도 하락 그래프." }],
-        bank: [{ label: "진료수당", date: "12/01", amt: "+6,500,000", type: "in" }],
-        calendar: [{ date: "12/10", title: "정기 검진" }]
+        calls: [],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "면허 확인", body: "0510 갱신 완료." }],
+        searches: [],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     },
 
     "오엔지": {
-      age: 45, isCulprit: true, phonePin: "3000", phoneHint: "기지 수심 4자리.",
-      past: "생명유지장치 및 채굴 플랜트 수석 엔지니어.",
-      motive: "해저 채굴 수익 보고서 조작과 밸브 개조 사실이 금고 감사로 드러나기 직전이었다.",
-      alibi: "• 21:34 ~ 21:45 : (주장) 2번 라인 점검\n• 21:46 ~ 21:55 : 거주 구역",
-      weakness: "21:34 수동 밸브에 접근한 뒤 통제실에서 밧줄로 제압하고 산소 라인을 차단했다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "오엔지", tier: 2, iconKey: "item", title: "2번 라인 바이패스 도면", text: "수동 차단 위치 적색 표시." } },
-        "rm_pillow": { clue: { ownerGroup: "오엔지", tier: 1, iconKey: "item", title: "감사 대응 메모", text: "내일 08:00 금고 열람 예정." } },
-        "rm_underbed": { clue: { ownerGroup: "오엔지", tier: 3, iconKey: "item", title: "구리 렌치 및 마찰 장갑", text: "2번 산소 라인 스크래치와 동일한 구리 분진 묻음." } },
-        "rm_d1": { clue: { ownerGroup: "오엔지", tier: 2, iconKey: "receipt", type: "receipt", title: "프로툴 주문 영수증", text: "구리 밸브 렌치 및 삼베 로프 구매 내역." } },
-        "rm_d2": { clue: { ownerGroup: "오엔지", tier: 3, iconKey: "item", title: "외주 입금 확인증", text: "11/29 3,400만 원 차명 입금." } },
-        "rm_trash": { clue: { ownerGroup: "오엔지", tier: 2, iconKey: "item", title: "삼베 로프 보풀 조각", text: "통제실 장비함 로프와 동일 재질." } },
-        "rm_coat": { clue: { ownerGroup: "오엔지", tier: 2, iconKey: "item", title: "윤활유 얼룩 작업복", text: "소매 끝에 케이블 타이 절단 흔적." } },
-        "rm_c_btm": { clue: { ownerGroup: "오엔지", tier: 1, iconKey: "item", title: "금고 코드 메모", text: "3000." } },
-        "rm_c_top": { clue: { ownerGroup: "오엔지", tier: 1, iconKey: "item", title: "센서 오차 보고서 사본", text: "수정 전 원본." } }
-      },
+      age: 43,
+      isCulprit: true,
+      phonePin: "0909",
+      phoneHint: "정비 점검일.",
+      past: "해저기지의 모든 전력·산소 밸브·격벽을 총괄하는 수석 엔지니어입니다.\n겉으로는 기지의 안전을 책임지는 든든한 기술자처럼 보이지만, 6개월 전부터 제2격벽의 미세 균열과 산소 밸브 결함을 은폐하고 수리 예산을 빼돌려 왔습니다.\n도소장이 이 사실을 적발해 내일 아침 본사에 보고하려 했습니다.",
+      motive: "기지 외벽 미세 균열과 산소 밸브 결함 보고서를 자신이 묵인·은폐한 증거를 도소장이 본사에 보고하려 하자, 구속과 책임 추궁을 막기 위해 범행.",
+      alibi: "• 21:00 ~ 21:20 : 기계실에서 산소 라인 압력 점검\n• 21:21 ~ 21:39 : 정비 구역 공구 정리\n• 21:40 ~ 21:47 : (주장) 제2격벽 외벽 센서 확인",
+      rpTip: "듬직하고 침착한 기술자 말투를 사용하세요.\n윤활유나 밸브 얘기가 나오면 '기지 안에서 내 손이 안 닿는 곳이 어디 있냐'며 능청스럽게 넘기고, 21:29에 통제실에 들어간 조투자를 강하게 의심하도록 판을 짜세요.",
+      weakness: "21:40 중앙 통제실에 들어가 삼베 밧줄로 도소장을 교살했습니다. 도소장 소매에 묻은 특수 윤활유와 금고 속 긴급 보고서가 결정적 약점입니다.",
       phoneData: {
-        calls: [{ name: "배통신", type: "발신", duration: "01:10", time: "21:30" }, { name: "도소장", type: "수신", duration: "00:44", time: "21:25" }],
+        calls: [{ name: "도소장", type: "수신", duration: "01:12", time: "21:08" }],
         kakao: [
-          { room: "배통신", roomType: "dm", msgs: [{ sender: "오엔지", time: "21:30", text: "2번 밸브 로그 잠깐 덮어쓸 수 있어?" }, { sender: "배통신", time: "21:31", text: "안 됩니다. 하드웨어 기록은 남아요." }] },
-          { room: "도소장", roomType: "dm", msgs: [{ sender: "도소장", time: "21:24", text: "내일 감사용 3000 금고 열쇠 내가 챙긴다." }] },
-          { room: "산업공구 알림", roomType: "ad", msgs: [{ sender: "프로툴", time: "14:00", text: "[광고] 구리 밸브 렌치 및 삼베 로프 (3000)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "20:05", linkTitle: "2번 라인 바이패스 회로도", linkUrl: "https://archive.local/eng/valve-2" }] }
+          {
+            room: "도소장",
+            roomType: "dm",
+            msgs: [
+              { sender: "도소장", time: "20:45", text: "제2격벽 균열 보고서 누락된 거, 내일 오전 6시 본사로 그대로 보냅니다." },
+              { sender: "오엔지", time: "20:48", text: "소장님, 오해가 있습니다. 잠깐 통제실에서 말씀드리겠습니다." }
+            ]
+          }
         ],
-        sms: [{ from: "감사팀", time: "20:40", text: "내일 08:00 금고 열람 예정." }],
-        notes: [{ title: "점검 코드", body: "• 금고: 3000\n• 장비함 로프 위치 확인" }],
-        searches: [{ query: "수동 밸브 차단 경보 지연", time: "21:02" }],
-        gallery: [{ title: "밸브 도면", desc: "2번 라인 표시." }],
-        bank: [{ label: "외주 입금", date: "11/29", amt: "+34,000,000", type: "in" }],
-        calendar: [{ date: "12/08 08:00", title: "감사 대응" }]
+        sms: [],
+        notes: [{ title: "정비 점검", body: "09/09 제2격벽 균열 임시 봉합." }],
+        searches: [{ query: "산소 차단 센서 로그 수동 복구", time: "21:19" }],
+        gallery: [],
+        bank: [{ label: "부품 납품 리베이트", date: "11/30", amt: "+42,000,000원", type: "in" }],
+        calendar: [{ date: "12/08 06:00", title: "본사 안전 감사 보고" }]
       }
     },
 
-    "조대장": {
-      age: 50, isCulprit: false, phonePin: "0601", phoneHint: "기지 창설 월일.",
-      past: "현장 안전 및 지휘 책임자.",
-      motive: "도소장의 독단적 일정 변경으로 사고 위험이 커졌다.",
-      alibi: "• 21:00 ~ 21:57 : 지휘 데스크",
-      weakness: "감사 직전 금고 열쇠를 회수하려던 사실이 있다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "조대장", tier: 1, iconKey: "item", title: "기지 창설 기념패", text: "창설 월일 0601." } },
-        "rm_pillow": { clue: { ownerGroup: "조대장", tier: 1, iconKey: "item", title: "비상 호흡기 점검표", text: "정상." } },
-        "rm_underbed": { clue: { ownerGroup: "조대장", tier: 2, iconKey: "item", title: "출입 명부 원본", text: "전원 승선 확인." } },
-        "rm_d1": { clue: { ownerGroup: "조대장", tier: 1, iconKey: "item", title: "고잠수 보고 메모", text: "21:15 2번 라인 금속음 보고." } },
-        "rm_d2": { clue: { ownerGroup: "조대장", tier: 1, iconKey: "item", title: "비상 부상 프로토콜", text: "SOP 문서." } },
-        "rm_trash": { clue: { ownerGroup: "조대장", tier: 1, iconKey: "item", title: "구겨진 호출 기록", text: "21:46 도소장 무응답." } },
-        "rm_coat": { clue: { ownerGroup: "조대장", tier: 1, iconKey: "item", title: "지휘관 배지", text: "특이사항 없음." } },
-        "rm_c_btm": { clue: { ownerGroup: "조대장", tier: 1, iconKey: "item", title: "급여 명세서", text: "12/01 810만 원." } },
-        "rm_c_top": { clue: { ownerGroup: "조대장", tier: 1, iconKey: "item", title: "형사 관할 요약", text: "해저기지 사고 절차." } }
-      },
+    "조투자": {
+      age: 48,
+      isCulprit: false,
+      phonePin: "3000",
+      phoneHint: "해저기지 수심.",
+      past: "이번 심해 연구 프로젝트에 거액을 투자한 민간 투자자입니다.\n수익성이 기대에 못 미치자 기지 매각을 추진하려 했고, 이를 반대한 도소장과 심하게 다투었습니다.",
+      motive: "투자금 회수 실패 위기 및 프로젝트 매각 반대.",
+      alibi: "• 21:00 ~ 21:28 : VIP 숙소에서 투자 자료 검토\n• 21:29 ~ 21:35 : 중앙 통제실에서 도소장과 언쟁\n• 21:36 ~ 21:55 : VIP 숙소 복귀 후 본사 회계팀 통화",
+      rpTip: "여유롭고 약간 거만한 투자자 말투를 쓰세요.\n21:29 통제실 방문 기록이 나오면 '매각 문제로 소리 좀 질렀을 뿐, 21:35에 나왔을 땐 멀쩡했다'고 당당히 주장하세요.",
+      weakness: "언쟁 중 도소장의 금고 비밀번호(3000)가 적힌 메모를 훔쳐봤습니다.",
       phoneData: {
-        calls: [{ name: "고잠수", type: "발신", duration: "01:18", time: "21:15" }],
-        kakao: [
-          { room: "안의무", roomType: "dm", msgs: [{ sender: "조대장", time: "21:58", text: "소장 상태 어때?" }, { sender: "안의무", time: "21:59", text: "목에 압박흔이 있습니다." }] },
-          { room: "안전장비 공지", roomType: "ad", msgs: [{ sender: "세이프마린", time: "10:15", text: "[광고] 비상 호흡기 교체 주기 (0601)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "18:40", linkTitle: "기지 비상 부상 프로토콜", linkUrl: "https://archive.local/cmd/ascend-sop" }] }
-        ],
-        sms: [{ from: "본부", time: "22:06", text: "상황 보고서 접수." }],
-        notes: [{ title: "지휘 메모", body: "• 0601\n• 21:46 호출 무응답" }],
-        searches: [{ query: "해저기지 형사 관할", time: "22:04" }],
-        gallery: [{ title: "출입 명부", desc: "전원 승선 확인." }],
-        bank: [{ label: "급여", date: "12/01", amt: "+8,100,000", type: "in" }],
-        calendar: [{ date: "12/08", title: "비상 감사" }]
+        calls: [{ name: "회계팀장", type: "발신", duration: "05:40", time: "21:38" }],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "매각 조건", body: "3000m 기지 운영권 인수 협상." }],
+        searches: [],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     }
   }
