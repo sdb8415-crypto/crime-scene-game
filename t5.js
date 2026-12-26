@@ -1,260 +1,215 @@
 window.CASE_DATA = window.CASE_DATA || {};
 
 window.CASE_DATA["t5"] = {
-  culpritAlias: "서행정",
-  trueWeapon: "황금 트로피",
-  causeDesc: "측두부 사각 모서리 함몰 골절 및 급성 뇌출혈 (21:45경 사망 추정)",
-  culpritMotive: "기숙사 시설비 횡령 및 시험지 유출 장부가 문부장 금고에 들어갔고, 내일 오전 교육청 감사 제출을 막기 위해 범행.",
-  safeCode: "0302",
-  safeHint: "개교 기념일 (MMDD).",
+  id: 5,
+  code: "t5",
+  title: "명문 사립고 기숙사 시험지 유출 살인",
+  victim: "문부장 (49세, 세인트마크 사립고 교무부장)",
+  deathTime: "12월 7일 21:45경",
+  discovery: "21:55, 서행정(행정실장)이 야간 순찰 중 3층 교무실 문이 반쯤 열려 있는 것을 보고 들어갔다가 숨진 문부장을 최초 발견.",
+  intro: "기말고사를 하루 앞둔 폭설의 밤, 전국 최상위권 명문 사립고 세인트마크 고등학교.\n내일 오전 전교생 시험지 배부와 함께, 최근 불거진 시험지 유출 사건의 진상 조사 결과가 교육청에 보고될 예정이었습니다.\n밤 9시 45분경, 외부 출입이 통제된 3층 교무실에서 문부장이 싸늘한 주검으로 발견됩니다.\n학교 안에 남아 있던 6명 중 한 명이 진범입니다.",
+  culpritAlias: "강교감",
+  trueWeapon: "크롬 아령",
+  causeDesc: "정수리 좌열창 및 두개골 함몰 골절에 의한 즉사 (21:45경 사망 추정)",
+  culpritMotive: "유력 학부모로부터 거액을 받고 기말고사 시험지를 빼돌린 장부가 문부장 손에 들어갔고, 내일 오전 교육청 감사를 막기 위해 범행.",
+  safeCode: "1108",
+  safeHint: "개교 기념일.",
 
   sceneObjects: {
     "sc_b1": {
-      clue: { ownerGroup: "현장", tier: 3, iconKey: "letter", type: "a4", title: "3층 교무실 야간 당직 일지", photoUrl: "./clues/펼쳐진노트.png",
-        text: "[명문 사립고 당직 일지 - 12월 7일]\n21:08 강교감·문부장 성적 이의신청 검토.\n21:21 박학부 교무실 복도 대기 후 귀가 확인 요청.\n21:34 서행정 3층 교무실 입실 (문부장과 언쟁).\n21:40 서행정 퇴실.\n21:44 교무실 출입문 마스터키 재태깅.\n21:51 복도 소등 및 잠금 확인.\n22:00 최체육 순찰 중 시신 발견." }
-    },
-    "sc_chair": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "교무실 의자 밑 봉투 조각",
-        text: "시험지 보관 봉투의 일부. '행정실 결재-0302' 스탬프 흔적." }
-    },
-    "sc_curtain_l": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "receipt", type: "receipt", title: "기숙사 보수 예산 정산표",
-        text: "시설비 1,850만 원 차액이 발생한 용역 정산서 사본. 서행정 결재 도장 확인." }
-    },
-    "sc_fireplace": {
-      clue: { ownerGroup: "현장", tier: 3, iconKey: "weapon", type: "weapon", title: "황금 트로피 (닦인 받침대)", photoUrl: "./weapons/트로피.png",
-        text: "교무실 캐비닛 뒤편에서 발견된 개교 기념 황금 트로피. 받침대 모서리에 혈흔과 마른 천 섬유가 남아 있음." }
-    },
-    "sc_shelf": {
-      clue: { ownerGroup: "현장", tier: 1, iconKey: "letter", type: "a4", title: "마스터키 사용 대장",
-        text: "21:44 3층 교무실 마스터키 재태깅 기록. 대출자란 공란." }
-    },
-    "sc_clock": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "벽시계 멈춤 기록",
-        text: "교무실 벽면에서 떨어진 시계. 멈춘 시각 21:46." }
-    },
-    "sc_rug": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "바닥 극세사 보풀 흔적",
-        text: "캐비닛 앞에서 발견된 황동 광택제 냄새가 배어 있는 극세사 섬유." }
+      clue: {
+        ownerGroup: "현장",
+        tier: 3,
+        iconKey: "letter",
+        type: "a4",
+        title: "당직실 출입 카드 로그",
+        photoUrl: "./clues/펼쳐진노트.png",
+        text: "[세인트마크고 3층 교무실 보안 로그 - 12월 7일]\n\n• 21:00 - 본관 1층 출입문 전체 시건 완료.\n• 21:14 - 김전교, 3층 교무실 방문 후 21:19 퇴장.\n• 21:26 - 3층 교무실 도어락 해제 (박학부 출입, 21:33 퇴장)\n• 21:41 - 3층 교무실 도어락 해제 (관리자 마스터키, 21:48 퇴장)\n• 21:49 - 3층 복도 끝 정수기 배수 및 물소리 감지.\n• 21:55 - 서행정, 야간 순찰 중 시신 최초 발견."
+      }
     },
     "sc_blood": {
-      isActionSpot: true, actionTitle: "시신 정밀 감식", actionDesc: "확인할 부위를 선택하십시오.",
+      isActionSpot: true,
+      actionTitle: "시신 감식",
+      actionDesc: "어느 부위를 정밀 감식하시겠습니까?",
       choices: [
-        { label: "측두부 손상 확인", clue: { ownerGroup: "현장", tier: 3, iconKey: "weapon", type: "a4", title: "검시 소견서",
-          text: "• 사망 추정 시각: 21:44 ~ 21:50\n• 직접 사인: 측두부 사각 모서리 함몰 골절\n• 특이사항: 금도금 합금 잔여물과 모서리 각도 일치." } },
-        { label: "양복 소매 끝 확인", clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "손톱 밑 미세 잔여물",
-          text: "미량의 황동 광택제 성분과 붉은 잉크 흔적 검출." } }
+        {
+          label: "두부 상처 확인",
+          clue: {
+            ownerGroup: "현장",
+            tier: 3,
+            iconKey: "letter",
+            type: "a4",
+            title: "두부 감식 소견서",
+            text: "정수리 우측에 묵직한 금속 원통형 둔기(크롬 아령 추정)로 강하게 내리친 함몰 골절이 확인됨.\n뒤에서 기습 가격당한 것으로 보이며, 사망 시각은 21:43 ~ 21:46경."
+          }
+        },
+        {
+          label: "피해자 셔츠 소매 확인",
+          clue: {
+            ownerGroup: "현장",
+            tier: 2,
+            iconKey: "item",
+            type: "item",
+            title: "금테 안경 코받침 조각",
+            text: "문부장의 손이 닿았던 책상 모서리와 소매 사이에서 부러진 얇은 금테 안경 코받침 부품이 발견되었다."
+          }
+        }
       ]
     },
-    "sc_ink": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "피해자 만년필 및 메모지",
-        text: "찢어진 메모지: '12/08 09:00 교육청 감사 제출 — 0302 금고 원본'" }
-    },
     "sc_b4": {
-      isLocked: true, unlockCode: "0302", lockHint: "개교 기념일 4자리.",
-      clue: { ownerGroup: "현장", tier: 3, iconKey: "letter", type: "a4", title: "금고 서류 - 회계·유출 장부",
-        text: "[교육청 제출 예정 자료]\n• 서행정 명의 시설비 이체 내역\n• 모의고사 문제지 외부 반출 로그\n• 제출 기한: 12월 8일 09:00" }
+      isLocked: true,
+      unlockCode: "1108",
+      lockHint: "학교 개교 기념일 (4자리).",
+      clue: {
+        ownerGroup: "현장",
+        tier: 3,
+        iconKey: "letter",
+        type: "a4",
+        title: "금고 속 교육청 보고서 원본",
+        text: "[시교육청 감사실 제출 예정 - 긴급 진상 보고서]\n\n• 발송 예정: 12월 8일 08:30\n• 관련자: 강교감 (세인트마크고 교감)\n• 내용: VIP 학부모(박학부)로부터 찬조금 명목으로 3,000만 원을 수수하고, 기말고사 국·영·수 원본 시험지를 유출한 정황 및 인쇄실 CCTV 삭제 지시 내역."
+      }
     }
   },
 
   roles: {
     "강교감": {
-      age: 54, isCulprit: false, phonePin: "1972", phoneHint: "임용 연도 4자리.",
-      past: "명문 사립고 교감. 진학 실적과 대외 평가를 중시한다.",
-      motive: "시험지 유출 파문이 터지면 교장 승진이 무산된다.",
-      alibi: "• 21:08 ~ 21:28 : 3층 교무실\n• 21:29 ~ 21:55 : 2층 교감실",
-      weakness: "유출 사실을 덮으려 당직 보고를 지연시켰다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "강교감", tier: 1, iconKey: "item", title: "임용 기념패", text: "임용 연도 1972 각인." } },
-        "rm_pillow": { clue: { ownerGroup: "강교감", tier: 1, iconKey: "item", title: "성적 이의신청철", text: "21:08 문부장과 검토 완료." } },
-        "rm_underbed": { clue: { ownerGroup: "강교감", tier: 2, iconKey: "letter", type: "a4", title: "긴급 이사회 소집문", text: "12/08 08:30 재단 소집." } },
-        "rm_d1": { clue: { ownerGroup: "강교감", tier: 1, iconKey: "item", title: "문부장 통화 메모", text: "21:01 0302 금고 유출 로그 제출 예고." } },
-        "rm_d2": { clue: { ownerGroup: "강교감", tier: 1, iconKey: "item", title: "교장 승진 추천서", text: "올해 인사 평가 자료." } },
-        "rm_trash": { clue: { ownerGroup: "강교감", tier: 1, iconKey: "item", title: "구겨진 대책 메모", text: "감사 연기 요청 초안." } },
-        "rm_coat": { clue: { ownerGroup: "강교감", tier: 1, iconKey: "item", title: "명함 지갑", text: "교육청 감사관 명함 포함." } },
-        "rm_c_btm": { clue: { ownerGroup: "강교감", tier: 1, iconKey: "item", title: "징계 규정집", text: "사립학교 비위 기준 페이지." } },
-        "rm_c_top": { clue: { ownerGroup: "강교감", tier: 1, iconKey: "item", title: "급여 명세서", text: "12/01 750만 원." } }
-      },
+      age: 56,
+      isCulprit: true,
+      phonePin: "9012",
+      phoneHint: "교원 번호 끝자리.",
+      past: "세인트마크고의 실세 교감입니다.\n겉으로는 인자하고 엄격한 교육자처럼 보이지만, 뒤로는 유력 학부모들에게 뒷돈을 받고 시험지를 유출해 왔습니다.\n문부장이 모든 증거와 CCTV 백업본을 확보해 내일 오전 교육청에 넘기겠다고 통보하자 범행을 결심했습니다.",
+      motive: "유력 학부모로부터 거액을 받고 기말고사 시험지를 빼돌린 장부가 문부장 손에 들어갔고, 내일 오전 교육청 감사를 막기 위해 범행.",
+      alibi: "• 21:00 ~ 21:25 : 2층 교감실에서 문서 결재\n• 21:26 ~ 21:40 : 1층 인쇄실 보안 상태 점검\n• 21:41 ~ 21:48 : (주장) 2층 교감실에서 혼자 휴식",
+      rpTip: "점잖고 권위적인 교육자 말투를 사용하세요.\n마스터키 얘기가 나오면 '학교 책임자로서 비상용 마스터키가 있는 건 당연하다'고 맞받아치고, 21:26에 교무실에 들어간 박학부나 체육관 아령 주인인 최체육에게 화살을 돌리세요.",
+      weakness: "21:41 관리자 마스터키로 교무실에 들어가 크롬 아령으로 문부장을 가격했습니다. 현장에 떨어진 금테 안경 코받침 조각과 금고 속 보고서가 결정적 약점입니다.",
       phoneData: {
-        calls: [{ name: "문부장", type: "수신", duration: "01:50", time: "21:01" }],
+        calls: [{ name: "문부장", type: "수신", duration: "01:18", time: "21:03" }],
         kakao: [
-          { room: "문부장", roomType: "dm", msgs: [{ sender: "문부장", time: "20:55", text: "0302 금고에 있는 유출 로그, 교육청에 넘길 수밖에 없습니다." }, { sender: "강교감", time: "20:57", text: "지금 교무실로 가겠네." }] },
-          { room: "교직원 단톡", roomType: "group", msgs: [{ sender: "서행정", time: "18:30", text: "기숙사 보수 예산 정산표 공유합니다." }, { sender: "김전교", time: "18:35", text: "확인했습니다." }] },
-          { room: "교육행정 알림", roomType: "ad", msgs: [{ sender: "에듀넷", time: "14:10", text: "[광고] 학교 회계 감사 체크리스트 (1972)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "17:40", linkTitle: "사립학교 비위 징계 기준", linkUrl: "https://archive.local/edu/rule-1972" }] }
+          {
+            room: "문부장",
+            roomType: "dm",
+            msgs: [
+              { sender: "문부장", time: "20:35", text: "시험지 유출 장부와 인쇄실 복구 영상, 내일 오전 8시 30분 교육청에 그대로 접수합니다." },
+              { sender: "강교감", time: "20:38", text: "문부장, 학교 명예를 생각해야지. 3층 교무실에서 단둘이 얘기합시다." }
+            ]
+          }
         ],
-        sms: [{ from: "재단", time: "21:30", text: "내일 아침 긴급 이사회 소집." }],
-        notes: [{ title: "인사 메모", body: "• 1972\n• 0302 금고 열람 필요" }],
-        searches: [{ query: "시험지 유출 학교장 책임", time: "20:20" }],
-        gallery: [{ title: "성적표 사본", desc: "정정 요청 목록." }],
-        bank: [{ label: "급여", date: "12/01", amt: "+7,500,000", type: "in" }],
-        calendar: [{ date: "12/08 08:30", title: "긴급 이사회" }]
+        sms: [{ from: "교육청", time: "14:10", text: "교원번호 ****-9012 연수 확인." }],
+        notes: [{ title: "정리 사항", body: "인쇄실 백업본, 3층 금고 1108 확인." }],
+        searches: [{ query: "시험지 유출 교감 파면 처벌 수위", time: "21:50" }],
+        gallery: [],
+        bank: [{ label: "발전기금(차명)", date: "12/01", amt: "+30,000,000원", type: "in" }],
+        calendar: [{ date: "12/08 08:30", title: "교육청 감사 보고 (저지 필수)" }]
       }
     },
 
     "김전교": {
-      age: 41, isCulprit: false, phonePin: "5104", phoneHint: "담임 반 번호 조합.",
-      past: "고3 전임 교사. 출제 위원 명단에 포함돼 있었다.",
-      motive: "유출 의혹의 책임을 뒤집어쓸 위기였다.",
-      alibi: "• 21:00 ~ 21:55 : 4층 연구실",
-      weakness: "출제 파일 암호를 공유한 기록이 있다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "김전교", tier: 1, iconKey: "item", title: "담임 반 배치표", text: "3학년 4반(5104)." } },
-        "rm_pillow": { clue: { ownerGroup: "김전교", tier: 1, iconKey: "item", title: "보안 서약서", text: "출제 위원 서명본." } },
-        "rm_underbed": { clue: { ownerGroup: "김전교", tier: 2, iconKey: "item", title: "암호 메모지", text: "출제 파일 임시 비밀번호 기록." } },
-        "rm_d1": { clue: { ownerGroup: "김전교", tier: 1, iconKey: "item", title: "서행정 통화 메모", text: "20:18 통화 기록." } },
-        "rm_d2": { clue: { ownerGroup: "김전교", tier: 1, iconKey: "item", title: "봉인 확인 사진", text: "3층 캐비닛 보관 상태." } },
-        "rm_trash": { clue: { ownerGroup: "김전교", tier: 1, iconKey: "item", title: "파기된 문제지 초안", text: "오탈자 수정본." } },
-        "rm_coat": { clue: { ownerGroup: "김전교", tier: 1, iconKey: "item", title: "감독관 명찰", text: "12/10 기말고사 감독." } },
-        "rm_c_btm": { clue: { ownerGroup: "김전교", tier: 1, iconKey: "item", title: "인쇄소 확인증", text: "19:10 봉인 완료." } },
-        "rm_c_top": { clue: { ownerGroup: "김전교", tier: 1, iconKey: "item", title: "급여 명세서", text: "12/01 480만 원." } }
-      },
+      age: 18,
+      isCulprit: false,
+      phonePin: "0101",
+      phoneHint: "목표 등수.",
+      past: "입학 후 한 번도 1등을 놓친 적 없는 전교회장입니다.\n시험지 유출 소문 때문에 자신의 성적까지 의심받을 위기에 처하자, 오늘 밤 문부장에게 직접 진상을 밝혀달라고 찾아갔습니다.",
+      motive: "성적 조작 의혹으로 인한 수시 합격 취소 위기.",
+      alibi: "• 21:00 ~ 21:13 : 기숙사 자습실\n• 21:14 ~ 21:19 : 3층 교무실에서 문부장과 면담\n• 21:20 ~ 21:55 : 기숙사 204호 복귀 후 공부",
+      rpTip: "똑 부러지고 약간 예민한 우등생 말투를 쓰세요.\n21:14 교무실 방문 기록이 나오면 '내 명예를 걸고 유출범을 잡아달라고 부탁했을 뿐, 21:19에 나왔을 땐 멀쩡했다'고 강력히 주장하세요.",
+      weakness: "교무실에서 나오다가 문부장의 책상 위에서 자신의 이름이 적힌 참고인 명단을 몰래 촬영했습니다.",
       phoneData: {
-        calls: [{ name: "서행정", type: "수신", duration: "00:42", time: "20:18" }],
-        kakao: [
-          { room: "교직원 단톡", roomType: "group", msgs: [{ sender: "서행정", time: "18:30", text: "기숙사 보수 예산 정산표 공유합니다." }, { sender: "김전교", time: "18:35", text: "확인했습니다." }] },
-          { room: "참고서 출판 알림", roomType: "ad", msgs: [{ sender: "메가북", time: "12:00", text: "[광고] 수능 대비 모의고사 세트 (5104)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "16:15", linkTitle: "출제 보안 서약서 양식", linkUrl: "https://archive.local/edu/exam-pledge" }] }
-        ],
-        sms: [{ from: "인쇄소", time: "19:10", text: "봉인 확인 완료." }],
-        notes: [{ title: "출제 체크", body: "• 5104\n• 21시 이후 연구실" }],
-        searches: [{ query: "공문서 유출 방조 처벌", time: "21:12" }],
-        gallery: [{ title: "봉인 사진", desc: "3층 캐비닛 보관." }],
-        bank: [{ label: "급여", date: "12/01", amt: "+4,800,000", type: "in" }],
-        calendar: [{ date: "12/10", title: "기말고사 감독" }]
+        calls: [],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "목표", body: "01/01 전교 1등 사수." }],
+        searches: [],
+        gallery: [{ title: "참고인 명단 사진", desc: "문부장 책상 위 문서를 급히 찍은 흔들린 사진." }],
+        bank: [],
+        calendar: []
       }
     },
 
     "박학부": {
-      age: 46, isCulprit: false, phonePin: "8801", phoneHint: "후원회 계좌 끝 4자리.",
-      past: "학부모회 운영위원장.",
-      motive: "자녀의 내신 정정 청탁이 거절당해 마찰을 빚었다.",
-      alibi: "• 21:05 ~ 21:35 : 1층 로비 대기\n• 21:36 ~ 21:55 : 귀가 이동",
-      weakness: "행정실 측에 금품을 건넨 정황이 있다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "박학부", tier: 1, iconKey: "item", title: "후원회 계좌 카드", text: "끝자리 8801." } },
-        "rm_pillow": { clue: { ownerGroup: "박학부", tier: 1, iconKey: "item", title: "상담 예약 메모", text: "21:21 교무실 복도 대기." } },
-        "rm_underbed": { clue: { ownerGroup: "박학부", tier: 2, iconKey: "receipt", type: "receipt", title: "기부금 이체 영수증", text: "12/03 1,000만 원 이체 내역." } },
-        "rm_d1": { clue: { ownerGroup: "박학부", tier: 1, iconKey: "item", title: "서행정 통화 메모", text: "20:05 통화 — 오늘 밤 정리되면 연락." } },
-        "rm_d2": { clue: { ownerGroup: "박학부", tier: 1, iconKey: "item", title: "내신 정정 요청서", text: "문부장 도장 반려 흔적." } },
-        "rm_trash": { clue: { ownerGroup: "박학부", tier: 1, iconKey: "item", title: "찢어진 봉투", text: "감사 인사 카드 조각." } },
-        "rm_coat": { clue: { ownerGroup: "박학부", tier: 1, iconKey: "item", title: "차량 키", text: "21:36 주차장 출차." } },
-        "rm_c_btm": { clue: { ownerGroup: "박학부", tier: 1, iconKey: "item", title: "운영위 회의록", text: "12/12 회의 예정." } },
-        "rm_c_top": { clue: { ownerGroup: "박학부", tier: 1, iconKey: "item", title: "입시 컨설팅 안내", text: "학생부 종합." } }
-      },
+      age: 46,
+      isCulprit: false,
+      phonePin: "0512",
+      phoneHint: "자녀 생일.",
+      past: "재계 유력 인사인 학부모회장입니다.\n아들의 내신 성적을 올리기 위해 강교감에게 거액의 뒷돈을 건네고 시험지를 받아왔으나, 문부장이 이를 눈치채자 돈을 돌려받고 입을 막기 위해 밤늦게 학교를 찾았습니다.",
+      motive: "자녀 부정입학 폭로 및 사회적 매장 위기.",
+      alibi: "• 21:00 ~ 21:25 : 학교 본관 1층 로비 대기\n• 21:26 ~ 21:33 : 3층 교무실에서 문부장과 언쟁\n• 21:34 ~ 21:55 : 본관 앞 개인 차량 안 대기",
+      rpTip: "당당하고 고압적인 태도를 유지하세요.\n21:26 방문 기록이 나오면 '학교 발전기금 얘기로 언성을 높였을 뿐, 내가 나갈 때까진 살아있었다'고 방어하며 강교감 쪽으로 은근히 시선을 돌리세요.",
+      weakness: "언쟁 중 문부장에게 현금 봉투를 내밀었다가 거절당했습니다.",
       phoneData: {
-        calls: [{ name: "서행정", type: "발신", duration: "01:33", time: "20:05" }],
-        kakao: [
-          { room: "서행정", roomType: "dm", msgs: [{ sender: "박학부", time: "20:02", text: "문부장이 끝내 도장을 안 찍어줬어요." }, { sender: "서행정", time: "20:04", text: "오늘 밤 정리되면 다시 연락드리죠." }] },
-          { room: "입시컨설팅 알림", roomType: "ad", msgs: [{ sender: "에듀팁", time: "13:30", text: "[광고] 학생부 종합 컨설팅 예약 (8801)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "15:00", linkTitle: "학교발전기금 기부 규정", linkUrl: "https://archive.local/edu/fund-8801" }] }
-        ],
-        sms: [{ from: "송금", time: "19:50", text: "이체 완료." }],
-        notes: [{ title: "상담 메모", body: "• 8801\n• 21:21 교무실 앞 대기" }],
-        searches: [{ query: "업무방해 성립 요건", time: "20:40" }],
-        gallery: [{ title: "이체 내역", desc: "8801 계좌 기록." }],
-        bank: [{ label: "기부금", date: "12/03", amt: "-10,000,000", type: "out" }],
-        calendar: [{ date: "12/12", title: "운영위 회의" }]
+        calls: [{ name: "강교감", type: "발신", duration: "00:52", time: "21:35" }],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "아들 생일", body: "05/12." }],
+        searches: [],
+        gallery: [],
+        bank: [{ label: "현금 인출", date: "12/01", amt: "-30,000,000원", type: "out" }],
+        calendar: []
       }
     },
 
     "서행정": {
-      age: 39, isCulprit: true, phonePin: "0302", phoneHint: "개교 기념일 (MMDD).",
-      past: "학교 행정실장. 예산과 시설 계약을 총괄했다.",
-      motive: "횡령한 기숙사 보수 예산과 시험지 유출 내역이 감사로 드러나기 직전이었다.",
-      alibi: "• 21:34 ~ 21:40 : 3층 교무실\n• 21:41 ~ 21:55 : (주장) 행정실 정리",
-      weakness: "마스터키를 사용해 21:44 교무실에 재진입한 뒤 황금 트로피로 문부장을 가격했다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "서행정", tier: 2, iconKey: "item", title: "보수비 차액 견적서", text: "기숙사 시설비 1,850만 원 과다 청구." } },
-        "rm_pillow": { clue: { ownerGroup: "서행정", tier: 1, iconKey: "item", title: "개교 기념일 메모", text: "0302." } },
-        "rm_underbed": { clue: { ownerGroup: "서행정", tier: 3, iconKey: "item", title: "극세사 타월 및 광택제", text: "트로피 받침대 혈흔을 닦아낸 흔적과 황동 광택제 냄새." } },
-        "rm_d1": { clue: { ownerGroup: "서행정", tier: 3, iconKey: "item", title: "교무실 마스터키", text: "21:44 재태깅 기록이 남은 공용 열쇠." } },
-        "rm_d2": { clue: { ownerGroup: "서행정", tier: 2, iconKey: "receipt", type: "receipt", title: "용역 환급 입금표", text: "11/27 1,850만 원 개인 계좌 입금." } },
-        "rm_trash": { clue: { ownerGroup: "서행정", tier: 2, iconKey: "item", title: "찢어진 결재 메모", text: "'09:00 감사 전 회수 완료'." } },
-        "rm_coat": { clue: { ownerGroup: "서행정", tier: 2, iconKey: "item", title: "소매 끝 광택제 얼룩", text: "교무실 캐비닛 앞 보풀과 동일 섬유." } },
-        "rm_c_btm": { clue: { ownerGroup: "서행정", tier: 1, iconKey: "item", title: "교육청 감사 통보서", text: "12/08 09:00 원장 자료 제출." } },
-        "rm_c_top": { clue: { ownerGroup: "서행정", tier: 1, iconKey: "item", title: "금고 코드 쪽지", text: "0302." } }
-      },
+      age: 41,
+      isCulprit: false,
+      phonePin: "1108",
+      phoneHint: "개교 기념일.",
+      past: "학교의 예산·시설·보안을 총괄하는 행정실장입니다.\n사건 당일 밤 야간 순찰 중 시신을 최초 발견했으며, 학교 내 모든 마스터키 발급 이력을 알고 있습니다.",
+      motive: "예산 횡령 정황이 문부장에게 적발될지도 모른다는 불안감.",
+      alibi: "• 21:00 ~ 21:48 : 1층 행정실에서 야간 결산\n• 21:49 ~ 21:54 : 본관 1~3층 야간 순찰\n• 21:55 : 3층 교무실 시신 최초 발견",
+      rpTip: "사무적이고 침착한 말투를 사용하세요.\n마스터키 얘기가 나오면 '행정실 보관 키는 그대로였고, 관리자용 마스터키는 교감 선생님만 따로 소지하고 계신다'고 결정적 정보를 흘리세요.",
+      weakness: "최근 시설 유지비를 부풀려 청구한 영수증을 숨기고 있습니다.",
       phoneData: {
-        calls: [{ name: "박학부", type: "수신", duration: "01:33", time: "20:05" }, { name: "문부장", type: "발신", duration: "00:36", time: "21:31" }],
-        kakao: [
-          { room: "박학부", roomType: "dm", msgs: [{ sender: "박학부", time: "20:02", text: "문부장이 끝내 도장을 안 찍어줬어요." }, { sender: "서행정", time: "20:04", text: "오늘 밤 정리되면 다시 연락드리죠." }] },
-          { room: "교직원 단톡", roomType: "group", msgs: [{ sender: "서행정", time: "18:30", text: "기숙사 보수 예산 정산표 공유합니다." }] },
-          { room: "시설자재 알림", roomType: "ad", msgs: [{ sender: "비즈몰", time: "11:45", text: "[광고] 트로피 광택제 및 극세사 타월 (0302)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "19:20", linkTitle: "금속 트로피 세척 흔적 메모", linkUrl: "https://archive.local/note/trophy-wipe" }] }
-        ],
-        sms: [{ from: "감사관", time: "20:15", text: "내일 09:00 원장 자료 제출." }],
-        notes: [{ title: "마감 코드", body: "• 금고: 0302\n• 마스터키 반납 확인" }],
-        searches: [{ query: "황동 도금 혈흔 제거", time: "21:18" }],
-        gallery: [{ title: "견적서 사진", desc: "보수비 차액 기재." }],
-        bank: [{ label: "용역 환급", date: "11/27", amt: "+18,500,000", type: "in" }],
-        calendar: [{ date: "12/08 09:00", title: "교육청 감사" }]
+        calls: [],
+        kakao: [],
+        sms: [{ from: "행정실", time: "09:00", text: "11/08 개교기념일 행사 예산 승인." }],
+        notes: [],
+        searches: [],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     },
 
     "이학생": {
-      age: 18, isCulprit: false, phonePin: "0909", phoneHint: "기숙사 호실 번호 조합.",
-      past: "기숙사 자치회 소속 고3 학생.",
-      motive: "시험지 유출 루머에 연루돼 징계 위기에 놓였다.",
-      alibi: "• 21:00 ~ 21:55 : 2층 자습실",
-      weakness: "교무실 앞을 지나며 서행정의 발소리를 들었다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "이학생", tier: 1, iconKey: "item", title: "기숙사 호실 표", text: "0909호." } },
-        "rm_pillow": { clue: { ownerGroup: "이학생", tier: 1, iconKey: "item", title: "스터디 플래너", text: "21:00~21:55 자습 기록." } },
-        "rm_underbed": { clue: { ownerGroup: "이학생", tier: 2, iconKey: "item", title: "소명서 초안", text: "시험지 유출 루머 반박문." } },
-        "rm_d1": { clue: { ownerGroup: "이학생", tier: 1, iconKey: "item", title: "인기척 메모", text: "21:44 3층 계단 발소리 기록." } },
-        "rm_d2": { clue: { ownerGroup: "이학생", tier: 1, iconKey: "item", title: "보호자 통화 메모", text: "21:48 4분 통화." } },
-        "rm_trash": { clue: { ownerGroup: "이학생", tier: 1, iconKey: "item", title: "빈 음료 캔", text: "자습실 간식." } },
-        "rm_coat": { clue: { ownerGroup: "이학생", tier: 1, iconKey: "item", title: "교복 명찰", text: "자치회 소속." } },
-        "rm_c_btm": { clue: { ownerGroup: "이학생", tier: 1, iconKey: "item", title: "모의고사 문제집", text: "특이사항 없음." } },
-        "rm_c_top": { clue: { ownerGroup: "이학생", tier: 1, iconKey: "item", title: "기말고사 시간표", text: "12/10 시작." } }
-      },
+      age: 18,
+      isCulprit: false,
+      phonePin: "2233",
+      phoneHint: "기숙사 호실.",
+      past: "기숙사 223호에 머무는 성적 중상위권 학생입니다.\n최근 성적이 급상승하며 시험지 유출의 수혜자로 의심받아 왔고, 오늘 밤 문부장이 호출할까 봐 불안에 떨고 있었습니다.",
+      motive: "퇴학 처분 위기 및 부모님에 대한 두려움.",
+      alibi: "• 21:00 ~ 21:55 : 기숙사 223호에서 혼자 휴식 및 음악 감상",
+      rpTip: "조금 주눅 들고 떨리는 말투를 쓰세요.\n성적 얘기가 나오면 '나는 진짜 열심히 공부했을 뿐, 유출된 시험지는 본 적도 없다'고 억울해하세요.",
+      weakness: "사건 시각 직전 기숙사 창문 밖으로 3층 교무실 불이 꺼지는 걸 봤습니다.",
       phoneData: {
-        calls: [{ name: "보호자", type: "수신", duration: "04:10", time: "21:48" }],
-        kakao: [
-          { room: "기숙사 동기 단톡", roomType: "group", msgs: [{ sender: "이학생", time: "21:38", text: "3층에서 문 소리 크게 났어." }, { sender: "친구", time: "21:39", text: "자습실에 그냥 있어." }] },
-          { room: "문구/스터디 알림", roomType: "ad", msgs: [{ sender: "스터디몰", time: "15:20", text: "[광고] 플래너 할인 (0909)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "18:00", linkTitle: "학교 비위 소명서 작성 팁", linkUrl: "https://archive.local/stu/appeal-0909" }] }
-        ],
-        sms: [{ from: "사감", time: "22:02", text: "기숙사 외출 금지." }],
-        notes: [{ title: "자습 메모", body: "• 0909\n• 21:44 계단 쪽 인기척" }],
-        searches: [{ query: "고교 내신 정정 절차", time: "20:05" }],
-        gallery: [{ title: "자습실 시계", desc: "21:45 촬영." }],
-        bank: [{ label: "용돈", date: "12/01", amt: "+300,000", type: "in" }],
-        calendar: [{ date: "12/10", title: "기말고사" }]
+        calls: [],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "기숙사", body: "223호 와이파이 비밀번호." }],
+        searches: [],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     },
 
     "최체육": {
-      age: 34, isCulprit: false, phonePin: "7744", phoneHint: "창고 자물쇠 끝 4자리.",
-      past: "체육 교사 겸 야간 기숙사 순찰 담당. 22:00 시신을 발견했다.",
-      motive: "운동부 예산 삭감으로 문부장과 언쟁을 벌였다.",
-      alibi: "• 21:00 ~ 21:54 : 체육관·복도 순찰\n• 21:55 ~ 22:00 : 3층 교무실 확인",
-      weakness: "순찰 중 21:44 키 태깅 알림을 보고도 즉시 올라가지 않았다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "최체육", tier: 1, iconKey: "item", title: "창고 자물쇠 메모", text: "7744." } },
-        "rm_pillow": { clue: { ownerGroup: "최체육", tier: 1, iconKey: "item", title: "호루라기", text: "순찰용." } },
-        "rm_underbed": { clue: { ownerGroup: "최체육", tier: 2, iconKey: "item", title: "순찰 체크표", text: "21:55 서명, 22:00 발견." } },
-        "rm_d1": { clue: { ownerGroup: "최체육", tier: 1, iconKey: "item", title: "예산 삭감 통지서", text: "운동부 지원금 축소." } },
-        "rm_d2": { clue: { ownerGroup: "최체육", tier: 1, iconKey: "item", title: "강교감 보고 메모", text: "22:01 즉시 보고." } },
-        "rm_trash": { clue: { ownerGroup: "최체육", tier: 1, iconKey: "item", title: "파스 봉지", text: "야간 순찰용." } },
-        "rm_coat": { clue: { ownerGroup: "최체육", tier: 1, iconKey: "item", title: "실내화", text: "특이 얼룩 없음." } },
-        "rm_c_btm": { clue: { ownerGroup: "최체육", tier: 1, iconKey: "item", title: "당직 교대표", text: "12/08 교대." } },
-        "rm_c_top": { clue: { ownerGroup: "최체육", tier: 1, iconKey: "item", title: "급여 명세서", text: "12/01 420만 원." } }
-      },
+      age: 35,
+      isCulprit: false,
+      phonePin: "0315",
+      phoneHint: "전국체전 날짜.",
+      past: "학교 체육교사이자 운동부 감독입니다.\n자신의 개인 체육관 물품인 크롬 아령이 3층 교무실 흉기로 쓰였다는 사실 때문에 가장 먼저 용의선상에 올랐습니다.",
+      motive: "운동부 예산 삭감 문제로 문부장과 잦은 충돌.",
+      alibi: "• 21:00 ~ 21:40 : 1층 체육관에서 기구 정리\n• 21:41 ~ 21:55 : 체육교사 샤워실 이용",
+      rpTip: "씩씩하고 직설적인 말투를 쓰세요.\n크롬 아령이 흉기로 지목되면 '내가 아령을 두고 저녁 먹으러 간 사이에 누군가 훔쳐간 게 분명하다!'며 강하게 결백을 주장하세요.",
+      weakness: "흉기인 크롬 아령에 자신의 지문이 평소처럼 묻어 있어 불리한 입장입니다.",
       phoneData: {
-        calls: [{ name: "강교감", type: "발신", duration: "00:58", time: "22:01" }],
-        kakao: [
-          { room: "강교감", roomType: "dm", msgs: [{ sender: "최체육", time: "22:00", text: "교감님, 3층 교무실에 문부장님이 쓰러져 계십니다." }, { sender: "강교감", time: "22:01", text: "지금 올라간다. 문 잠가." }] },
-          { room: "스포츠용품 알림", roomType: "ad", msgs: [{ sender: "코트샵", time: "10:40", text: "[광고] 실내화·호루라기 세트 (7744)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "17:10", linkTitle: "야간 순찰 체크리스트", linkUrl: "https://archive.local/pe/patrol-7744" }] }
-        ],
-        sms: [{ from: "당직실", time: "21:59", text: "3층 점검 요망." }],
-        notes: [{ title: "순찰 메모", body: "• 7744\n• 22:00 발견" }],
-        searches: [{ query: "외상성 뇌출혈 응급처치", time: "22:02" }],
-        gallery: [{ title: "순찰표", desc: "21:55 서명." }],
-        bank: [{ label: "급여", date: "12/01", amt: "+4,200,000", type: "in" }],
-        calendar: [{ date: "12/08", title: "당직 교대" }]
+        calls: [],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "훈련 일정", body: "03/15 전국체전 예선." }],
+        searches: [],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     }
   }
