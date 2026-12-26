@@ -40,12 +40,21 @@
   .sealed-card:hover:not(.taken) { transform: translateY(-4px); border-color: var(--champagne-bright); background: var(--bg-elevated); }
   .sealed-card.taken { opacity: 0.45; cursor: not-allowed; }
 
-  .letter-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
-  .parchment-modal { background: var(--parchment); color: var(--ink); width: 100%; max-width: 580px; max-height: 88dvh; overflow-y: auto; border-radius: 2px; padding: 26px 22px; border: 1px solid #cfc3b0; }
+  /* 1단계 사건 브리핑 & 2단계 기밀 서신 모달 */
+  .letter-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+  .briefing-modal { background: var(--bg-surface); color: var(--text-main); width: 100%; max-width: 600px; max-height: 90dvh; overflow-y: auto; border-radius: 4px; padding: 28px 24px; border: 1px solid var(--border-gold); box-shadow: 0 30px 90px rgba(0,0,0,0.95); }
+  .briefing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 20px; }
+  .briefing-cell { background: var(--bg-obsidian); border: 1px solid var(--border-hairline); padding: 12px; border-radius: 3px; }
+  .briefing-cell.full { grid-column: 1 / -1; }
+  .briefing-cell-label { font-size: 10.5px; font-weight: 800; color: var(--champagne); letter-spacing: 1px; margin-bottom: 5px; }
+  .briefing-cell-val { font-size: 13px; line-height: 1.55; color: var(--text-main); }
+  @media (max-width: 520px) { .briefing-grid { grid-template-columns: 1fr; } }
+
+  .parchment-modal { background: var(--parchment); color: var(--ink); width: 100%; max-width: 600px; max-height: 90dvh; overflow-y: auto; border-radius: 2px; padding: 26px 22px; border: 1px solid #cfc3b0; }
   .seal-stamp { display: inline-block; padding: 4px 12px; background: var(--burgundy); color: #fff1f2; font-size: 10.5px; font-weight: 800; letter-spacing: 2px; margin-bottom: 14px; }
   .p-block { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(28, 25, 23, 0.14); }
   .p-label { font-size: 10.5px; font-weight: 800; color: #78716c; margin-bottom: 4px; }
-  .p-text { font-size: 13px; line-height: 1.65; white-space: pre-line; }
+  .p-text { font-size: 13px; line-height: 1.7; white-space: pre-line; }
 
   #screen-game { display: none; flex-direction: column; height: 100dvh; width: 100%; max-width: 1120px; margin: 0 auto; background: var(--bg-obsidian); }
   .top-nav-bar { height: 54px; padding: 0 16px; background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
@@ -168,7 +177,6 @@
   .gallery-card { background: #161b22; border: 1px solid #262d37; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
   .phone-bottom-bar { padding: 8px 12px 4px; background: #090b0e; display: flex; gap: 6px; }
 
-  /* 카카오톡 방 목록 & 개별 대화창 */
   .kakao-room-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 11px; background: #161b22; border: 1px solid #262d37; border-radius: 10px; margin-bottom: 8px; cursor: pointer; transition: 0.15s; }
   .kakao-room-card:hover { border-color: #fee500; background: #1b222c; }
   .kakao-room-title { font-size: 12.5px; font-weight: 800; color: #f4f4f5; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -240,9 +248,27 @@
   <div class="letter-grid" id="envelope-grid"></div>
 </div>
 
+<!-- 1단계: 공통 사건 브리핑 모달 -->
+<div class="letter-backdrop" id="briefing-modal">
+  <div class="briefing-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span class="sub-kicker" id="briefing-code">CASE BRIEFING · STEP 1 / 2</span>
+      <span class="seal-stamp" style="margin:0;">사건 브리핑</span>
+    </div>
+    <h2 class="serif" id="briefing-title" style="font-size:22px; color:var(--champagne-bright); margin-bottom:14px; line-height:1.35;"></h2>
+    <div id="briefing-intro" style="font-size:13.5px; line-height:1.75; color:var(--text-main); background:rgba(226,192,125,0.06); border-left:3px solid var(--champagne); padding:12px 14px; border-radius:2px; white-space:pre-line;"></div>
+    <div class="briefing-grid" id="briefing-grid"></div>
+    <button style="width:100%; padding:13px; font-size:14px;" onclick="openMyLetterModal()">사건 파일 확인 완료 · 내 서신 열기 ➔</button>
+  </div>
+</div>
+
+<!-- 2단계: 내 기밀 서신 (상세 서사) 모달 -->
 <div class="letter-backdrop" id="letter-modal">
   <div class="parchment-modal">
-    <div class="seal-stamp">SECRET DOSSIER · 극비</div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div class="seal-stamp" style="margin:0;">SECRET DOSSIER · 극비</div>
+      <span style="font-size:10.5px; font-weight:800; color:#78716c; letter-spacing:1px;">STEP 2 / 2 · 본인 열람 전용</span>
+    </div>
     <div id="letter-body"></div>
     <button style="width:100%; margin-top:18px; background:#1c1917; color:#f3ede2;" onclick="enterInvestigation()">서신 숙지 완료 · 현장 입장</button>
   </div>
@@ -267,14 +293,14 @@
         <div class="manor-card gold-border">
           <div class="card-kicker"><span>기밀 인적사항 (본인 열람 전용)</span><span id="profile-alias" style="color:var(--champagne-bright);"></span></div>
           <div id="profile-role" style="font-size:15px; font-weight:900; margin-bottom:14px;"></div>
-          <div class="detail-row"><span class="detail-label">신분 및 과거사</span><div id="profile-past"></div></div>
-          <div class="detail-row"><span class="detail-label">피해자와의 관계 및 동기</span><div id="profile-motive"></div></div>
+          <div class="detail-row"><span class="detail-label">신분 및 과거사</span><div id="profile-past" style="white-space:pre-line;"></div></div>
+          <div class="detail-row"><span class="detail-label">피해자와의 관계 및 동기</span><div id="profile-motive" style="white-space:pre-line;"></div></div>
           <div class="detail-row"><span class="detail-label">당일 상세 알리바이 및 동선</span><div class="alibi-timeline" id="profile-alibi"></div></div>
           <div class="detail-row" id="profile-rp-wrap" style="display:none; background:rgba(226,192,125,0.08); padding:10px 12px; border-radius:3px; border:1px solid var(--border-hairline);">
-            <span class="detail-label" style="color:var(--champagne);">롤플레잉 가이드 (성격·말투·행동 지침)</span><div id="profile-rp" style="color:var(--champagne-bright);"></div>
+            <span class="detail-label" style="color:var(--champagne);">롤플레잉 가이드 (성격·말투·행동 지침)</span><div id="profile-rp" style="color:var(--champagne-bright); white-space:pre-line;"></div>
           </div>
           <div class="detail-row" style="margin-bottom:0; background:rgba(136,19,55,0.18); padding:12px; border-radius:3px; border:1px solid rgba(225,29,72,0.35);">
-            <span class="detail-label" style="color:#fda4af;">기밀 지령 / 숨기는 비밀</span><div id="profile-weakness" style="color:#ffe4e6;"></div>
+            <span class="detail-label" style="color:#fda4af;">기밀 지령 / 숨기는 비밀</span><div id="profile-weakness" style="color:#ffe4e6; white-space:pre-line;"></div>
           </div>
         </div>
       </div>
@@ -558,7 +584,6 @@ const MAP_PRESETS = {
 const TWO_STAGE_IDS = new Set([4, 5, 8, 9, 12, 19, 23, 24, 28, 29, 31]);
 
 const THEMES = [
-  // [현대 테마 (21종)]
   { id: 1, code: "t1", era: "현대", title: "블랙우드 대저택 유언장 살인사건", layout: "manor", scene: "2F 비밀 서재", victim: "강회장", roles: ["강비서", "김집사", "박사모", "이장남", "정주치", "최변호"] },
   { id: 2, code: "t2", era: "현대", title: "시베리아 횡단 특급열차 밀실 살인", layout: "train", scene: "특등석 라운지 칸", victim: "남궁장", roles: ["강기관", "권승무", "백보석", "송기자", "유외교", "한셰프"] },
   { id: 3, code: "t3", era: "현대", title: "심해 3,000m 해저기지 산소 차단 사건", layout: "radial", scene: "중앙 통제실", victim: "도소장", roles: ["고잠수", "문생물", "배통신", "안의무", "오엔지", "조투자"] },
@@ -580,30 +605,18 @@ const THEMES = [
   { id: 19, code: "t19", era: "현대", title: "방송국 생방송 뉴스 앵커 대기실 살인", layout: "manor", scene: "분장 대기실 + 스튜디오동 3곳", victim: "메인 앵커", roles: ["구분장", "김피디", "박기자", "서작가", "이국장", "최후배"] },
   { id: 20, code: "t20", era: "현대", title: "우주 정거장 아레스호 선장 에어록 살인", layout: "radial", scene: "중앙 도킹 모듈", victim: "선장", roles: ["강부선", "김관제", "박공학", "서과학", "이의료", "최항법"] },
   { id: 35, code: "t35", era: "현대", title: "심야 대형 서점·도서관 살인", layout: "train", scene: "고서(古書) 특별 열람실", victim: "관장", roles: ["강사서", "김번역", "박복원", "서교수", "이수집", "최경비"] },
-
-  // [조선시대 (2종)]
   { id: 21, code: "t21", era: "조선시대", title: "경복궁 별채 사약·밀서 살인사건", layout: "manor", scene: "내의원 약방", victim: "어전 신하", roles: ["강나인", "김의관", "박대감", "서호위", "이세자", "최상궁"] },
   { id: 30, code: "t30", era: "조선시대", title: "한양 최대 기방(명월관) 암행어사 독살", layout: "manor", scene: "후원 누각 별당", victim: "암행어사", roles: ["강기생", "김사또", "박이방", "서악공", "이포교", "최행수"] },
-
-  // [일제강점기 (2종)]
   { id: 22, code: "t22", era: "일제강점기", title: "1934 경성 반도호텔 밀실 살인", layout: "train", scene: "3층 특등 연회장", victim: "밀사", roles: ["강독립", "김가수", "박기자", "송기생", "윤친일", "최양장"] },
   { id: 31, code: "t31", era: "일제강점기", title: "1938 경성 영화촬영소 무성영화 감독 살인", layout: "manor", scene: "제1 필름 현상실 + 촬영소 3곳", victim: "무성영화 감독", roles: ["강여배", "김변사", "박촬영", "서작가", "이투자", "최조감"] },
-
-  // [1970년대 (2종)]
   { id: 23, code: "t23", era: "1970년대", title: "명동 통기타 음악다방 살인사건", layout: "manor", scene: "지하 음악다방 DJ 부스 + 다방/주변 3곳", victim: "사장", roles: ["강디제", "김작곡", "박가수", "서다방", "이형사", "최사채"] },
   { id: 32, code: "t32", era: "1970년대", title: "1974 부산항 밀수 창고 부두 살인사건", layout: "train", scene: "제3 보세 창고 사무실", victim: "밀수 두목", roles: ["강선장", "김세관", "박장부", "서다방", "이형사", "최건달"] },
-
-  // [1980년대 (2종)]
   { id: 24, code: "t24", era: "1980년대", title: "심야 라디오 방송국 · 출판사 살인", layout: "manor", scene: "제2 라디오 생방송 부스 + 방송국/출판사 3곳", victim: "편집장", roles: ["강아나", "김피디", "박학생", "서인쇄", "이작가", "최안기"] },
   { id: 33, code: "t33", era: "1980년대", title: "1986 명동 지하상가 양장점·금은방 살인", layout: "manor", scene: "금은방 안쪽 세공실", victim: "금은방 사장", roles: ["강재봉", "김세공", "박사모", "서전당", "이배달", "최단골"] },
-
-  // [1990년대 (4종)]
   { id: 25, code: "t25", era: "1990년대", title: "1997 압구정동 PC통신·비디오 대여점 살인", layout: "t25", scene: "카운터 안쪽 편집실", victim: "박사장", roles: ["강해커", "김오렌", "박연습", "서매니", "이만화", "최비디"] },
   { id: 27, code: "t27", era: "1990년대", title: "1995 신촌 대학가 하숙집·MT 살인사건", layout: "manor", scene: "2층 거실·응접실", victim: "하숙생", roles: ["강복학", "김하숙", "박과대", "서여대", "이편입", "최선배"] },
   { id: 28, code: "t28", era: "1990년대", title: "1996 홍대 지하 록카페·노래방 살인", layout: "manor", scene: "지하 메인 스테이지 대기실 + 록카페/노래방 3곳", victim: "클럽 대표", roles: ["강밴드", "김알바", "박디제", "서단골", "이매니", "최사장"] },
   { id: 29, code: "t29", era: "1990년대", title: "1998 IMF 직전 여의도 증권사 살인사건", layout: "manor", scene: "14층 VIP 트레이딩룸 + 사옥 3곳", victim: "지점장", roles: ["강펀드", "김과장", "박대리", "서사모", "이비서", "최감사"] },
-
-  // [근미래 (2종)]
   { id: 26, code: "t26", era: "근미래", title: "2079 네오서울 사이버펑크 지하 클리닉", layout: "radial", scene: "중앙 생체이식 수술실", victim: "원장", roles: ["강사이", "김브로", "박해커", "서안드", "이의체", "최요원"] },
   { id: 34, code: "t34", era: "근미래", title: "2088 화성 콜로니 제4돔 식량관리소 살인", layout: "radial", scene: "중앙 수경재배 통제실", victim: "소장", roles: ["강식물", "김보안", "박엔지", "서의무", "이보급", "최해커"] }
 ];
@@ -618,19 +631,23 @@ const WEAPON_CATALOG = [
 ];
 
 const T1_FIXED_CASE = {
+  victim: "강태호 (68세, 블랙우드 그룹 회장)",
+  deathTime: "12월 7일 21:45경",
+  discovery: "21:55, 강비서가 결재 서류를 들고 2F 비밀 서재 문을 열었다가 숨진 회장을 최초 발견.",
+  intro: "폭우가 쏟아지던 밤, 재계 거물 강태호 회장의 블랙우드 대저택. 내일 오전 전 재산의 향방이 걸린 새 유언장 공증과 함께, 그룹 내부의 비리 고발이 예고되어 있었습니다. 모두가 숨을 죽인 밤 9시 45분, 2층 비밀 서재에서 강회장이 싸늘한 주검으로 발견됩니다. 외부 침입 흔적은 전혀 없으며, 대저택 안에 있던 6명 중 한 명이 진범입니다.",
   culpritAlias: "정주치",
   trueWeapon: "유리 문진",
-  causeDesc: "우측 두개골 반구형 함몰 골절 및 급성 뇌출혈",
+  causeDesc: "우측 두개골 반구형 함몰 골절 및 급성 뇌출혈 (21:45경 사망 추정)",
   culpritMotive: "불법 임상·제약사 리베이트 장부가 강회장 손에 들어갔고, 내일 오전 09:00 검찰 고발장 접수를 막기 위해 범행.",
   safeCode: "0419",
   safeHint: "둘째의 기일.",
   roles: {
-    "강비서": { age: 31, isCulprit: false, phonePin: "7319", phoneHint: "자주 다루던 공증 번호.", past: "7년간 블랙우드 대저택과 그룹의 결재·비자금·일정을 총괄한 최측근 비서.", motive: "강회장에게 7년간의 노고를 배신당한 분노.", alibi: "• 21:05 ~ 21:20 : 1F 응접실\n• 21:33 ~ 21:40 : 2F 비밀 서재 언쟁", weakness: "21:33 서재 언쟁 중 유언장 사본 1장 빼돌림.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
-    "박사모": { age: 52, isCulprit: false, phonePin: "1104", phoneHint: "출국 편명/날짜.", past: "안주인.", motive: "지분 방어.", alibi: "• 21:22 ~ 21:35 : 통화", weakness: "서재 앞 목격.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
-    "이장남": { age: 34, isCulprit: false, phonePin: "0420", phoneHint: "날짜.", past: "장남.", motive: "채무.", alibi: "• 21:05 ~ 21:25 : 당구장", weakness: "송금 시도.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
-    "정주치": { age: 41, isCulprit: true, phonePin: "8824", phoneHint: "처방 코드.", past: "주치의.", motive: "리베이트 은폐.", alibi: "• 21:19 ~ 21:24 : 주방", weakness: "진범.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
-    "조셰프": { age: 38, isCulprit: false, phonePin: "1508", phoneHint: "연월.", past: "셰프.", motive: "원한.", alibi: "• 21:05 ~ 21:18 : 주방", weakness: "와인잔.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
-    "최변호": { age: 49, isCulprit: false, phonePin: "2026", phoneHint: "연도.", past: "변호사.", motive: "수수료.", alibi: "• 21:05 ~ 21:20 : 응접실", weakness: "사본 갈등.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } }
+    "강비서": { age: 31, isCulprit: false, phonePin: "7319", phoneHint: "자주 다루던 공증 번호.", past: "7년간 블랙우드 대저택과 그룹의 결재·비자금·일정을 총괄한 최측근 비서. 강회장의 모든 비밀을 알고 있었으나 최근 후계 구도에서 밀려났습니다.", motive: "강회장에게 7년간의 노고를 배신당한 분노.", alibi: "• 21:05 ~ 21:20 : 1F 응접실\n• 21:33 ~ 21:40 : 2F 비밀 서재 언쟁", rpTip: "차분하고 빈틈없는 비즈니스 말투를 사용하세요. 서재에서 언쟁한 사실이 들키면 유언장 수정 건으로 대화했을 뿐이라고 방어하세요.", weakness: "21:33 서재 언쟁 중 유언장 사본 1장 빼돌림.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
+    "박사모": { age: 52, isCulprit: false, phonePin: "1104", phoneHint: "출국 편명/날짜.", past: "강회장의 아내이자 블랙우드 대저택의 안주인. 겉으로는 우아하지만 남편의 재산 분할 계획에 극심한 불안감을 느껴왔습니다.", motive: "지분 방어 및 이혼 소송 대비.", alibi: "• 21:22 ~ 21:35 : 2F 침실에서 통화", rpTip: "기품 있고 단호한 말투를 쓰세요. 가족들이 의심하면 집안 어른으로서 불쾌감을 드러내며 정주치나 강비서 쪽으로 시선을 돌리세요.", weakness: "서재 앞을 지나던 누군가를 목격했지만 침묵함.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
+    "이장남": { age: 34, isCulprit: false, phonePin: "0420", phoneHint: "날짜.", past: "강회장의 장남. 무리한 해외 투자 실패로 막대한 개인 채무를 지고 있으며 아버지에게 손을 벌렸다가 거절당했습니다.", motive: "채무 변제를 위한 유산 상속.", alibi: "• 21:05 ~ 21:25 : 지하 당구장", rpTip: "조급하고 신경질적인 태도로 일관하세요. 돈 문제를 추궁받으면 일시적인 투자 손실일 뿐이라고 축소하세요.", weakness: "사건 직전 불법 송금을 시도한 기록이 있음.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
+    "정주치": { age: 41, isCulprit: true, phonePin: "8824", phoneHint: "처방 코드.", past: "강회장의 건강을 5년간 전담한 주치의. 겉으로는 온화한 명의처럼 보이지만, 뒤로는 H제약과 결탁해 불법 임상시험과 리베이트를 주도했습니다.", motive: "H제약 리베이트 및 불법 임상시험 장부가 강회장 금고에 들어갔고, 내일 오전 9시 검찰 고발을 막기 위해 살해했다.", alibi: "• 21:19 ~ 21:24 : 1F 주방\n• 21:25 ~ 21:41 : 2F 의무실\n• 21:42 ~ 21:51 : (주장) 의무실 휴식", rpTip: "차분하고 이성적인 존댓말을 사용하세요. 의학적 지식을 앞세워 사인을 다른 시각으로 유도하고, 궁지에 몰리면 유언장 때문에 갈등이 컸던 이장남이나 강비서에게 화살을 돌리세요.", weakness: "21:43 서재 문이 다시 열렸을 때 의료용 라텍스 장갑을 착용한 채 유리 문진으로 가격했다.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
+    "조셰프": { age: 38, isCulprit: false, phonePin: "1508", phoneHint: "연월.", past: "대저택의 전속 셰프. 과거 강회장의 갑질로 운영하던 레스토랑이 망한 원한을 품고 신분을 숨긴 채 들어왔습니다.", motive: "과거 사업 파탄에 대한 원한.", alibi: "• 21:05 ~ 21:18 : 1F 주방", rpTip: "묵묵하고 감정 표현이 적은 말투를 쓰세요. 주방 출입 기록을 캐물으면 음식 준비에만 집중했다고 대답하세요.", weakness: "서재로 올라간 와인잔을 회수하는 과정에서 지문을 남김.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } },
+    "최변호": { age: 49, isCulprit: false, phonePin: "2026", phoneHint: "연도.", past: "블랙우드 그룹의 고문 변호사. 유언장 작성과 그룹의 법적 리스크 관리를 전담하며 거액의 성공 보수를 기대해왔습니다.", motive: "수수료 갈등 및 비밀 계약 은폐.", alibi: "• 21:05 ~ 21:20 : 1F 응접실", rpTip: "논리적이고 법조인처럼 되묻는 화법을 쓰세요. 불리한 질문에는 '증거가 있습니까?'라며 반격하세요.", weakness: "유언장 사본을 두고 강비서와 갈등을 빚음.", phoneData: { calls: [], kakao: [], sms: [], notes: [], searches: [], gallery: [], bank: [], calendar: [] } }
   }
 };
 const T1_GUARD_LOG = `[블랙우드 대저택 경비실 야간 일지]\n21:43 서재 문 개방 / 21:50 폐쇄.`;
@@ -817,6 +834,17 @@ function renderLobby() {
 
 function getActiveTheme() { return THEMES[selectedThemeIdx] || THEMES[0]; }
 
+function getBriefingData(theme) {
+  const extCase = window.CASE_DATA && window.CASE_DATA[theme.code];
+  const isT1 = theme.id === 1;
+  return {
+    victim: (extCase && extCase.victim) ? extCase.victim : (isT1 ? T1_FIXED_CASE.victim : theme.victim),
+    deathTime: (extCase && extCase.deathTime) ? extCase.deathTime : (isT1 ? T1_FIXED_CASE.deathTime : "21:45경"),
+    discovery: (extCase && extCase.discovery) ? extCase.discovery : (isT1 ? T1_FIXED_CASE.discovery : `${theme.scene}에서 숨진 채 발견됨.`),
+    intro: (extCase && extCase.intro) ? extCase.intro : (isT1 ? T1_FIXED_CASE.intro : `${theme.title} 사건이 발생했습니다. 외부 침입 흔적은 없으며, 현장 안에 있던 용의자 중 한 명이 진범입니다.`)
+  };
+}
+
 function hostStartGame(forceNewTheme = false) {
   if (!isHost) return;
   if (forceNewTheme) {
@@ -834,9 +862,6 @@ function hostStartGame(forceNewTheme = false) {
   const extCase = window.CASE_DATA && window.CASE_DATA[theme.code];
   const roleNames = extCase && extCase.roles ? Object.keys(extCase.roles) : theme.roles;
 
-  // 1순위: isCulprit === true 인 캐릭터 직접 탐색
-  // 2순위: extCase.culpritAlias 매칭 탐색
-  // 3순위: theme.id === 1 기본값 확인
   let culpritName = null;
   if (extCase && extCase.roles) {
     culpritName = roleNames.find(name => extCase.roles[name] && extCase.roles[name].isCulprit === true) || null;
@@ -924,7 +949,6 @@ function hostStartGame(forceNewTheme = false) {
     };
   }
 
-  // 최종 안전장치: 어떤 경우에도 characterPool 내 진범이 0명이면 첫 번째 캐릭터를 진범으로 강제 지정
   if (!characterPool.some(c => c.isCulprit) && characterPool.length > 0) {
     const fallbackTarget = characterPool.find(c => c.alias === currentCase.culpritAlias) || characterPool[0];
     fallbackTarget.isCulprit = true;
@@ -976,22 +1000,24 @@ function pickEnvelope(chosenIdx) {
     hostConn.send({ type: 'PICK_ENVELOPE', idx: chosenIdx });
   }
 
+  // 1단계: 공통 사건 브리핑 채우고 먼저 띄우기
   const theme = getActiveTheme();
-  const extCase = window.CASE_DATA && window.CASE_DATA[theme.code];
-  const victimInfo = (extCase && extCase.victim) ? extCase.victim : theme.victim;
-  const deathTime = (extCase && extCase.deathTime) ? extCase.deathTime : "21:45경";
-  const discovery = (extCase && extCase.discovery) ? extCase.discovery : `${theme.scene}에서 숨진 채 발견됨.`;
-  const introSummary = (extCase && extCase.intro) ? extCase.intro : `${theme.title} 사건이 발생했습니다.`;
+  const brief = getBriefingData(theme);
+  document.getElementById('briefing-code').innerText = `CASE #${String(theme.id).padStart(2, '0')} · STEP 1 / 2`;
+  document.getElementById('briefing-title').innerText = theme.title;
+  document.getElementById('briefing-intro').innerText = brief.intro;
+  document.getElementById('briefing-grid').innerHTML = `
+    <div class="briefing-cell"><div class="briefing-cell-label">피해자 인적사항</div><div class="briefing-cell-val">${brief.victim}</div></div>
+    <div class="briefing-cell"><div class="briefing-cell-label">추정 사망 시각</div><div class="briefing-cell-val">${brief.deathTime}</div></div>
+    <div class="briefing-cell full"><div class="briefing-cell-label">최초 발견 경위</div><div class="briefing-cell-val">${brief.discovery}</div></div>
+    <div class="briefing-cell full"><div class="briefing-cell-label">사인 (감식 소견)</div><div class="briefing-cell-val">${currentCase.causeDesc}</div></div>
+  `;
 
+  // 2단계: 내 기밀 서신 미리 채워두기
   document.getElementById('letter-body').innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <div class="serif" style="font-size:20px; font-weight:900;">${me.alias} (${me.age}세)</div>
+      <div class="serif" style="font-size:21px; font-weight:900;">${me.alias} (${me.age}세)</div>
       <span style="padding:4px 10px; font-size:11px; font-weight:900; background:${me.isCulprit?'#881337':'#1c1917'}; color:#f3ede2;">${me.isCulprit ? '진범' : '용의자'}</span>
-    </div>
-    <div class="p-block" style="background:rgba(28,25,23,0.06); padding:11px 12px; border-radius:2px;">
-      <div class="p-label">사건 개요 및 피해자 브리핑 (공통)</div>
-      <div class="p-text" style="margin-bottom:8px;">${introSummary}</div>
-      <div class="p-text" style="font-size:12px; line-height:1.6;"><strong>• 피해자:</strong> ${victimInfo}\n<strong>• 추정 사망 시각:</strong> ${deathTime}\n<strong>• 발견 경위:</strong> ${discovery}\n<strong>• 사인:</strong> ${currentCase.causeDesc}</div>
     </div>
     <div class="p-block"><div class="p-label">신분 및 과거사</div><div class="p-text">${me.past}</div></div>
     <div class="p-block"><div class="p-label">피해자와의 관계 및 동기</div><div class="p-text">${me.motive}</div></div>
@@ -1002,6 +1028,12 @@ function pickEnvelope(chosenIdx) {
       <div class="p-text" style="color:#881337;">${me.weakness}</div>
     </div>
   `;
+
+  document.getElementById('briefing-modal').style.display = 'flex';
+}
+
+function openMyLetterModal() {
+  document.getElementById('briefing-modal').style.display = 'none';
   document.getElementById('letter-modal').style.display = 'flex';
 }
 
@@ -1017,6 +1049,7 @@ function checkAllPlayersPicked() {
 
 function enterInvestigation() {
   if (isHost) checkAllPlayersPicked();
+  document.getElementById('briefing-modal').style.display = 'none';
   document.getElementById('letter-modal').style.display = 'none';
   document.getElementById('screen-pick').style.display = 'none';
   document.getElementById('screen-game').style.display = 'flex';
@@ -1025,25 +1058,20 @@ function enterInvestigation() {
 
 function setupInvestigation() {
   const theme = getActiveTheme();
-  const extCase = window.CASE_DATA && window.CASE_DATA[theme.code];
+  const brief = getBriefingData(theme);
   const me = players.find(p => p.id === (peer ? peer.id : 'solo_me'));
   myClues = []; publicClues = []; activeClueFilter = "ALL";
   searchedObjects = {}; votesSubmitted = {}; unlockedPhones = {}; phoneFails = {}; lockFails = {}; showingSubmap = false;
   document.getElementById('chat-log').innerHTML = '';
   document.getElementById('personal-memo').value = '';
 
-  const victimInfo = (extCase && extCase.victim) ? extCase.victim : theme.victim;
-  const deathTime = (extCase && extCase.deathTime) ? extCase.deathTime : "21:45경";
-  const discovery = (extCase && extCase.discovery) ? extCase.discovery : `${theme.scene}에서 숨진 채 발견됨.`;
-  const introText = (extCase && extCase.intro) ? extCase.intro : "";
-
   document.getElementById('case-title-header').innerText = theme.title;
   document.getElementById('case-code-badge').innerText = `CASE #${String(theme.id).padStart(2, '0')}`;
   document.getElementById('case-desc').innerHTML = `
-    ${introText ? `<div style="margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border-hairline); color:var(--champagne-bright); white-space:pre-line;">${introText}</div>` : ""}
-    <strong>• 피해자:</strong> ${victimInfo}<br>
-    <strong>• 추정 사망 시각:</strong> ${deathTime}<br>
-    <strong>• 발견 경위:</strong> ${discovery}<br>
+    <div style="margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border-hairline); color:var(--champagne-bright); white-space:pre-line;">${brief.intro}</div>
+    <strong>• 피해자:</strong> ${brief.victim}<br>
+    <strong>• 추정 사망 시각:</strong> ${brief.deathTime}<br>
+    <strong>• 발견 경위:</strong> ${brief.discovery}<br>
     <strong>• 사인:</strong> ${currentCase.causeDesc}
   `;
 
