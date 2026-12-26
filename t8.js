@@ -1,260 +1,215 @@
 window.CASE_DATA = window.CASE_DATA || {};
 
 window.CASE_DATA["t8"] = {
+  id: 8,
+  code: "t8",
+  title: "K-POP 대형 기획사 연습생 데뷔조 살인",
+  victim: "손프로 (42세, 스텔라 엔터테인먼트 총괄 프로듀서)",
+  deathTime: "12월 7일 21:45경",
+  discovery: "21:55, 한매니(로드 매니저)가 내일 쇼케이스 동선 보고서를 들고 B1 메인 녹음실 문을 열었다가 쓰러져 숨진 손프로를 최초 발견.",
+  intro: "내일 오전 전 세계 동시 생중계되는 초대형 보이/걸그룹 데뷔 쇼케이스 전야.\n스텔라 엔터테인먼트 지하 1층 메인 녹음실에서 총괄 프로듀서 손프로가 싸늘한 주검으로 발견됩니다.\n데뷔조 최종 명단 발표와 함께 음원 사재기·표절 의혹 감사가 예고된 밤이었습니다.\n외부 출입이 통제된 사옥 안에 있던 6명 중 한 명이 진범입니다.",
   culpritAlias: "박작곡",
-  trueWeapon: "고급 과도",
-  causeDesc: "좌측 흉부 자창(깊이 9cm) 및 실혈사 (21:45경 사망 추정)",
-  culpritMotive: "데뷔조 트랙 표절·정산 누락 장부가 손프로 금고에 들어갔고, 내일 오전 공정위·언론 제보를 막기 위해 범행.",
-  safeCode: "0808",
-  safeHint: "데뷔조 쇼케이스 날짜 (MMDD).",
+  trueWeapon: "황금 트로피",
+  causeDesc: "우측 측두부 사각 모서리 함몰 골절 및 급성 뇌출혈 (21:45경 사망 추정)",
+  culpritMotive: "데뷔 타이틀곡이 해외 인디 곡을 무단 표절한 사실과 고스트 라이터 착취 증거가 손프로 손에 들어갔고, 내일 오전 전 세계 발표 직전 퇴출·고소당하는 것을 막기 위해 범행.",
+  safeCode: "1208",
+  safeHint: "데뷔 쇼케이스 날짜.",
 
   sceneObjects: {
     "sc_b1": {
-      clue: { ownerGroup: "현장", tier: 3, iconKey: "letter", type: "a4", title: "B1 녹음실 출입·보안 로그", photoUrl: "./clues/펼쳐진노트.png",
-        text: "[사옥 B1 메인 녹음실 로그 - 12월 7일]\n21:06 강보컬·김센터 보컬 가이드 녹음 종료.\n21:20 서안무 안무실 이동.\n21:33 박작곡 B1 녹음실 입실 (손프로와 언쟁).\n21:40 박작곡 퇴실.\n21:44 녹음실 카드키 재접촉 (제작팀 공용키).\n21:51 부스 조명 소등 및 잠금.\n22:00 한매니 확인 중 시신 발견." }
-    },
-    "sc_chair": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "엔지니어 의자 밑 악보 조각",
-        text: "믹싱 콘솔 옆에서 회수된 찢어진 악보 시트 조각. '0808-MASTER-SPLIT' 표기." }
-    },
-    "sc_curtain_l": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "receipt", type: "receipt", title: "스튜디오 소독 스프레이 영수증",
-        text: "당일 14:25 오디오몰 배송 완료 전표. 주문자: 박작곡." }
-    },
-    "sc_fireplace": {
-      clue: { ownerGroup: "현장", tier: 3, iconKey: "weapon", type: "weapon", title: "고급 과도 (랙 뒤 은닉)", photoUrl: "./weapons/고급 과도.png",
-        text: "녹음실 아웃보드 랙 뒤에서 발견된 고급 과도. 알코올 닦음 흔적이 있으나 핸들 틈새에 혈흔 반응 양성." }
-    },
-    "sc_shelf": {
-      clue: { ownerGroup: "현장", tier: 1, iconKey: "letter", type: "a4", title: "제작팀 공용키 관리대장",
-        text: "21:44 B1 녹음실 공용 카드키 재태깅 기록. 반납 서명 공란." }
-    },
-    "sc_clock": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "부스 타임코드 정지",
-        text: "녹음실 메인 DAW 세션이 강제 종료된 시각 21:46." }
-    },
-    "sc_rug": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "바닥 알코올 얼룩 흔적",
-        text: "아웃보드 랙 앞에서 출입문까지 이어진 알코올 클리너 방울과 극세사 보풀." }
+      clue: {
+        ownerGroup: "현장",
+        tier: 3,
+        iconKey: "letter",
+        type: "a4",
+        title: "사옥 B1 출입 카드 로그",
+        photoUrl: "./clues/펼쳐진노트.png",
+        text: "[스텔라 엔터테인먼트 B1 메인 녹음실 보안 로그 - 12월 7일]\n\n• 21:00 - 사옥 외부 출입구 전체 야간 잠금.\n• 21:14 - 김센터, B1 메인 녹음실 출입 후 21:20 퇴장.\n• 21:27 - 메인 녹음실 도어락 해제 (강보컬 출입, 21:33 퇴장)\n• 21:41 - 메인 녹음실 도어락 해제 (출입자 미상, 21:48 퇴장)\n• 21:49 - B1 화장실 세면대 배수 및 손 건조기 작동.\n• 21:55 - 한매니, 쇼케이스 보고서 전달 중 시신 최초 발견."
+      }
     },
     "sc_blood": {
-      isActionSpot: true, actionTitle: "시신 정밀 감식", actionDesc: "확인할 항목을 선택하십시오.",
+      isActionSpot: true,
+      actionTitle: "시신 감식",
+      actionDesc: "어느 부위를 정밀 감식하시겠습니까?",
       choices: [
-        { label: "좌측 흉부 자창 확인", clue: { ownerGroup: "현장", tier: 3, iconKey: "weapon", type: "a4", title: "검시 소견서",
-          text: "• 사망 추정 시각: 21:44 ~ 21:50\n• 직접 사인: 좌측 흉부 자창(깊이 9cm) 실혈사\n• 특이사항: 단면이 매끄러운 단일 칼날 궤적." } },
-        { label: "손목 및 옷소매 확인", clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "소매 끝 섬유 흔적",
-          text: "검은색 후드집업 보풀과 알코올 스왑 냄새 잔존." } }
+        {
+          label: "두부 상처 확인",
+          clue: {
+            ownerGroup: "현장",
+            tier: 3,
+            iconKey: "letter",
+            type: "a4",
+            title: "두부 감식 소견서",
+            text: "우측 측두부에 날카로운 사각 받침대(황금 트로피 추정)로 강하게 가격당한 함몰 골절이 확인됨.\n뒤에서 기습 가격당한 것으로 보이며, 사망 시각은 21:43 ~ 21:46경."
+          }
+        },
+        {
+          label: "피해자 옷깃·손 확인",
+          clue: {
+            ownerGroup: "현장",
+            tier: 2,
+            iconKey: "item",
+            type: "item",
+            title: "부러진 기타 피크 조각",
+            text: "손프로의 소매 안쪽에서 이니셜 'P'가 각인된 검은색 커스텀 기타 피크 조각이 발견되었다."
+          }
+        }
       ]
     },
-    "sc_ink": {
-      clue: { ownerGroup: "현장", tier: 2, iconKey: "item", title: "피해자 만년필 및 메모지",
-        text: "찢어진 메모지: '12/08 09:00 정산서 제출 — 0808 금고 트랙 지분 원본'" }
-    },
     "sc_b4": {
-      isLocked: true, unlockCode: "0808", lockHint: "쇼케이스 날짜 4자리.",
-      clue: { ownerGroup: "현장", tier: 3, iconKey: "letter", type: "a4", title: "금고 서류 - 저작권·정산 원장",
-        text: "[내일 09:00 제출 예정 문건]\n• 박작곡 명의 트랙 지분 조작 내역\n• 윤대표 외부 투자금 이체 기록" }
+      isLocked: true,
+      unlockCode: "1208",
+      lockHint: "데뷔 쇼케이스 날짜 (4자리).",
+      clue: {
+        ownerGroup: "현장",
+        tier: 3,
+        iconKey: "letter",
+        type: "a4",
+        title: "금고 속 표절 감사 보고서",
+        text: "[긴급 법무·감사 보고 - 내일 오전 09:00 발표 예정]\n\n• 대상자: 박작곡 (메인 타이틀곡 작곡가)\n• 내용: 데뷔 타이틀곡 멜로디의 85%가 해외 무명 아티스트 곡을 무단 표절한 것으로 판명. 또한 신인 작곡가 3명의 저작권을 가로챈 녹취록 확보. 계약 해지 및 손해배상 청구 예정."
+      }
     }
   },
 
   roles: {
     "강보컬": {
-      age: 21, isCulprit: false, phonePin: "1122", phoneHint: "보컬 파트 배정 코드.",
-      past: "데뷔조 메인 보컬 연습생.",
-      motive: "파트 축소와 데모 교체 통보로 불만이 컸다.",
-      alibi: "• 21:06 ~ 21:30 : 2층 보컬 연습실\n• 21:31 ~ 21:55 : 휴게실",
-      weakness: "녹음실 데모 파일을 외부 클라우드에 백업했다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "강보컬", tier: 1, iconKey: "item", title: "보컬 파트 배정표", text: "파트 코드 1122." } },
-        "rm_pillow": { clue: { ownerGroup: "강보컬", tier: 1, iconKey: "item", title: "인이어 케이스", text: "커스텀 몰드 제작 완료." } },
-        "rm_underbed": { clue: { ownerGroup: "강보컬", tier: 2, iconKey: "item", title: "백업 가이드 USB", text: "원본 WAV 파일 보관." } },
-        "rm_d1": { clue: { ownerGroup: "강보컬", tier: 1, iconKey: "item", title: "김센터 통화 메모", text: "21:14 데모 교체 불만 통화." } },
-        "rm_d2": { clue: { ownerGroup: "강보컬", tier: 1, iconKey: "item", title: "레슨비 정산서", text: "12/01 45만 원 출금." } },
-        "rm_trash": { clue: { ownerGroup: "강보컬", tier: 1, iconKey: "item", title: "찢어진 가사지", text: "파트 축소 수정 흔적." } },
-        "rm_coat": { clue: { ownerGroup: "강보컬", tier: 1, iconKey: "item", title: "연습실 출입증", text: "2층 보컬실 전담." } },
-        "rm_c_btm": { clue: { ownerGroup: "강보컬", tier: 1, iconKey: "item", title: "쇼케이스 일정표", text: "0808 데뷔 예정." } },
-        "rm_c_top": { clue: { ownerGroup: "강보컬", tier: 1, iconKey: "item", title: "계약 분쟁 상담 메모", text: "법률구조공단 번호." } }
-      },
+      age: 20,
+      isCulprit: false,
+      phonePin: "0505",
+      phoneHint: "오디션 합격일.",
+      past: "데뷔조 메인 보컬 확정자입니다.\n성대 결절이 악화되어 오늘 밤 손프로에게 타이틀곡 키(Key)를 낮춰달라고 사정했으나 거절당했습니다.",
+      motive: "무리한 라이브 강요로 인한 성대 손상 및 데뷔 무산 위기.",
+      alibi: "• 21:00 ~ 21:26 : 2층 보컬 연습실\n• 21:27 ~ 21:33 : B1 메인 녹음실에서 손프로와 언쟁\n• 21:34 ~ 21:55 : 2층 연습실 복귀 후 목 관리",
+      rpTip: "절박하고 예민한 아이돌 연습생 말투를 쓰세요.\n21:27 녹음실 방문 기록이 나오면 '키 조정해 달라고 울면서 빌고 나왔지, 내가 프로듀서님을 왜 해치냐'고 억울해하세요.",
+      weakness: "언쟁 중 녹음실에 놓여 있던 최종 큐시트를 찢어버렸습니다.",
       phoneData: {
-        calls: [{ name: "김센터", type: "수신", duration: "01:28", time: "21:14" }],
-        kakao: [
-          { room: "김센터", roomType: "dm", msgs: [{ sender: "김센터", time: "21:10", text: "0808 타이틀 데모 또 바뀐대." }, { sender: "강보컬", time: "21:12", text: "손프로님 금고에 원본 있다던데." }] },
-          { room: "데뷔조 단톡", roomType: "group", msgs: [{ sender: "한매니", time: "19:30", text: "22시 이후 B1 출입 금지입니다." }, { sender: "서안무", time: "19:35", text: "안무 영상 업로드 완료." }] },
-          { room: "보컬레슨 알림", roomType: "ad", msgs: [{ sender: "사운드랩", time: "13:15", text: "[광고] 인이어 커스텀 몰드 할인 (1122)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "17:05", linkTitle: "가이드 보컬 WAV 백업 링크", linkUrl: "https://archive.local/kpop/vocal-1122" }] }
-        ],
-        sms: [{ from: "매니저", time: "21:58", text: "숙소 대기." }],
-        notes: [{ title: "연습 메모", body: "• 1122\n• 0808 쇼케이스" }],
-        searches: [{ query: "연습생 계약 분쟁 상담", time: "20:20" }],
-        gallery: [{ title: "가사지", desc: "수정 표시된 파트." }],
-        bank: [{ label: "레슨비 정산", date: "12/01", amt: "-450,000", type: "out" }],
-        calendar: [{ date: "12/08", title: "데뷔조 평가" }]
+        calls: [],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "합격일", body: "05/05 연습생 입사." }],
+        searches: [{ query: "성대결절 응급 스테로이드 부작용", time: "20:20" }],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     },
 
     "김센터": {
-      age: 20, isCulprit: false, phonePin: "0717", phoneHint: "팬카페 창단일.",
-      past: "데뷔조 센터 연습생.",
-      motive: "센터 교체설로 극심한 압박을 받았다.",
-      alibi: "• 21:06 ~ 21:55 : 3층 댄스홀",
-      weakness: "손프로에게 항의 문자를 보낸 사실이 있다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "김센터", tier: 1, iconKey: "item", title: "팬카페 창단 기념액자", text: "0717." } },
-        "rm_pillow": { clue: { ownerGroup: "김센터", tier: 1, iconKey: "item", title: "헤어 피스 예약표", text: "쇼케이스 스타일링." } },
-        "rm_underbed": { clue: { ownerGroup: "김센터", tier: 2, iconKey: "item", title: "정산 내역 열람 요청서", text: "트레이니 수익 분배 문의." } },
-        "rm_d1": { clue: { ownerGroup: "김센터", tier: 1, iconKey: "item", title: "한매니 통화 메모", text: "21:45 댄스홀 대기 확인." } },
-        "rm_d2": { clue: { ownerGroup: "김센터", tier: 1, iconKey: "item", title: "손프로 문자 기록", text: "20:50 내일 다시 부르자." } },
-        "rm_trash": { clue: { ownerGroup: "김센터", tier: 1, iconKey: "item", title: "식대 영수증", text: "12/06 32,000원." } },
-        "rm_coat": { clue: { ownerGroup: "김센터", tier: 1, iconKey: "item", title: "무대 의상 피팅표", text: "0808 컨셉." } },
-        "rm_c_btm": { clue: { ownerGroup: "김센터", tier: 1, iconKey: "item", title: "댄스홀 스케줄", text: "12/08 안무 리허설." } },
-        "rm_c_top": { clue: { ownerGroup: "김센터", tier: 1, iconKey: "item", title: "교체설 메모", text: "불공정 정산 신고 절차." } }
-      },
+      age: 19,
+      isCulprit: false,
+      phonePin: "1111",
+      phoneHint: "센터 번호.",
+      past: "데뷔조의 비주얼 센터이자 인기 연습생입니다.\n최근 손프로가 자신을 센터 자리에서 내리고 다른 멤버로 교체하려 한다는 소문을 듣고 오늘 밤 가장 먼저 녹음실을 찾았습니다.",
+      motive: "센터 교체 통보 및 분량 삭제에 대한 분노.",
+      alibi: "• 21:00 ~ 21:13 : 3층 안무 연습실\n• 21:14 ~ 21:20 : B1 메인 녹음실 방문\n• 21:21 ~ 21:55 : 3층 연습실에서 혼자 거울 보며 연습",
+      rpTip: "자존심이 강하고 도도한 말투를 사용하세요.\n21:14 기록이 나오면 '내 자리 건드리지 말라고 말만 하고 6분 만에 나왔다'며 당당하게 받아치세요.",
+      weakness: "녹음실에서 나올 때 B1 복도 끝에서 검은 후드를 쓴 박작곡이 초조하게 서성이는 걸 봤습니다.",
       phoneData: {
-        calls: [{ name: "한매니", type: "발신", duration: "00:54", time: "21:45" }],
-        kakao: [
-          { room: "김센터", roomType: "dm", msgs: [{ sender: "김센터", time: "21:10", text: "0808 타이틀 데모 또 바뀐대." }, { sender: "강보컬", time: "21:12", text: "손프로님 금고에 원본 있다던데." }] },
-          { room: "스타일링 알림", roomType: "ad", msgs: [{ sender: "뷰티샵", time: "12:10", text: "[광고] 쇼케이스 헤어 피스 예약 (0717)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "15:40", linkTitle: "트레이니 정산 내역 열람 요청", linkUrl: "https://archive.local/kpop/split-0717" }] }
-        ],
-        sms: [{ from: "손프로", time: "20:50", text: "내일 다시 부르자." }],
-        notes: [{ title: "스케줄", body: "• 0717\n• 댄스홀 연습" }],
-        searches: [{ query: "기획사 불공정 정산 신고", time: "19:50" }],
-        gallery: [{ title: "의상 피팅", desc: "0808 컨셉." }],
-        bank: [{ label: "식대", date: "12/06", amt: "-32,000", type: "out" }],
-        calendar: [{ date: "12/08", title: "안무 리허설" }]
+        calls: [],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "목표", body: "1111 무조건 센터 사수." }],
+        searches: [],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     },
 
     "박작곡": {
-      age: 35, isCulprit: true, phonePin: "0808", phoneHint: "쇼케이스 날짜 (MMDD).",
-      past: "기획사 수석 프로듀서 겸 작곡가.",
-      motive: "해외 트랙 표절 및 저작권료 편취 장부가 내일 오전 공개될 위기에 처하자 범행했다.",
-      alibi: "• 21:33 ~ 21:40 : B1 녹음실\n• 21:41 ~ 21:55 : (주장) 4층 작업실",
-      weakness: "제작팀 공용키로 21:44 녹음실에 재진입해 고급 과도로 손프로를 찔렀다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "박작곡", tier: 2, iconKey: "item", title: "0808 큐시트 사본", text: "트랙 지분 수정 흔적." } },
-        "rm_pillow": { clue: { ownerGroup: "박작곡", tier: 1, iconKey: "item", title: "표절 이의제기 문자", text: "20:30 퍼블리싱 발송." } },
-        "rm_underbed": { clue: { ownerGroup: "박작곡", tier: 3, iconKey: "item", title: "알코올 묻은 극세사 천", text: "고급 과도 칼날을 닦아낸 흔적과 미세 혈흔." } },
-        "rm_d1": { clue: { ownerGroup: "박작곡", tier: 3, iconKey: "item", title: "제작팀 공용 카드키", text: "21:44 B1 녹음실 재태깅 기록이 남은 공용키." } },
-        "rm_d2": { clue: { ownerGroup: "박작곡", tier: 2, iconKey: "receipt", type: "receipt", title: "트랙 선급금 입금표", text: "11/28 3,800만 원 개인 계좌 입금." } },
-        "rm_trash": { clue: { ownerGroup: "박작곡", tier: 2, iconKey: "item", title: "찢어진 정정 계약서", text: "저작권 지분 조작 내역." } },
-        "rm_coat": { clue: { ownerGroup: "박작곡", tier: 2, iconKey: "item", title: "검은색 후드집업 소매", text: "알코올 클리너 냄새와 녹음실 보풀." } },
-        "rm_c_btm": { clue: { ownerGroup: "박작곡", tier: 1, iconKey: "item", title: "정산서 제출 통지", text: "12/08 09:00 예정." } },
-        "rm_c_top": { clue: { ownerGroup: "박작곡", tier: 1, iconKey: "item", title: "금고 코드 쪽지", text: "0808." } }
-      },
+      age: 31,
+      isCulprit: true,
+      phonePin: "0885",
+      phoneHint: "표절 판정 수치/코드.",
+      past: "히트곡 메이커로 불리는 메인 작곡가입니다.\n겉으로는 천재 프로듀서처럼 행동하지만, 사실 이번 데뷔 타이틀곡을 해외 무명 아티스트 곡에서 표절하고 신인 작곡가들의 곡을 가로챘습니다.\n손프로가 이 증거를 모두 확보해 내일 오전 계약 해지 및 소송을 예고하자 범행을 결심했습니다.",
+      motive: "데뷔 타이틀곡이 해외 인디 곡을 무단 표절한 사실과 고스트 라이터 착취 증거가 손프로 손에 들어갔고, 내일 오전 전 세계 발표 직전 퇴출·고소당하는 것을 막기 위해 범행.",
+      alibi: "• 21:00 ~ 21:25 : B1 개인 작업실(B룸)\n• 21:26 ~ 21:40 : 1층 자판기 및 흡연 구역\n• 21:41 ~ 21:49 : (주장) B1 화장실 및 개인 작업실",
+      rpTip: "까칠하고 예술가인 척하는 말투를 쓰세요.\n기타 피크 조각 얘기가 나오면 '회사에 이니셜 P 쓰는 사람이 어디 나뿐이냐'며 잡아떼고, 녹음실에 다녀간 김센터와 강보컬에게 화살을 돌리세요.",
+      weakness: "21:41 메인 녹음실에 들어가 황금 트로피로 손프로를 가격했습니다. 현장에 떨어진 자신의 커스텀 기타 피크 조각과 금고 속 감사 보고서가 결정적 약점입니다.",
       phoneData: {
-        calls: [{ name: "윤대표", type: "수신", duration: "02:05", time: "21:18" }, { name: "손프로", type: "발신", duration: "00:31", time: "21:29" }],
+        calls: [{ name: "손프로", type: "수신", duration: "01:10", time: "21:02" }],
         kakao: [
-          { room: "윤대표", roomType: "dm", msgs: [{ sender: "윤대표", time: "21:15", text: "0808 금고 정산서 내일 9시에 넘긴다며. 너 지분 문제야." }, { sender: "박작곡", time: "21:17", text: "지금 B1 내려가서 얘기해 보겠습니다." }] },
-          { room: "데뷔조 단톡", roomType: "group", msgs: [{ sender: "한매니", time: "19:30", text: "22시 이후 B1 출입 금지입니다." }] },
-          { room: "음향기기 알림", roomType: "ad", msgs: [{ sender: "오디오몰", time: "14:25", text: "[광고] 스튜디오 소독 스프레이·클리너 (0808)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "20:05", linkTitle: "저작권 지분 정정 계약서 링크", linkUrl: "https://archive.local/kpop/royalty-0808" }] }
+          {
+            room: "손프로",
+            roomType: "dm",
+            msgs: [
+              { sender: "손프로", time: "20:35", text: "해외 원곡자 측과 연락 닿았다. 표절률 85%, 내일 오전 9시 법무팀 통해 공식 발표하겠다." },
+              { sender: "박작곡", time: "20:38", text: "형님, 제발 한 번만 살려주십시오. 지금 녹음실로 가겠습니다." }
+            ]
+          }
         ],
-        sms: [{ from: "퍼블리싱", time: "20:30", text: "표절 이의제기 접수됨." }],
-        notes: [{ title: "마스터 메모", body: "• 금고: 0808\n• 공용키 회수 확인" }],
-        searches: [{ query: "저작권법 위반 친고죄 여부", time: "21:16" }],
-        gallery: [{ title: "큐시트", desc: "0808 트랙리스트." }],
-        bank: [{ label: "트랙 선급금", date: "11/28", amt: "+38,000,000", type: "in" }],
-        calendar: [{ date: "12/08 09:00", title: "정산서 제출 예정" }]
+        sms: [],
+        notes: [{ title: "정리", body: "1208 금고 보고서 원본 회수." }],
+        searches: [{ query: "음원 표절 저작권법 형사 처벌", time: "21:51" }],
+        gallery: [],
+        bank: [{ label: "저작권료 선입금", date: "11/28", amt: "+45,000,000원", type: "in" }],
+        calendar: [{ date: "12/08 09:00", title: "표절 감사 발표 (저지 필수)" }]
       }
     },
 
     "서안무": {
-      age: 32, isCulprit: false, phonePin: "6401", phoneHint: "안무팀 코드.",
-      past: "데뷔조 전담 안무가.",
-      motive: "안무 크레딧 누락으로 갈등을 겪었다.",
-      alibi: "• 21:00 ~ 21:55 : 3층 댄스홀",
-      weakness: "B1 복도에서 박작곡의 발소리를 들었다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "서안무", tier: 1, iconKey: "item", title: "안무팀 코드표", text: "6401." } },
-        "rm_pillow": { clue: { ownerGroup: "서안무", tier: 1, iconKey: "item", title: "포메이션 콘티", text: "0808 타이틀 안무." } },
-        "rm_underbed": { clue: { ownerGroup: "서안무", tier: 2, iconKey: "item", title: "크레딧 누락 항의서", text: "손해배상 검토 메모." } },
-        "rm_d1": { clue: { ownerGroup: "서안무", tier: 1, iconKey: "item", title: "한매니 통화 메모", text: "21:50 통화 기록." } },
-        "rm_d2": { clue: { ownerGroup: "서안무", tier: 1, iconKey: "item", title: "안무비 입금표", text: "12/03 540만 원." } },
-        "rm_trash": { clue: { ownerGroup: "서안무", tier: 1, iconKey: "item", title: "찢어진 동선 메모", text: "20:10 조수 수정본." } },
-        "rm_coat": { clue: { ownerGroup: "서안무", tier: 1, iconKey: "item", title: "연습용 운동화", text: "특이 얼룩 없음." } },
-        "rm_c_btm": { clue: { ownerGroup: "서안무", tier: 1, iconKey: "item", title: "촬영 테스트 일정", text: "12/09 예정." } },
-        "rm_c_top": { clue: { ownerGroup: "서안무", tier: 1, iconKey: "item", title: "저작권 등록 안내", text: "안무 등록 절차." } }
-      },
+      age: 29,
+      isCulprit: false,
+      phonePin: "0404",
+      phoneHint: "안무 동선 코드.",
+      past: "그룹의 퍼포먼스를 총괄하는 메인 안무가입니다.\n손프로와 안무 저작권료 정산 문제로 최근 심한 갈등을 빚었습니다.",
+      motive: "안무 시안 도용 및 정산금 미지급.",
+      alibi: "• 21:00 ~ 21:55 : 3층 안무 연습실에서 조명·카메라 동선 체크",
+      rpTip: "쿨하고 직설적인 댄서 말투를 쓰세요.\n돈 얘기가 나오면 '짜증 나긴 했지만 3층에서 한 발짝도 안 내려갔다'고 단호히 선을 그으세요.",
+      weakness: "최근 자신의 안무가 타 기획사로 유출될 뻔한 일로 예민해 있었습니다.",
       phoneData: {
-        calls: [{ name: "한매니", type: "수신", duration: "01:02", time: "21:50" }],
-        kakao: [
-          { room: "데뷔조 단톡", roomType: "group", msgs: [{ sender: "한매니", time: "19:30", text: "22시 이후 B1 출입 금지입니다." }, { sender: "서안무", time: "19:35", text: "안무 영상 업로드 완료." }] },
-          { room: "댄스웨어 알림", roomType: "ad", msgs: [{ sender: "무브샵", time: "11:40", text: "[광고] 연습실 바닥 보호 매트 (6401)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "16:20", linkTitle: "안무 저작권 등록 절차", linkUrl: "https://archive.local/kpop/choreo-6401" }] }
-        ],
-        sms: [{ from: "조수", time: "20:10", text: "동선 수정본 완료." }],
-        notes: [{ title: "동선 메모", body: "• 6401\n• 21:20 이동" }],
-        searches: [{ query: "크레딧 누락 손해배상", time: "20:40" }],
-        gallery: [{ title: "콘티", desc: "0808 포메이션." }],
-        bank: [{ label: "안무비", date: "12/03", amt: "+5,400,000", type: "in" }],
-        calendar: [{ date: "12/09", title: "촬영 테스트" }]
+        calls: [],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "동선", body: "04/04 리허설." }],
+        searches: [],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     },
 
     "윤대표": {
-      age: 47, isCulprit: false, phonePin: "9100", phoneHint: "법인 설립 코드.",
-      past: "대형 기획사 대표.",
-      motive: "투자자 감사 직전 정산 누락이 드러나면 상장 심사가 흔들린다.",
-      alibi: "• 21:00 ~ 21:55 : 5층 대표실",
-      weakness: "박작곡에게 금고 사정을 미리 알렸다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "윤대표", tier: 1, iconKey: "item", title: "법인 설립 코드패", text: "9100." } },
-        "rm_pillow": { clue: { ownerGroup: "윤대표", tier: 1, iconKey: "item", title: "IR 감사 체크리스트", text: "12/08 09:00 원장 열람." } },
-        "rm_underbed": { clue: { ownerGroup: "윤대표", tier: 2, iconKey: "item", title: "투자 계약서 사본", text: "시리즈B 조건 명시." } },
-        "rm_d1": { clue: { ownerGroup: "윤대표", tier: 1, iconKey: "item", title: "박작곡 통화 메모", text: "21:18 통화 — 0808 금고 정산서 언급." } },
-        "rm_d2": { clue: { ownerGroup: "윤대표", tier: 1, iconKey: "item", title: "법인 이체 내역", text: "12/01 2,500만 원 출금." } },
-        "rm_trash": { clue: { ownerGroup: "윤대표", tier: 1, iconKey: "item", title: "구겨진 보고서", text: "상장 심사 대응 초안." } },
-        "rm_coat": { clue: { ownerGroup: "윤대표", tier: 1, iconKey: "item", title: "대표실 명함철", text: "투자자 연락처." } },
-        "rm_c_btm": { clue: { ownerGroup: "윤대표", tier: 1, iconKey: "item", title: "금고 코드 메모", text: "0808." } },
-        "rm_c_top": { clue: "엔터 분식회계 처벌 요약", ownerGroup: "윤대표", tier: 1, iconKey: "item", title: "법률 자문 메모", text: "상장 심사 리스크." }
-      },
+      age: 48,
+      isCulprit: false,
+      phonePin: "1208",
+      phoneHint: "데뷔 쇼케이스 날짜.",
+      past: "스텔라 엔터테인먼트의 대표이사입니다.\n사옥 전체의 예산과 상장 일정을 총괄하며, 손프로의 독단적인 표절 폭로가 회사 주가에 미칠 악영향을 극도로 우려하고 있습니다.",
+      motive: "쇼케이스 직전 스캔들 폭로 시 회사 상장 무산 위기.",
+      alibi: "• 21:00 ~ 21:45 : 5층 대표이사 집무실에서 투자사 통화\n• 21:46 ~ 21:55 : 5층 엘리베이터 앞 대기",
+      rpTip: "묵직하고 냉정한 경영자 말투를 사용하세요.\n회사 이미지가 중요하다며 조용히 진범을 잡자고 유도하고, 박작곡의 표절 혐의를 은근히 부각하세요.",
+      weakness: "손프로의 금고 비밀번호(1208)를 이미 알고 있었습니다.",
       phoneData: {
-        calls: [{ name: "박작곡", type: "발신", duration: "02:05", time: "21:18" }],
-        kakao: [
-          { room: "윤대표", roomType: "dm", msgs: [{ sender: "윤대표", time: "21:15", text: "0808 금고 정산서 내일 9시에 넘긴다며. 너 지분 문제야." }, { sender: "박작곡", time: "21:17", text: "지금 B1 내려가서 얘기해 보겠습니다." }] },
-          { room: "투자자 IR 알림", roomType: "ad", msgs: [{ sender: "캐피탈넷", time: "14:00", text: "[광고] 엔터 기업가치 평가 리포트 (9100)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "18:00", linkTitle: "IR 감사 대응 체크리스트", linkUrl: "https://archive.local/kpop/ir-9100" }] }
-        ],
-        sms: [{ from: "감사팀", time: "19:20", text: "내일 09:00 원장 열람." }],
-        notes: [{ title: "IR 메모", body: "• 9100\n• 금고: 0808" }],
-        searches: [{ query: "분식회계 엔터 처벌", time: "20:55" }],
-        gallery: [{ title: "투자 계약서", desc: "시리즈B 조건." }],
-        bank: [{ label: "법인 이체", date: "12/01", amt: "-25,000,000", type: "out" }],
-        calendar: [{ date: "12/08 09:00", title: "투자자 미팅" }]
+        calls: [{ name: "투자사 대표", type: "발신", duration: "08:20", time: "21:15" }],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "쇼케이스", body: "1208 D-1." }],
+        searches: [],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     },
 
     "한매니": {
-      age: 31, isCulprit: false, phonePin: "2504", phoneHint: "차량 번호 끝 4자리.",
-      past: "데뷔조 총괄 매니저. 22:00 시신을 발견했다.",
-      motive: "과로와 스케줄 충돌 책임으로 질책을 받았다.",
-      alibi: "• 21:00 ~ 21:58 : 1층 로비\n• 21:59 ~ 22:00 : B1 확인",
-      weakness: "21:44 공용키 태깅 기록을 보고하지 않았다.",
-      roomObjects: {
-        "rm_frame": { clue: { ownerGroup: "한매니", tier: 1, iconKey: "item", title: "차량 등록 메모", text: "2504." } },
-        "rm_pillow": { clue: { ownerGroup: "한매니", tier: 1, iconKey: "item", title: "0808 타임테이블", text: "쇼케이스 준비표." } },
-        "rm_underbed": { clue: { ownerGroup: "한매니", tier: 2, iconKey: "item", title: "마스터키 분실 대장", text: "21:44 공용키 미반납 기록." } },
-        "rm_d1": { clue: { ownerGroup: "한매니", tier: 1, iconKey: "item", title: "윤대표 통화 메모", text: "22:01 즉시 보고." } },
-        "rm_d2": { clue: { ownerGroup: "한매니", tier: 1, iconKey: "item", title: "급여 명세서", text: "12/01 360만 원." } },
-        "rm_trash": { clue: { ownerGroup: "한매니", tier: 1, iconKey: "item", title: "구겨진 질책 메모", text: "스케줄 충돌 경고." } },
-        "rm_coat": { clue: { ownerGroup: "한매니", tier: 1, iconKey: "item", title: "밴 차량 키", text: "특이사항 없음." } },
-        "rm_c_btm": { clue: { ownerGroup: "한매니", tier: 1, iconKey: "item", title: "경비실 공지", text: "22:02 사옥 통제." } },
-        "rm_c_top": { clue: { ownerGroup: "한매니", tier: 1, iconKey: "item", title: "사고 보고 기한표", text: "사내 절차 안내." } }
-      },
+      age: 27,
+      isCulprit: false,
+      phonePin: "2155",
+      phoneHint: "발견 시각.",
+      past: "연습생들과 프로듀서의 스케줄을 관리하는 로드 매니저입니다.\n사건 당일 밤 메인 녹음실에서 시신을 최초 발견했습니다.",
+      motive: "과도한 업무와 손프로의 갑질에 대한 불만.",
+      alibi: "• 21:00 ~ 21:54 : 1층 로비에서 차량 및 장비 체크\n• 21:55 : B1 메인 녹음실 시신 최초 발견",
+      rpTip: "성실하지만 약간 당황한 듯한 말투를 쓰세요.\n최초 발견자라는 이유로 의심받으면 '보고서 드리러 들어갔다가 기절할 뻔했다'며 억울해하세요.",
+      weakness: "21:49경 B1 계단을 내려가다 화장실에서 급히 나오던 박작곡과 부딪힐 뻔했습니다.",
       phoneData: {
-        calls: [{ name: "윤대표", type: "발신", duration: "00:49", time: "22:01" }],
-        kakao: [
-          { room: "데뷔조 단톡", roomType: "group", msgs: [{ sender: "한매니", time: "19:30", text: "22시 이후 B1 출입 금지입니다." }] },
-          { room: "차량관리 알림", roomType: "ad", msgs: [{ sender: "오토케어", time: "10:30", text: "[광고] 밴 정기점검 안내 (2504)." }] },
-          { room: "나와의 채팅 (스크랩)", roomType: "scrap", msgs: [{ sender: "스크랩", time: "17:15", linkTitle: "B1 마스터키 분실 대장", linkUrl: "https://archive.local/kpop/key-2504" }] }
-        ],
-        sms: [{ from: "경비", time: "22:02", text: "사옥 출입 통제." }],
-        notes: [{ title: "이동 메모", body: "• 2504\n• 22:00 발견" }],
-        searches: [{ query: "사내 사고 보고 기한", time: "22:03" }],
-        gallery: [{ title: "스케줄표", desc: "0808 타임테이블." }],
-        bank: [{ label: "급여", date: "12/01", amt: "+3,600,000", type: "in" }],
-        calendar: [{ date: "12/08", title: "쇼케이스 준비" }]
+        calls: [],
+        kakao: [],
+        sms: [],
+        notes: [{ title: "보고", body: "21:55 동선 보고서 전달." }],
+        searches: [],
+        gallery: [],
+        bank: [],
+        calendar: []
       }
     }
   }
